@@ -14,6 +14,7 @@ const labelClass = 'block text-sm font-medium mb-1.5';
 
 export default function AuditForm({ source = 'home' }: { source?: string }) {
   const [status, setStatus] = useState<Status>('idle');
+  const [slow, setSlow] = useState(false);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -24,10 +25,16 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
     if (data.get('_honey')) return;
 
     setStatus('sending');
+    setSlow(false);
+    // FormSubmit can take 30-60 seconds to answer. Reassure the visitor, and give up after 90s.
+    const slowTimer = setTimeout(() => setSlow(true), 5000);
+    const controller = new AbortController();
+    const abortTimer = setTimeout(() => controller.abort(), 90000);
     try {
       const business = String(data.get('business') || '');
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
+        signal: controller.signal,
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `Workflow audit request: ${business || data.get('name')}`,
@@ -50,6 +57,9 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
     } catch (err) {
       console.error('Audit form failed to send:', err);
       setStatus('error');
+    } finally {
+      clearTimeout(slowTimer);
+      clearTimeout(abortTimer);
     }
   }
 
@@ -161,6 +171,12 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
             WhatsApp
           </a>
           .
+        </p>
+      )}
+
+      {disabled && slow && (
+        <p role="status" className="text-sm text-center" style={{ color: 'var(--text-muted)' }}>
+          Still sending. This can take up to a minute, so please keep this page open.
         </p>
       )}
 
