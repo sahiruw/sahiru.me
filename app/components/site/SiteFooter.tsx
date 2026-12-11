@@ -1,0 +1,35 @@
+import Link from 'next/link';
+import { CASE_STUDY_PATH, RESUME_PATH } from '../../lib/site';
+
+export default function SiteFooter() {
+  return (
+    <footer
+      className="relative z-10 py-10 border-t text-sm"
+      style={{ borderColor: 'var(--border)', background: 'var(--bg)', color: 'var(--text-faint)' }}
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p className="font-serif italic font-semibold text-base" style={{ color: 'var(--text)' }}>
+            Sahiru Wijesinghe
+          </p>
+          <p className="mt-1 font-mono text-xs">Custom Web Apps • Workflow Automation • API Integration</p>
+          <p className="mt-1 font-mono text-xs">© {new Date().getFullYear()} Sahiru Wijesinghe</p>
+        </div>
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href={CASE_STUDY_PATH} className="hover:underline underline-offset-4 py-1">
+            Case study
+          </Link>
+          <Link href="/projects" className="hover:underline underline-offset-4 py-1">
+            Engineering work
+          </Link>
+          <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4 py-1">
+            Résumé
+          </a>
+          <Link href="/#audit" className="hover:underline underline-offset-4 py-1" style={{ color: 'var(--amber-text)' }}>
+            Book a workflow audit
+          </Link>
+        </nav>
+      </div>
+    </footer>
+  );
+}

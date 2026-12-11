@@ -3,6 +3,7 @@ import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "./components/ThemeProvider";
+import { SITE_URL } from "./lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,7 +14,7 @@ const inter = Inter({
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
-  weight: ["400", "600", "700", "800"],
+  weight: ["600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -24,9 +25,12 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sahiru Wijesinghe - AI & Systems Engineer",
+  metadataBase: new URL(SITE_URL),
+  title: "Sahiru Wijesinghe: workflow systems for small and mid-size businesses",
   description:
-    "I replace fragile spreadsheets with intelligent software systems. Computer Science Engineer specializing in AI automation, cloud platforms, and internal business apps.",
+    "I fix or replace the spreadsheets, scripts and manual handoffs your operations run on. Start with a paid workflow audit.",
+  openGraph: { siteName: "Sahiru Wijesinghe", type: "website", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

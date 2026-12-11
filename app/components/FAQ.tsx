@@ -1,97 +1,63 @@
-'use client';
-import React, { useState } from 'react';
-import { FaChevronDown } from 'react-icons/fa';
+import { LuChevronDown } from 'react-icons/lu';
+import { Section, SectionHeader } from './site/ui';
+import { AUDIT_PRICE } from '../lib/site';
 
 const faqs = [
-    {
-        q: "Who do you typically work with?",
-        a: "Everyone from solo founders and freelancers needing a specific tool, to small business owners who want to clean up their operations, to mid-sized teams dealing with complex workflows. You don't need a big budget or a clear spec to reach out - just a problem worth solving."
-    },
-    {
-        q: "What's the smallest project you'll take on?",
-        a: "Quite small. A Google Sheets automation, a simple dashboard, a data script - if it's a real problem and I can genuinely help, I'm interested. I don't have a fixed minimum. We'd just scope it out and find something that works for both sides."
-    },
-    {
-        q: "Do you build spreadsheet systems or do you only replace them with apps?",
-        a: "Both. Sometimes the right answer is a well-structured Google Sheet or Excel system with automation built on top. Other times it's a lightweight web app. I figure out which one makes sense for your situation, resources, and budget - without pushing you toward something more complex than you need."
-    },
-    {
-        q: "How fast can something be delivered?",
-        a: "Scripts and lightweight automations are typically done in 1–2 weeks. More structured web tools take 3–6 weeks. Larger full-stack applications run in agile 4–8 week sprints with working staging builds every week so you're never in the dark."
-    },
-    {
-        q: "How does pricing work?",
-        a: "Most projects are fixed-fee with clear milestones so there are no surprise hours. Smaller work like scripts or spreadsheet automation can be scoped by the task. We'd figure out what makes sense when we talk."
-    },
-    {
-        q: "What happens after the project is done?",
-        a: "All projects include a post-launch period for bug fixes and adjustments. I also offer ongoing support, feature additions, or retainer arrangements if you want continued help as things evolve."
-    }
+  {
+    q: 'What does the audit include?',
+    a: `A 60-minute call where you walk me through the workflow, then a short written report: how it runs today, what it costs you, whether to fix or replace it, and a fixed quote for the work. The audit costs ${AUDIT_PRICE}, and that amount is credited against any build.`,
+  },
+  {
+    q: 'What if I don’t need an app?',
+    a: 'Then I’ll tell you. Often the right answer is to clean up and harden the sheet or script you already have. That’s the “Fix or stabilize” step, with a fixed quote after the audit.',
+  },
+  {
+    q: 'Do I own the code?',
+    a: 'Yes. The code and the data are yours. You get full access to both, so you’re never locked in to working with me.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'You can run it yourself, or take a care plan: monthly hosting, fixes and small changes, quoted after the audit. Either way, you own everything.',
+  },
+  {
+    q: 'Which time zones do you work with?',
+    a: 'Calls run in the evening, Sri Lanka time. That’s morning in the US, afternoon in the UK and late afternoon in the Gulf. You also get a written update every week, so you always know where things stand.',
+  },
 ];
 
-const FAQ = () => {
-    const [openIdx, setOpenIdx] = useState<number | null>(0);
-
-    return (
-        <section
-            className="py-24 relative z-10 border-t"
-            style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)' }}
-            id="faq"
-        >
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-
-                <div className="text-center mb-16">
-                    <span
-                        className="text-xs font-mono font-semibold tracking-wider uppercase px-3 py-1 rounded-full border"
-                        style={{ color: 'var(--amber)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
-                    >
-                        Got Questions?
-                    </span>
-                    <h2 className="text-3xl sm:text-4xl font-bold font-serif mt-4 tracking-tight" style={{ color: 'var(--text)' }}>
-                        Frequently Asked Questions
-                    </h2>
-                    <p className="text-base mt-4 leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                        Everything you need to know about working together.
-                    </p>
-                </div>
-
-                <div className="space-y-3">
-                    {faqs.map((item, idx) => {
-                        const isOpen = openIdx === idx;
-                        return (
-                            <div
-                                key={idx}
-                                className="rounded-2xl border overflow-hidden transition-all duration-200"
-                                style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
-                            >
-                                <button
-                                    onClick={() => setOpenIdx(isOpen ? null : idx)}
-                                    className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
-                                >
-                                    <span className="text-base font-bold font-serif" style={{ color: 'var(--text)' }}>
-                                        {item.q}
-                                    </span>
-                                    <FaChevronDown
-                                        className={`text-sm flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
-                                        style={{ color: 'var(--amber)' }}
-                                    />
-                                </button>
-                                {isOpen && (
-                                    <div
-                                        className="px-6 pb-6 text-sm leading-relaxed border-t pt-4 font-sans"
-                                        style={{ color: 'var(--text-muted)', borderColor: 'var(--border)' }}
-                                    >
-                                        {item.a}
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })}
-                </div>
-
-            </div>
-        </section>
-    );
-};
-
-export default FAQ;
+export default function FAQ() {
+  return (
+    <Section id="faq" labelledBy="faq-title">
+      <div className="max-w-3xl mx-auto">
+        <SectionHeader id="faq-title" eyebrow="FAQ" title="Questions you might have" />
+        <div className="space-y-3">
+          {faqs.map((item, idx) => (
+            <details
+              key={item.q}
+              open={idx === 0}
+              className="group rounded-2xl border overflow-hidden"
+              style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+            >
+              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-5 sm:p-6 flex items-center justify-between gap-4 rounded-2xl">
+                <h3 className="text-base sm:text-lg font-bold font-serif" style={{ color: 'var(--text)' }}>
+                  {item.q}
+                </h3>
+                <LuChevronDown
+                  aria-hidden="true"
+                  className="shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  style={{ color: 'var(--amber-text)' }}
+                />
+              </summary>
+              <p
+                className="px-5 sm:px-6 pb-6 text-sm sm:text-base leading-relaxed"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+}
