@@ -70,7 +70,7 @@ const ProjectPage = () => {
                 <Link
                     href="/projects"
                     className="text-xs font-mono inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
-                    style={{ color: 'var(--amber)' }}
+                    style={{ color: 'var(--amber-text)' }}
                 >
                     <LuArrowLeft /> Return to Projects
                 </Link>
@@ -95,7 +95,7 @@ const ProjectPage = () => {
                 <button 
                     onClick={() => router.back()}
                     className="inline-flex items-center gap-2 text-xs font-mono font-semibold mb-8 transition-colors hover:opacity-80 cursor-pointer"
-                    style={{ color: 'var(--amber)' }}
+                    style={{ color: 'var(--amber-text)' }}
                 >
                     <LuArrowLeft className="text-sm" /> Back
                 </button>
@@ -104,7 +104,7 @@ const ProjectPage = () => {
                 <div className="mb-10 border-b pb-8" style={{ borderColor: 'var(--border)' }}>
                     <span
                         className="text-xs font-mono font-semibold px-3 py-1 rounded-md border"
-                        style={{ color: 'var(--amber)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
+                        style={{ color: 'var(--amber-text)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
                     >
                         {project.category}
                     </span>
@@ -140,7 +140,7 @@ const ProjectPage = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {project.results.map((res, idx) => (
                                 <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm font-sans" style={{ color: 'var(--text-muted)' }}>
-                                    <LuCheckCircle className="text-base mt-0.5 flex-shrink-0" style={{ color: 'var(--amber)' }} />
+                                    <LuCheckCircle className="text-base mt-0.5 flex-shrink-0" style={{ color: 'var(--amber-text)' }} />
                                     <span>{res}</span>
                                 </div>
                             ))}
@@ -189,7 +189,7 @@ const ProjectPage = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {project.challenges && (
                                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-muted)', borderColor: 'var(--border)' }}>
-                                    <h3 className="text-xs font-mono font-bold uppercase mb-2 flex items-center gap-2" style={{ color: 'var(--amber)' }}>
+                                    <h3 className="text-xs font-mono font-bold uppercase mb-2 flex items-center gap-2" style={{ color: 'var(--amber-text)' }}>
                                         <LuAlertTriangle /> Main Challenge
                                     </h3>
                                     <p className="text-xs leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
@@ -200,7 +200,7 @@ const ProjectPage = () => {
 
                             {project.lessonsLearned && (
                                 <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-muted)', borderColor: 'var(--border)' }}>
-                                    <h3 className="text-xs font-mono font-bold uppercase mb-2 flex items-center gap-2" style={{ color: 'var(--amber)' }}>
+                                    <h3 className="text-xs font-mono font-bold uppercase mb-2 flex items-center gap-2" style={{ color: 'var(--amber-text)' }}>
                                         <LuLightbulb /> Takeaway
                                     </h3>
                                     <p className="text-xs leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
@@ -216,24 +216,24 @@ const ProjectPage = () => {
                 {/* Call to action footer */}
                 <div className="mt-16 p-8 rounded-3xl border text-center" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
                     <h3 className="text-2xl font-bold font-serif mb-2" style={{ color: 'var(--text)' }}>
-                        Need a similar tool for your business?
+                        Have a workflow that keeps breaking?
                     </h3>
                     <p className="text-xs sm:text-sm max-w-lg mx-auto mb-6 font-sans" style={{ color: 'var(--text-muted)' }}>
-                        Schedule a free 30-minute call to talk through your idea or existing workflow.
+                        Start with a workflow audit: a 60-minute call, a written report and a fixed quote.
                     </p>
                     <a
-                        href="/#contact"
+                        href="/#audit"
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-md hover:-translate-y-0.5"
-                        style={{ background: 'var(--amber)', color: '#fff' }}
+                        style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
                     >
-                        <LuCalendar className="text-base" /> Book a free call
+                        <LuCalendar className="text-base" aria-hidden="true" /> Book a workflow audit
                     </a>
                 </div>
 
                 {/* Footer */}
                 <footer className="mt-20 pt-8 border-t text-xs flex flex-col sm:flex-row items-center justify-between gap-4 font-mono" style={{ borderColor: 'var(--border)', color: 'var(--text-faint)' }}>
                     <div>© {new Date().getFullYear()} Sahiru Wijesinghe</div>
-                    <Link href="/projects" className="hover:text-[var(--amber)] transition-colors">
+                    <Link href="/projects" className="hover:text-[var(--amber-text)] transition-colors">
                         Back to Portfolio
                     </Link>
                 </footer>

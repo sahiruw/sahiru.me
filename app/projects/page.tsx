@@ -46,7 +46,7 @@ const Projects = () => {
         <Link 
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono font-semibold mb-8 transition-colors hover:opacity-80"
-            style={{ color: 'var(--amber)' }}
+            style={{ color: 'var(--amber-text)' }}
         >
             <LuArrowLeft className="text-sm" /> Back to Home
         </Link>
@@ -54,15 +54,18 @@ const Projects = () => {
         <div className="mb-12">
             <span
                 className="text-xs font-mono font-semibold tracking-wider uppercase px-3 py-1 rounded-full border"
-                style={{ color: 'var(--amber)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
+                style={{ color: 'var(--amber-text)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
             >
                 Portfolio
             </span>
             <h1 className="text-3xl sm:text-5xl font-bold font-serif mt-4 tracking-tight" style={{ color: 'var(--text)' }}>
-                Things I&apos;ve Built
+                Engineering work
             </h1>
             <p className="text-base sm:text-lg mt-3 max-w-3xl leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                Detailed breakdowns of problems, solutions, and outcomes across spreadsheet automations, custom web apps, and AI integrations.
+                Backend, cloud and AI projects from my engineering work and research. For a business case study, see the{' '}
+                <Link href="/work/restaurant-ordering" className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
+                    restaurant ordering app
+                </Link>.
             </p>
         </div>
 
@@ -77,7 +80,7 @@ const Projects = () => {
                         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                             <span
                                 className="text-xs font-mono font-semibold px-3 py-1 rounded-md border"
-                                style={{ color: 'var(--amber)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
+                                style={{ color: 'var(--amber-text)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
                             >
                                 {project.category}
                             </span>
@@ -111,7 +114,7 @@ const Projects = () => {
                                 <ul className="space-y-1.5">
                                     {project.results.map((res, rIdx) => (
                                         <li key={rIdx} className="text-xs flex items-start gap-2 font-sans" style={{ color: 'var(--text-muted)' }}>
-                                            <LuCheckCircle className="text-xs mt-0.5 flex-shrink-0" style={{ color: 'var(--amber)' }} />
+                                            <LuCheckCircle className="text-xs mt-0.5 flex-shrink-0" style={{ color: 'var(--amber-text)' }} />
                                             <span>{res}</span>
                                         </li>
                                     ))}
@@ -124,7 +127,7 @@ const Projects = () => {
                         <Link
                             href={`/projects/${project.id}`}
                             className="inline-flex items-center gap-2 text-xs font-semibold transition-colors hover:opacity-80"
-                            style={{ color: 'var(--amber)' }}
+                            style={{ color: 'var(--amber-text)' }}
                         >
                             <span>See details</span>
                             <LuArrowRight className="text-xs" />
@@ -137,7 +140,7 @@ const Projects = () => {
         {/* Footer */}
         <footer className="mt-20 pt-8 border-t text-xs flex flex-col sm:flex-row items-center justify-between gap-4 font-mono" style={{ borderColor: 'var(--border)', color: 'var(--text-faint)' }}>
             <div>© {new Date().getFullYear()} Sahiru Wijesinghe</div>
-            <Link href="/" className="hover:text-[var(--amber)] transition-colors">
+            <Link href="/" className="hover:text-[var(--amber-text)] transition-colors">
                 Back to Home
             </Link>
         </footer>

@@ -7,6 +7,12 @@ const nextConfig = {
   images: {
     domains: ['assets.aceternity.com', 'flagcdn.com'],
   },
+  async redirects() {
+    return [
+      // The restaurant project moved from the generic projects list to its own case study.
+      { source: '/projects/1', destination: '/work/restaurant-ordering', permanent: true },
+    ];
+  },
   // output: 'export',
 };
 
