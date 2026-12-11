@@ -1,37 +1,13 @@
+// Other engineering work, shown on /projects for technical buyers.
+// The restaurant ordering project lives at /work/restaurant-ordering.
+// Content rule: no metrics here unless they have been verified.
 export const projects = [
   {
-    id: 1,
-    title: "Multi-Location Smart Inventory & Procurement System",
-    category: "Internal Business Tools",
-    imageUrl: "/projects/tantun.jpg",
-    shortDescription: "Replaced error-prone manual spreadsheets with a high-reliability full-stack inventory platform featuring real-time stock tracking and automated PO generation.",
-    tags: ["React", "NestJS", "PostgreSQL", "Prisma", "AWS", "Docker"],
-    urls: [
-      {
-        title: "View Case Study",
-        url: "/projects/1",
-        type: "casestudy",
-      },
-    ],
-    color: "#0F172A",
-    problem: "A growing multi-location business relied entirely on Google Sheets for stock tracking and vendor order management. Over-ordering, frequent stockouts, and manual PO preparation mistakes cost over 25 hours per week in wasted labor and thousands in spoilage.",
-    solution: "Designed and deployed a modern enterprise inventory system. Features mobile-responsive stocktaking for floor workers, automated low-stock threshold alerts, one-click purchase order PDF generation, and multi-tier user role permissions.",
-    architecture: "React (Next.js) frontend consuming NestJS REST APIs. Backend backed by PostgreSQL and Prisma ORM, deployed on AWS with containerized Docker services. PDF generation offloaded to serverless utility workers.",
-    results: [
-      "75% reduction in weekly stocktake processing time",
-      "100% elimination of manual PO calculation errors",
-      "700+ active end-users served across multiple branches",
-      "Zero downtime over 12+ months of continuous operations"
-    ],
-    challenges: "Handling concurrent stock adjustments across multiple locations without race conditions. Solved using database transactions and optimistic locking in PostgreSQL.",
-    lessonsLearned: "Floor staff adoption is heavily driven by mobile UX simplicity. Simplifying mobile inputs drastically increased data accuracy."
-  },
-  {
     id: 2,
-    title: "Deplora: AI-Powered Deployment Orchestration Platform",
+    title: "Deplora: AI-Assisted Deployment Pipelines",
     category: "AI Engineering & DevOps",
     imageUrl: "/projects/deplora.png",
-    shortDescription: "AI system that analyzes codebase semantics to automatically generate, validate, and personalize cloud deployment pipelines (Published in MERCon 2025 IEEE).",
+    shortDescription: "A research system that reads a codebase and a plain-language request, then generates and checks cloud deployment pipelines. Published at MERCon 2025 (IEEE).",
     tags: ["Python", "FastAPI", "LangChain", "Neo4j", "Terraform", "Gemini API"],
     urls: [
       {
@@ -41,119 +17,119 @@ export const projects = [
       },
     ],
     color: "#1E1B4B",
-    problem: "DevOps engineering bottlenecks frequently delay software deployments because developers must manually write complex IaC scripts and CI/CD pipelines tailored to specific cloud environments.",
-    solution: "Built Deplora, an agentic AI deployment assistant. It extracts intent from user natural language prompts and codebase structure, generating customized Terraform scripts and GitHub Actions workflows automatically.",
-    architecture: "FastAPI backend integrated with LangChain and Graph RAG (Neo4j). Uses Transformer-based intent classification and LLM reasoning to output validated IaC configurations.",
+    problem: "Setting up deployments is slow when developers have to hand-write infrastructure code and CI/CD pipelines for each cloud environment.",
+    solution: "Built Deplora, a deployment assistant that works out intent from a plain-language request and the codebase structure, then generates Terraform scripts and GitHub Actions workflows.",
+    architecture: "FastAPI backend with LangChain and graph-based retrieval (Neo4j). Intent classification and LLM reasoning produce infrastructure code that is validated before use.",
     results: [
-      "80% reduction in deployment pipeline setup time for dev teams",
-      "Research published in MERCon 2025 IEEE Conference",
-      "Automated detection of security misconfigurations prior to deployment"
+      "Research published at the MERCon 2025 IEEE conference",
+      "Static checks catch security misconfigurations before deployment",
+      "Generated pipelines are validated, not just generated"
     ],
-    challenges: "Ensuring LLM generated infrastructure code was syntactically correct and safe. Implemented deterministic static analysis validation loops on output.",
-    lessonsLearned: "Combining deterministic code validation with probabilistic LLM generation delivers enterprise-grade reliability."
+    challenges: "Making sure generated infrastructure code was valid and safe. Solved with deterministic static-analysis checks on every output.",
+    lessonsLearned: "Generated code is only useful when a deterministic check stands between it and production."
   },
   {
     id: 3,
-    title: "High-Throughput Supply Chain & Staging Integration Engine",
+    title: "Supply Chain Staging & Integration Services",
     category: "Backend & Enterprise Integrations",
     imageUrl: "/projects/BAirways.jpg",
-    shortDescription: "Built high-throughput backend services and staging databases for enterprise warehouse logistics serving one of the world's largest food distributors.",
+    shortDescription: "Backend services and staging databases for enterprise warehouse logistics at a large food distributor.",
     tags: ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "PL/pgSQL", "AWS"],
     urls: [
       {
-        title: "Enterprise Project Details",
+        title: "Project Details",
         url: "/projects/3",
         type: "casestudy",
       },
     ],
     color: "#064E3B",
-    problem: "Legacy warehouse management interfaces (SIGMA / BlueYonder) struggled to handle peak transaction spikes, leading to data synchronization delays and order fulfillment bottlenecks.",
-    solution: "Engineered high-concurrency middleware services utilizing event-driven architecture with Kafka and optimized PL/pgSQL database procedures to buffer, transform, and ingest shipment records in real-time.",
-    architecture: "Spring Boot microservices communicating asynchronously via Apache Kafka. PostgreSQL staging database with high-performance stored procedures and automated data archival utilities.",
+    problem: "Legacy warehouse management interfaces struggled with peak transaction spikes, which delayed data synchronization and order fulfillment.",
+    solution: "Event-driven middleware with Kafka and tuned PL/pgSQL procedures to buffer, transform and load shipment records as they arrive.",
+    architecture: "Spring Boot services communicating asynchronously through Apache Kafka. PostgreSQL staging database with stored procedures and automated archiving.",
     results: [
-      "Millions of supply chain records processed daily",
-      "99.99% system availability during high-volume operations",
-      "Sub-second data staging response times under peak load"
+      "Event-driven buffering between modern services and legacy systems",
+      "Bulk loads no longer lock the staging database",
+      "Automated archiving keeps staging tables lean"
     ],
-    challenges: "Preventing database locks during bulk record ingestion. Addressed through partitioned tables and asynchronous batching.",
-    lessonsLearned: "Event-driven buffering is indispensable when integrating modern microservices with legacy enterprise systems."
+    challenges: "Preventing database locks during bulk record loads. Solved with partitioned tables and asynchronous batching.",
+    lessonsLearned: "When modern services meet legacy systems, a buffer between them is not optional."
   },
   {
     id: 4,
-    title: "Automated Enterprise Cloud Governance & Cost Guard",
+    title: "Cloud Governance & Cost Controls",
     category: "Cloud Infrastructure & DevOps",
     imageUrl: "/projects/poapp.jpg",
-    shortDescription: "Automated cloud infrastructure governance, security compliance checks, and AMI build pipeline optimization for financial technology platforms.",
+    shortDescription: "Automated cloud governance, security checks and faster machine-image builds for a financial technology platform.",
     tags: ["AWS", "Terraform", "Packer", "Cloud Custodian", "OWASP ZAP", "Datadog"],
     urls: [
       {
-        title: "View Case Study",
+        title: "Project Details",
         url: "/projects/4",
         type: "casestudy",
       },
     ],
     color: "#312E81",
-    problem: "Unused AWS cloud resources across development sandboxes caused budget overruns, while manual security vulnerability checks slowed down release cadences.",
-    solution: "Designed policy-driven cloud governance with automated resource lifecycle management. Integrated OWASP ZAP into CI/CD pipelines for continuous DAST security scanning and optimized machine image builds.",
-    architecture: "Infrastructure-as-Code engineered with modular Terraform modules. Cloud Custodian scripts enforcing real-time policy rules on AWS Lambda. Packer pipelines for rapid AMI creation.",
+    problem: "Unused cloud resources in development sandboxes drove up costs, and manual security checks slowed releases.",
+    solution: "Policy-driven governance that cleans up unused resources automatically, OWASP ZAP security scans in CI/CD, and optimized machine-image builds.",
+    architecture: "Modular Terraform. Cloud Custodian policies running on AWS Lambda. Packer pipelines for machine images.",
     results: [
-      "62.5% reduction in AMI image build time",
-      "Thousands saved monthly in cloud expenditure via automated resource cleanup",
-      "Automated security vulnerability reporting embedded in all deployment pipelines"
+      "Unused sandbox resources cleaned up automatically",
+      "Security scanning built into every deployment pipeline",
+      "Faster machine-image builds"
     ],
-    challenges: "Enforcing strict governance without disrupting ongoing developer work. Implemented automated slack alerts prior to resource teardown.",
-    lessonsLearned: "DevOps governance works best when paired with proactive developer notifications and self-service capabilities."
+    challenges: "Enforcing governance without disrupting developers. Solved with Slack alerts before any resource is removed.",
+    lessonsLearned: "Governance works when developers get a warning and a way to opt out, not a surprise."
   },
   {
     id: 5,
-    title: "Enterprise Process & Google Workspace Automation Suite",
+    title: "Google Workspace & Office Automation",
     category: "Business Automation",
     imageUrl: "/projects/BAirways.jpg",
-    shortDescription: "Custom automation ecosystem replacing manual data entry across Google Workspace, Microsoft Office, and third-party REST APIs for global clients.",
+    shortDescription: "Freelance automation work for clients around the world: Google Sheets, Apps Script, Excel VBA and REST API integrations.",
     tags: ["Google Apps Script", "VBA", "Python", "REST APIs", "Google Sheets"],
     urls: [
       {
-        title: "View Client Feedback",
+        title: "Project Details",
         url: "/projects/5",
         type: "casestudy",
       },
     ],
     color: "#701A75",
-    problem: "Operational teams spent 30+ hours weekly manually extracting client data from incoming emails, converting PDF invoices, and updating disparate Google Sheets.",
-    solution: "Developed 600+ tailored scripts, webhooks, and custom add-ins connecting email parsers directly to spreadsheet databases, automated PDF generation, and external CRM endpoints.",
-    architecture: "Serverless execution using Google Apps Script triggers, Python backend micro-scrapers, and custom Excel VBA macros with RESTful API hooks.",
+    problem: "Teams spent hours copying data out of emails, converting PDF invoices and updating spreadsheets by hand.",
+    solution: "Scripts, webhooks and add-ins that move data from email into spreadsheets, generate PDFs and connect to outside CRMs and APIs.",
+    architecture: "Google Apps Script triggers, small Python services and Excel VBA macros calling REST APIs.",
     results: [
-      "600+ bespoke automation solutions successfully delivered",
-      "Over 500 hours saved monthly across client operations",
-      "99.9% reduction in manual data entry transcription errors"
+      "Manual copy-paste replaced with scheduled and event-driven scripts",
+      "PDF documents generated straight from sheet data",
+      "Spreadsheets connected to CRMs and other outside systems"
     ],
-    challenges: "Handling quota limits on cloud script executions during heavy payload days. Built exponential backoff retry algorithms.",
-    lessonsLearned: "Lightweight cloud automations yield massive ROI when targeting specific repetitive administrative bottlenecks."
+    challenges: "Staying within Apps Script execution quotas on busy days. Solved with batching and exponential backoff retries.",
+    lessonsLearned: "Small automations pay off fastest when they target one repetitive task at a time."
   },
   {
     id: 6,
-    title: "AI Customer Knowledge Base RAG Assistant",
+    title: "Documentation Search Assistant (RAG)",
     category: "AI Engineering & Vector Search",
     imageUrl: "/projects/deplora.png",
-    shortDescription: "Retrieval-Augmented Generation (RAG) system enabling support teams to instantaneously query complex technical documentation using natural language.",
+    shortDescription: "A retrieval-augmented assistant that lets support teams ask questions about technical documentation in plain language.",
     tags: ["Python", "FastAPI", "LangChain", "Pinecone", "OpenAI API", "Docker"],
     urls: [
       {
-        title: "View Case Study",
+        title: "Project Details",
         url: "/projects/6",
         type: "casestudy",
       },
     ],
     color: "#042F2E",
-    problem: "Support engineers spent up to 20 minutes finding exact policy and technical guidelines buried across hundreds of internal PDF user manuals and technical specs.",
-    solution: "Engineered a high-speed RAG pipeline that indexes company documents into vector space, allowing real-time context-aware answers complete with page citations.",
-    architecture: "LangChain orchestration retrieving semantic vectors from Pinecone DB. Context fed into LLM prompts via a secure FastAPI backend.",
+    problem: "Support engineers lost time hunting for policies and technical guidelines spread across many PDF manuals.",
+    solution: "A retrieval pipeline that indexes company documents and answers questions with page citations.",
+    architecture: "LangChain retrieving from a Pinecone vector index, with answers generated behind a FastAPI backend.",
     results: [
-      "Reduced average knowledge retrieval time from 15 mins to under 3 seconds",
-      "94% accuracy rating verified by enterprise support team leaders",
-      "Instant onboarding of new support personnel with zero manual training"
+      "Answers include citations back to the source page",
+      "New documents are indexed without code changes",
+      "Layout-aware parsing keeps tables intact"
     ],
-    challenges: "Chunking heterogeneous PDFs without losing tabular context. Implemented custom layout-aware PDF parsers.",
-    lessonsLearned: "Document chunking strategy is 80% of the battle in production RAG systems."
+    challenges: "Splitting mixed-format PDFs without losing table context. Solved with layout-aware PDF parsing.",
+    lessonsLearned: "In document search, how you split the documents matters more than which model you use."
   }
 ];
