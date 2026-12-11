@@ -1,0 +1,24 @@
+// Single place for values Sahiru needs to fill in or change.
+
+export const SITE_URL = 'https://sahiru.me';
+
+// TODO(Sahiru): replace with the real audit price, e.g. '$300'.
+export const AUDIT_PRICE = '$[AUDIT_PRICE]';
+
+// Form delivery: FormSubmit.co (free, no account key needed). This is the
+// existing endpoint the old contact form used; messages go to Sahiru's inbox.
+export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/6d6d9dcb376812e527dd50e5441956d4';
+
+// Optional scheduling link (Calendly or Cal.com). Leave null to hide it.
+export const SCHEDULING_URL: string | null = null;
+
+// Case study walkthrough. Use demo data only: no client name, logo,
+// location names or real vendor details. Put the files in /public/work/.
+// e.g. { src: '/work/restaurant-ordering.mp4', poster: '/work/restaurant-ordering-poster.jpg' }
+export const CASE_STUDY_MEDIA: { src: string | null; poster: string | null } = {
+  src: null,
+  poster: null,
+};
+
+export const CASE_STUDY_PATH = '/work/restaurant-ordering';
+export const RESUME_PATH = '/Sahiru 1.2.1.pdf';
