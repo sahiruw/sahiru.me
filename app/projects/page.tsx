@@ -108,9 +108,9 @@ const Projects = () => {
                         {/* Outcomes */}
                         {project.results && project.results.length > 0 && (
                             <div className="mb-6 p-4 rounded-xl border" style={{ background: 'var(--bg-muted)', borderColor: 'var(--border)' }}>
-                                <h4 className="text-xs font-mono font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>
+                                <h3 className="text-xs font-mono font-bold uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>
                                     What changed:
-                                </h4>
+                                </h3>
                                 <ul className="space-y-1.5">
                                     {project.results.map((res, rIdx) => (
                                         <li key={rIdx} className="text-xs flex items-start gap-2 font-sans" style={{ color: 'var(--text-muted)' }}>
