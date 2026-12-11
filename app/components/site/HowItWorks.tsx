@@ -34,52 +34,45 @@ export default function HowItWorks() {
         title="Start small. Decide with real numbers."
         intro="Every engagement starts with a paid audit. You get a clear answer and a fixed quote before you commit to anything bigger."
       />
-      <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0">
+
+      {/* A connected sequence: vertical rail on mobile, horizontal on large screens */}
+      <ol className="relative grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6">
+        <span
+          aria-hidden="true"
+          className="absolute left-[15px] top-4 bottom-4 w-px lg:left-4 lg:right-4 lg:top-[15px] lg:bottom-auto lg:w-auto lg:h-px"
+          style={{ background: 'var(--border)' }}
+        />
         {steps.map((step, i) => (
-          <li key={step.title} className="relative lg:px-2">
-            <div
-              className="h-full p-6 rounded-2xl border flex flex-col"
-              style={{
-                background: 'var(--bg-card)',
-                borderColor: step.start ? 'var(--amber)' : 'var(--border)',
-                borderWidth: step.start ? 2 : 1,
-              }}
+          <li key={step.title} className="relative pl-12 lg:pl-0 lg:pt-12">
+            <span
+              aria-hidden="true"
+              className="absolute left-0 top-0 h-8 w-8 rounded-full flex items-center justify-center text-sm font-mono font-semibold ring-4 ring-[var(--bg-muted)]"
+              style={
+                step.start
+                  ? { background: 'var(--amber)', color: 'var(--on-amber)' }
+                  : { background: 'var(--bg-card)', color: 'var(--text-muted)', border: '1px solid var(--border)' }
+              }
             >
-              <div className="flex items-center gap-3 mb-4">
-                <span
-                  className="h-8 w-8 rounded-full flex items-center justify-center text-sm font-mono font-semibold"
-                  style={
-                    step.start
-                      ? { background: 'var(--amber)', color: 'var(--on-amber)' }
-                      : { background: 'var(--bg-muted)', color: 'var(--text-muted)', border: '1px solid var(--border)' }
-                  }
-                  aria-hidden="true"
-                >
-                  {i + 1}
+              {i + 1}
+            </span>
+            <h3 className="text-xl font-bold font-serif mb-2 flex items-center gap-2 flex-wrap" style={{ color: 'var(--text)' }}>
+              {step.title}
+              {step.start && (
+                <span className="text-[11px] font-mono uppercase tracking-wider font-normal" style={{ color: 'var(--amber-text)' }}>
+                  Start here
                 </span>
-                {step.start && (
-                  <span className="text-xs font-mono uppercase tracking-wider" style={{ color: 'var(--amber-text)' }}>
-                    Start here
-                  </span>
-                )}
-              </div>
-              <h3 className="text-xl font-bold font-serif mb-2" style={{ color: 'var(--text)' }}>
-                {step.title}
-              </h3>
-              <p className="text-sm leading-relaxed mb-5 flex-1" style={{ color: 'var(--text-muted)' }}>
-                {step.body}
-              </p>
-              <p
-                className="text-sm font-semibold pt-4 border-t"
-                style={{ color: step.start ? 'var(--amber-text)' : 'var(--text)', borderColor: 'var(--border)' }}
-              >
-                {step.price}
-              </p>
-            </div>
+              )}
+            </h3>
+            <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
+              {step.body}
+            </p>
+            <p className="text-sm font-semibold" style={{ color: step.start ? 'var(--amber-text)' : 'var(--text)' }}>
+              {step.price}
+            </p>
           </li>
         ))}
       </ol>
-      <div className="mt-10 text-center">
+      <div className="mt-12 text-center">
         <AuditButton />
       </div>
     </Section>

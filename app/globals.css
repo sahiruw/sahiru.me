@@ -19,6 +19,7 @@
   --amber:       #D97706;
   --amber-text:  #A3480A;
   --on-amber:    #1C1917;
+  --danger:      #B91C1C;
   --amber-light: #FEF3C7;
   --violet:      #7C3AED;
   --scrollbar-bg:#E5E1D8;
@@ -37,6 +38,7 @@
   --amber:       #D97706;
   --amber-text:  #A3480A;
   --on-amber:    #1C1917;
+  --danger:      #B91C1C;
   --amber-light: #FEF3C7;
   --violet:      #7C3AED;
   --scrollbar-bg:#E5E1D8;
@@ -55,6 +57,7 @@
   --amber:       #F59E0B;
   --amber-text:  #FBBF24;
   --on-amber:    #1C1917;
+  --danger:      #F87171;
   --amber-light: rgba(245,158,11,0.12);
   --violet:      #8B5CF6;
   --scrollbar-bg:#1E293B;
@@ -74,6 +77,7 @@
     --amber:       #F59E0B;
     --amber-text:  #FBBF24;
     --on-amber:    #1C1917;
+    --danger:      #F87171;
     --amber-light: rgba(245,158,11,0.12);
     --violet:      #8B5CF6;
     --scrollbar-bg:#1E293B;

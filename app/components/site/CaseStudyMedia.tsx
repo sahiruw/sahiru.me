@@ -1,12 +1,12 @@
 import Image from 'next/image';
-import { LuPlay } from 'react-icons/lu';
+import { CountScreenMock } from './Mocks';
 import { CASE_STUDY_MEDIA } from '../../lib/site';
 
 /**
  * Walkthrough video for the restaurant case study.
  * - mode="video": a real <video> that loads nothing until played (preload="none", no autoplay).
  * - mode="poster": just the poster image, for the home page teaser.
- * Until CASE_STUDY_MEDIA is filled in, both show a neutral placeholder frame.
+ * Until CASE_STUDY_MEDIA is filled in, both show an illustration with demo data.
  */
 export default function CaseStudyMedia({ mode = 'video' }: { mode?: 'video' | 'poster' }) {
   const { src, poster } = CASE_STUDY_MEDIA;
@@ -44,35 +44,34 @@ export default function CaseStudyMedia({ mode = 'video' }: { mode?: 'video' | 'p
     );
   }
 
-  // Placeholder until the demo-data video and poster are supplied.
+  // Until the demo-data video and poster are supplied: an illustration of the
+  // counting screen, built from HTML with demo data.
   return (
     <div
-      className="relative w-full aspect-video rounded-2xl border overflow-hidden flex flex-col items-center justify-center gap-3 text-center px-6"
+      className="relative w-full rounded-2xl border overflow-hidden flex items-center justify-center pt-8 pb-14 sm:pt-10 sm:pb-14"
       style={{
         borderColor: 'var(--border)',
-        background:
-          'linear-gradient(135deg, var(--bg-card) 0%, var(--bg-muted) 60%, var(--amber-light) 100%)',
+        background: 'radial-gradient(circle at 70% 30%, var(--amber-light), transparent 60%), var(--bg-muted)',
       }}
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
             'linear-gradient(var(--text) 1px, transparent 1px), linear-gradient(90deg, var(--text) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
+          backgroundSize: '28px 28px',
         }}
       />
+      <div className="relative" role="img" aria-label="Illustration of the app's stock count screen on a phone, with demo data">
+        <CountScreenMock />
+      </div>
       <span
-        className="relative h-14 w-14 rounded-full flex items-center justify-center shadow-md"
-        style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
-        aria-hidden="true"
+        className="absolute bottom-3 left-3 font-mono text-[11px] px-2 py-1 rounded-md border"
+        style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
       >
-        <LuPlay className="text-2xl ml-0.5" />
+        {mode === 'video' ? 'Demo data · walkthrough video coming soon' : 'Demo data'}
       </span>
-      <p className="relative font-mono text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
-        2-minute walkthrough · coming soon
-      </p>
     </div>
   );
 }

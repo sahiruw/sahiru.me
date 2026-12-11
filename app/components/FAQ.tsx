@@ -29,7 +29,7 @@ export default function FAQ() {
   return (
     <Section id="faq" labelledBy="faq-title">
       <div className="max-w-3xl mx-auto">
-        <SectionHeader id="faq-title" eyebrow="FAQ" title="Questions you might have" />
+        <SectionHeader id="faq-title" title="Questions you might have" />
         <div className="space-y-3">
           {faqs.map((item, idx) => (
             <details

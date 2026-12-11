@@ -1,24 +1,19 @@
-import { LuAlertTriangle, LuUserX, LuCopy, LuMailX } from 'react-icons/lu';
-import { Section, SectionHeader } from './ui';
+import { Section } from './ui';
 
 const problems = [
   {
-    icon: LuAlertTriangle,
     title: 'Errors nobody catches',
     body: 'A formula breaks or a row lands in the wrong place. Nobody notices until a customer or supplier does.',
   },
   {
-    icon: LuUserX,
     title: 'A script only one person understands',
     body: 'The sheet runs on Apps Script or macros one person wrote. When they are away, nobody dares touch it.',
   },
   {
-    icon: LuCopy,
     title: 'The same change, in every copy',
     body: 'Each location or team has its own copy. Adding a product or vendor means editing all of them, and they drift apart.',
   },
   {
-    icon: LuMailX,
     title: 'Orders and reports that fail silently',
     body: 'The sheet says it was sent. It never arrived. You find out when it is already late.',
   },
@@ -27,31 +22,36 @@ const problems = [
 export default function Problems() {
   return (
     <Section id="problems" labelledBy="problems-title" muted>
-      <SectionHeader id="problems-title" eyebrow="Sound familiar?" title="Problems you'll recognize" />
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-4xl mx-auto">
-        {problems.map(({ icon: Icon, title, body }) => (
-          <li
-            key={title}
-            className="p-6 rounded-2xl border flex gap-4"
-            style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+      <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16">
+        <div>
+          <h2
+            id="problems-title"
+            className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-balance"
+            style={{ color: 'var(--text)' }}
           >
-            <span
-              className="h-10 w-10 shrink-0 rounded-xl border flex items-center justify-center"
-              style={{ background: 'var(--amber-light)', borderColor: 'var(--amber)', color: 'var(--amber-text)' }}
-            >
-              <Icon aria-hidden="true" className="text-lg" />
-            </span>
-            <div>
-              <h3 className="text-lg font-bold font-serif mb-1.5" style={{ color: 'var(--text)' }}>
+            Problems you&apos;ll recognize
+          </h2>
+          <p className="text-base sm:text-lg mt-4 leading-relaxed max-w-md" style={{ color: 'var(--text-muted)' }}>
+            Spreadsheets are a great way to start. They get fragile once several people, locations or scripts depend
+            on them.
+          </p>
+        </div>
+        <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+          {problems.map(({ title, body }, i) => (
+            <li key={title} className="pl-5 border-l-2" style={{ borderColor: 'var(--amber)' }}>
+              <span className="font-mono text-xs" style={{ color: 'var(--amber-text)' }} aria-hidden="true">
+                0{i + 1}
+              </span>
+              <h3 className="text-lg font-bold font-serif mt-1 mb-1.5" style={{ color: 'var(--text)' }}>
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 {body}
               </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+            </li>
+          ))}
+        </ol>
+      </div>
     </Section>
   );
 }
