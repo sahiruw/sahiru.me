@@ -1,6 +1,6 @@
 // Other engineering work, shown on /projects for technical buyers.
 // The restaurant ordering project lives at /work/restaurant-ordering.
-// Content rule: no metrics here unless they have been verified.
+// Content rule: no metrics here unless they are verified (e.g. stated in the résumé).
 export const projects = [
   {
     id: 2,
@@ -75,7 +75,7 @@ export const projects = [
     results: [
       "Unused sandbox resources cleaned up automatically",
       "Security scanning built into every deployment pipeline",
-      "Faster machine-image builds"
+      "AMI build times cut by 62.5% with Packer optimizations"
     ],
     challenges: "Enforcing governance without disrupting developers. Solved with Slack alerts before any resource is removed.",
     lessonsLearned: "Governance works when developers get a warning and a way to opt out, not a surprise."

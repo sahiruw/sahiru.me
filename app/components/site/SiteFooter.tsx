@@ -19,6 +19,9 @@ export default function SiteFooter() {
           <Link href={CASE_STUDY_PATH} className="hover:underline underline-offset-4 py-1">
             Case study
           </Link>
+          <Link href="/portfolio" className="hover:underline underline-offset-4 py-1">
+            Portfolio
+          </Link>
           <Link href="/projects" className="hover:underline underline-offset-4 py-1">
             Engineering work
           </Link>

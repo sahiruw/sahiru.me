@@ -32,8 +32,8 @@ export default function AboutShort() {
               case study’s technical notes
             </Link>
             ,{' '}
-            <Link href="/projects" className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
-              other engineering work
+            <Link href="/portfolio" className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
+              my portfolio
             </Link>{' '}
             or{' '}
             <a
