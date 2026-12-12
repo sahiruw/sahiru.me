@@ -1,6 +1,6 @@
 import { LuCheck } from 'react-icons/lu';
 import { Section, Eyebrow } from './ui';
-import AuditForm from './AuditForm';
+import ContactPanel from './ContactPanel';
 import { AUDIT_PRICE, SCHEDULING_URL, FIVERR_URL } from '../../lib/site';
 
 const includes = [
@@ -24,8 +24,9 @@ export default function AuditSection({ source = 'home', muted = true }: { source
             Book a workflow audit
           </h2>
           <p className="text-base sm:text-lg mt-4 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-            Tell me which workflow is giving you trouble. I&apos;ll reply within one business day with a time for the
-            call.
+            {SCHEDULING_URL
+              ? 'Pick a time that suits you, or tell me which workflow is giving you trouble and I’ll reply within one business day.'
+              : 'Tell me which workflow is giving you trouble. I’ll reply within one business day with a time for the call.'}
           </p>
 
           <p className="mt-6 text-2xl font-serif font-bold" style={{ color: 'var(--text)' }}>
@@ -57,29 +58,13 @@ export default function AuditSection({ source = 'home', muted = true }: { source
             </a>{' '}
             for small one-off jobs.
           </p>
-
-          {SCHEDULING_URL && (
-            <p className="mt-8 text-sm" style={{ color: 'var(--text-muted)' }}>
-              Prefer to pick a time yourself?{' '}
-              <a
-                href={SCHEDULING_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold underline underline-offset-4"
-                style={{ color: 'var(--text)' }}
-              >
-                Book a slot directly
-              </a>
-              .
-            </p>
-          )}
         </div>
 
         <div
           className="lg:col-span-7 p-5 sm:p-8 rounded-3xl border"
           style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
         >
-          <AuditForm source={source} />
+          <ContactPanel source={source} />
         </div>
       </div>
     </Section>

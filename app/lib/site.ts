@@ -12,7 +12,13 @@ export const FIVERR_URL = 'https://www.fiverr.com/sahiruw';
 // existing endpoint the old contact form used; messages go to Sahiru's inbox.
 export const FORM_ENDPOINT = 'https://formsubmit.co/ajax/6d6d9dcb376812e527dd50e5441956d4';
 
-// Optional scheduling link (Calendly or Cal.com). Leave null to hide it.
+// WhatsApp chat, opened with a first message already typed in.
+export const WHATSAPP_URL = `https://wa.me/94772626113?text=${encodeURIComponent(
+  'Hi Sahiru, I have a question about a workflow audit.',
+)}`;
+
+// Booking page (Cal.com or Calendly), e.g. 'https://cal.com/your-name/workflow-audit'.
+// Setting it adds a "Pick a time" tab next to the form. Leave null to hide it.
 export const SCHEDULING_URL: string | null = null;
 
 // Case study walkthrough. Use demo data only: no client name, logo,

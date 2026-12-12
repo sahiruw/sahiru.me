@@ -1,7 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { LuCheckCircle2, LuLoader2 } from 'react-icons/lu';
-import { FORM_ENDPOINT } from '../../lib/site';
+import { FORM_ENDPOINT, WHATSAPP_URL } from '../../lib/site';
 import { primaryButtonClass, primaryButtonStyle } from './ui';
 
 const SIZE_OPTIONS = ['1–5', '6–20', '21–100', '100+'];
@@ -163,7 +163,7 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
         <p role="alert" className="text-sm rounded-xl border p-4" style={{ borderColor: '#DC2626', color: 'var(--text)' }}>
           Sorry, your request didn&apos;t go through. Please try again in a minute, or message me on{' '}
           <a
-            href="https://wa.me/94772626113"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-4"
