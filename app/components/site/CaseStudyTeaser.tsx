@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LuArrowRight, LuPlay } from 'react-icons/lu';
 import { Section, SectionHeader } from './ui';
 import CaseStudyMedia from './CaseStudyMedia';
-import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE } from '../../lib/site';
+import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE, KOI_PATH, KOI_TILE } from '../../lib/site';
 
 function ReadMore({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -115,6 +115,46 @@ export default function CaseStudyTeaser() {
             style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
           >
             1-min walkthrough · made-up entries
+          </span>
+        </Link>
+      </div>
+      <div className="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="lg:order-2">
+          <SectionHeader
+            id="case-study-4-title"
+            eyebrow="Case study 04"
+            align="left"
+            title="A koi importer’s spreadsheet, rebuilt as an app"
+            intro="Purchases from breeders in Japan, shipping to buyers in the US, all in one 27-tab Google Sheet that broke whenever someone edited the wrong cell. Now it’s a web app, and the owner’s assistant can use it without touching prices."
+          />
+          <ReadMore href={KOI_PATH}>Read the full case study</ReadMore>
+        </div>
+        <Link
+          href={KOI_PATH}
+          aria-label="Open the koi import system case study"
+          className="lg:order-1 block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <Image
+            src={KOI_TILE}
+            alt="A printable koi photo sheet made by the app"
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-cover"
+          />
+          <span aria-hidden="true" className="absolute bottom-3 right-3">
+            <span
+              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
+            >
+              <LuPlay className="h-5 w-5 ml-0.5" />
+            </span>
+          </span>
+          <span
+            className="absolute bottom-3 left-3 font-mono text-[11px] px-2 py-1 rounded-md border"
+            style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          >
+            1-min walkthrough · names changed
           </span>
         </Link>
       </div>

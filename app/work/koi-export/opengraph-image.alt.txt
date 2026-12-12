@@ -1,0 +1,1 @@
+Case study: KoiTrade, a web app that replaced a koi importer’s 27-tab Google Sheet.

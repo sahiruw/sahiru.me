@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_PATH, RESUME_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH } from '../../lib/site';
 
 export default function SiteFooter() {
   return (
@@ -24,6 +24,9 @@ export default function SiteFooter() {
           </Link>
           <Link href={FIELD_SAFETY_PATH} className="hover:underline underline-offset-4 py-1">
             Field safety forms
+          </Link>
+          <Link href={KOI_PATH} className="hover:underline underline-offset-4 py-1">
+            Koi import system
           </Link>
           <Link href="/portfolio" className="hover:underline underline-offset-4 py-1">
             Portfolio

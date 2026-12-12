@@ -61,4 +61,14 @@ export const FIELD_SAFETY_MEDIA: CaseStudyMediaConfig = {
   previewAt: 0,
 };
 export const FIELD_SAFETY_TILE = '/work/field-safety-forms-tile.jpg';
+// Case study 04: koi import admin system (client kept anonymous).
+// Video recorded on a local copy with customer names changed.
+export const KOI_PATH = '/work/koi-export';
+export const KOI_MEDIA: CaseStudyMediaConfig = {
+  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/koi-export-demo-oVxoOqarPnkPAjounIbtshl9jKavGT.mp4',
+  poster: '/work/koi-export-poster.jpg',
+  startAt: 0,
+  previewAt: 0,
+};
+export const KOI_TILE = '/work/koi-export-tile.jpg';
 export const RESUME_PATH = '/Sahiru 1.2.1.pdf';

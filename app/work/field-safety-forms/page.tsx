@@ -5,7 +5,7 @@ import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
 import { Eyebrow } from '../../components/site/ui';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH, KOI_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Case study: field safety forms for a quarry contractor | Sahiru Wijesinghe',
@@ -183,6 +183,10 @@ export default function FieldSafetyCaseStudy() {
           ·{' '}
           <Link href={ASBESTOS_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
             asbestos survey reports
+          </Link>{' '}
+          ·{' '}
+          <Link href={KOI_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
+            koi import system
           </Link>
           .
         </p>
