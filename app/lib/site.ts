@@ -17,9 +17,9 @@ export const WHATSAPP_URL = `https://wa.me/94772626113?text=${encodeURIComponent
   'Hi Sahiru, I have a question about a workflow audit.',
 )}`;
 
-// Booking page (Cal.com or Calendly), e.g. 'https://cal.com/your-name/workflow-audit'.
+// Calendly event link, e.g. 'https://calendly.com/your-name/workflow-audit'.
 // Setting it adds a "Pick a time" tab next to the form. Leave null to hide it.
-export const SCHEDULING_URL: string | null = null;
+export const SCHEDULING_URL: string | null = 'https://calendly.com/sahiruwrcg/30min';
 
 // Case study walkthrough. Use demo data only: no client name, logo,
 // location names or real vendor details. Put the files in /public/work/.

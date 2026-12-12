@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { LuCalendarDays, LuExternalLink, LuPenLine } from 'react-icons/lu';
 import AuditForm from './AuditForm';
@@ -7,22 +7,36 @@ import { SCHEDULING_URL, WHATSAPP_URL } from '../../lib/site';
 
 type Tab = 'book' | 'form';
 
-// Cal.com needs ?embed=true to render without its own page chrome; Calendly ignores it.
-function embedUrl(url: string) {
-  return `${url}${url.includes('?') ? '&' : '?'}embed=true`;
-}
-
 /**
  * The ways to get in touch: pick a time, send the form, or chat on WhatsApp.
- * "Pick a time" only appears once SCHEDULING_URL is set in lib/site.ts, and the
- * calendar loads only when the visitor opens it, so it doesn't slow the page.
+ * The "Pick a time" tab appears when SCHEDULING_URL is set in lib/site.ts,
+ * and the calendar loads only when it is near the screen, so it doesn't slow
+ * the page.
  */
 export default function ContactPanel({ source = 'home' }: { source?: string }) {
-  const [tab, setTab] = useState<Tab>('form');
+  const [tab, setTab] = useState<Tab>(SCHEDULING_URL ? 'book' : 'form');
+  const [showCalendar, setShowCalendar] = useState(false);
+  const calendarRef = useRef<HTMLDivElement>(null);
+
+  // Load Calendly only when the calendar is close to the screen.
+  useEffect(() => {
+    const el = calendarRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setShowCalendar(true);
+        observer.disconnect();
+      },
+      { rootMargin: '400px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const tabs = [
-    { key: 'form' as const, label: 'Send details', Icon: LuPenLine },
     { key: 'book' as const, label: 'Pick a time', Icon: LuCalendarDays },
+    { key: 'form' as const, label: 'Send details', Icon: LuPenLine },
   ];
 
   return (
@@ -61,14 +75,19 @@ export default function ContactPanel({ source = 'home' }: { source?: string }) {
         <AuditForm source={source} />
       </div>
 
-      {SCHEDULING_URL && tab === 'book' && (
-        <div>
-          <iframe
-            src={embedUrl(SCHEDULING_URL)}
-            title="Pick a time for your workflow audit"
-            className="w-full h-[640px] rounded-xl border"
-            style={{ borderColor: 'var(--border)' }}
-          />
+      {/* Stays mounted, so a half-finished booking survives a tab switch */}
+      {SCHEDULING_URL && (
+        <div hidden={tab !== 'book'}>
+          <div ref={calendarRef} className="h-[700px]">
+            {showCalendar && (
+              <iframe
+                src={`${SCHEDULING_URL}${SCHEDULING_URL.includes('?') ? '&' : '?'}embed_domain=${window.location.host}&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=ff5a00`}
+                title="Pick a time for your workflow audit"
+                className="w-full h-full rounded-xl border"
+                style={{ borderColor: 'var(--border)' }}
+              />
+            )}
+          </div>
           <a
             href={SCHEDULING_URL}
             target="_blank"
