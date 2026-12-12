@@ -1,9 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
 import { LuCalendarDays, LuExternalLink, LuPenLine } from 'react-icons/lu';
 import AuditForm from './AuditForm';
-import { SCHEDULING_URL, WHATSAPP_URL } from '../../lib/site';
+import { SCHEDULING_URL } from '../../lib/site';
 
 type Tab = 'book' | 'form';
 
@@ -99,22 +98,6 @@ export default function ContactPanel({ source = 'home' }: { source?: string }) {
           </a>
         </div>
       )}
-
-      <div className="mt-6 pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
-        <p className="mb-3 text-sm text-center" style={{ color: 'var(--text-muted)' }}>
-          Have a quick question first?
-        </p>
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-xl border px-6 py-3.5 font-semibold text-base hover:underline underline-offset-4"
-          style={{ borderColor: 'var(--border)', color: 'var(--text)', background: 'var(--bg)' }}
-        >
-          <FaWhatsapp aria-hidden="true" className="text-xl" style={{ color: '#25D366' }} />
-          Chat on WhatsApp
-        </a>
-      </div>
     </div>
   );
 }

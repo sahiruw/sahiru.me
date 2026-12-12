@@ -1,7 +1,8 @@
+import { FaWhatsapp } from 'react-icons/fa';
 import { LuCheck } from 'react-icons/lu';
 import { Section, Eyebrow } from './ui';
 import ContactPanel from './ContactPanel';
-import { AUDIT_PRICE, SCHEDULING_URL, FIVERR_URL } from '../../lib/site';
+import { AUDIT_PRICE, SCHEDULING_URL, FIVERR_URL, WHATSAPP_URL } from '../../lib/site';
 
 const includes = [
   'A 60-minute call about one workflow',
@@ -58,6 +59,22 @@ export default function AuditSection({ source = 'home', muted = true }: { source
             </a>{' '}
             for small one-off jobs.
           </p>
+
+          <div className="mt-6 pt-6 border-t" style={{ borderColor: 'var(--border)' }}>
+            <p className="mb-3 text-sm" style={{ color: 'var(--text-muted)' }}>
+              Have a quick question first?
+            </p>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl border px-6 py-3.5 font-semibold text-base hover:underline underline-offset-4"
+              style={{ borderColor: 'var(--border)', color: 'var(--text)', background: 'var(--bg-card)' }}
+            >
+              <FaWhatsapp aria-hidden="true" className="text-xl" style={{ color: '#25D366' }} />
+              Chat on WhatsApp
+            </a>
+          </div>
         </div>
 
         <div
