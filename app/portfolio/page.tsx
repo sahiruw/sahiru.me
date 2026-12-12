@@ -4,7 +4,7 @@ import { LuArrowRight, LuFileText, LuGithub, LuLinkedin } from 'react-icons/lu';
 import PageShell from '../components/site/PageShell';
 import { Eyebrow } from '../components/site/ui';
 import { projects } from '../api/projects/projects';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, RESUME_PATH } from '../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_PATH, RESUME_PATH } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Portfolio | Sahiru Wijesinghe, Software Engineer',
@@ -185,6 +185,25 @@ export default function PortfolioPage() {
               <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 A phone form with in-form photos and material presets that fills a 30-page Word template and emails the
                 PDF and DOCX in the background. Next.js, Google Sheets, Google Drive, Google Workspace automation.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text)' }}>
+                Read the case study <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />
+              </span>
+            </Link>
+            <Link
+              href={FIELD_SAFETY_PATH}
+              className="sm:col-span-2 p-6 rounded-2xl border-2 block transition-colors"
+              style={{ background: 'var(--bg-card)', borderColor: 'var(--amber)' }}
+            >
+              <p className="text-xs font-mono uppercase tracking-wider" style={{ color: 'var(--amber-text)' }}>
+                Case study · Freelance
+              </p>
+              <h3 className="text-xl font-serif font-bold mt-2" style={{ color: 'var(--text)' }}>
+                Field safety forms for Robert Collins Company and Even Par Mine
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                MSHA pre-shift inspections, workplace exams and safety meetings that file their own PDFs and email alerts
+                with photos. Google Forms, Sheets and Apps Script, then Next.js phone forms on Vercel.
               </p>
               <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text)' }}>
                 Read the case study <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />

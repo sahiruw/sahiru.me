@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LuArrowRight, LuPlay } from 'react-icons/lu';
 import { Section, SectionHeader } from './ui';
 import CaseStudyMedia from './CaseStudyMedia';
-import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE } from '../../lib/site';
 
 function ReadMore({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -74,6 +74,47 @@ export default function CaseStudyTeaser() {
             style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
           >
             1-min walkthrough · made-up data
+          </span>
+        </Link>
+      </div>
+
+      <div className="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div>
+          <SectionHeader
+            id="case-study-3-title"
+            eyebrow="Case study 03"
+            align="left"
+            title="Field safety forms for a quarry contractor"
+            intro="Robert Collins Company’s crews scan a QR code on each machine. Inspections, workplace exams and safety meetings now file their own PDFs and email the right supervisor, with photos. Then I built the same system for a second company, Even Par Mine."
+          />
+          <ReadMore href={FIELD_SAFETY_PATH}>Read the full case study</ReadMore>
+        </div>
+        <Link
+          href={FIELD_SAFETY_PATH}
+          aria-label="Open the field safety forms case study"
+          className="block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <Image
+            src={FIELD_SAFETY_TILE}
+            alt="The pre-shift inspection form on a phone, with made-up entries"
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-cover"
+          />
+          <span aria-hidden="true" className="absolute bottom-3 right-3">
+            <span
+              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
+            >
+              <LuPlay className="h-5 w-5 ml-0.5" />
+            </span>
+          </span>
+          <span
+            className="absolute bottom-3 left-3 font-mono text-[11px] px-2 py-1 rounded-md border"
+            style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          >
+            1-min walkthrough · made-up entries
           </span>
         </Link>
       </div>

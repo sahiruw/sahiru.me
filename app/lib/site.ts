@@ -44,10 +44,21 @@ export type CaseStudyMediaConfig = {
 // Case study 02: on-site asbestos survey reports. Video and stills use demo data.
 export const ASBESTOS_PATH = '/work/asbestos-reports';
 export const ASBESTOS_MEDIA: CaseStudyMediaConfig = {
-  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/asbestos-reports-demo-ylY6GbAoP02m16oDoR4dwd0IVdc9ma.mp4',
+  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/asbestos-reports-demo-16Q4Tq0r8tmDnmeoRhTcw1dDvInU3Y.mp4',
   poster: '/work/asbestos-reports-poster.jpg',
   startAt: 0,
   previewAt: 0,
 };
 export const ASBESTOS_TILE = '/work/asbestos-reports-tile.jpg';
+
+// Case study 03: field safety forms for Robert Collins Company and Even Par Mine.
+// Video recorded in the live app with made-up entries (nothing submitted).
+export const FIELD_SAFETY_PATH = '/work/field-safety-forms';
+export const FIELD_SAFETY_MEDIA: CaseStudyMediaConfig = {
+  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/field-safety-forms-demo-Dp0PsY0fb8dp1BwxGvLHQUgtTP116C.mp4',
+  poster: '/work/field-safety-forms-poster.jpg',
+  startAt: 0,
+  previewAt: 0,
+};
+export const FIELD_SAFETY_TILE = '/work/field-safety-forms-tile.jpg';
 export const RESUME_PATH = '/Sahiru 1.2.1.pdf';
