@@ -2,8 +2,11 @@
 
 export const SITE_URL = 'https://sahiru.me';
 
-// TODO(Sahiru): replace with the real audit price, e.g. '$300'.
-export const AUDIT_PRICE = '$[AUDIT_PRICE]';
+// The workflow audit is free. Change this if you start charging for it.
+export const AUDIT_PRICE = 'Free';
+
+// Public marketplace profile, used for reviews and small one-off jobs.
+export const FIVERR_URL = 'https://www.fiverr.com/sahiruw';
 
 // Form delivery: FormSubmit.co (free, no account key needed). This is the
 // existing endpoint the old contact form used; messages go to Sahiru's inbox.

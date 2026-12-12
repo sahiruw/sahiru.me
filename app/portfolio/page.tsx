@@ -260,7 +260,7 @@ export default function PortfolioPage() {
             Running a business on spreadsheets that keep breaking?
           </p>
           <p className="mt-2 text-sm" style={{ color: 'var(--text-muted)' }}>
-            I also help businesses fix or replace them. Every project starts with a paid audit and a fixed quote.
+            I also help businesses fix or replace them. Every project starts with a free audit and a fixed quote.
           </p>
           <Link
             href="/#audit"

@@ -30,7 +30,7 @@ export default function Hero() {
         >
           Your operations run on spreadsheets that keep breaking.{' '}
           <span className="italic" style={{ color: 'var(--amber-text)' }}>
-            I replace them with systems your team can rely on.
+            I replace them with systems that don’t.
           </span>
         </h1>
 
@@ -52,7 +52,7 @@ export default function Hero() {
         </div>
 
         <p className="mt-4 text-xs sm:text-sm" style={{ color: 'var(--text-faint)' }}>
-          {AUDIT_PRICE} · 60-minute call and a written report · credited against any build
+          {AUDIT_PRICE} · 60-minute call and a written report · no obligation
         </p>
       </div>
 

@@ -45,7 +45,7 @@ export default function Problems() {
               <h3 className="text-lg font-bold font-serif mt-1 mb-1.5" style={{ color: 'var(--text)' }}>
                 {title}
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 {body}
               </p>
             </li>

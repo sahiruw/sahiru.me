@@ -1,11 +1,10 @@
 import { LuChevronDown } from 'react-icons/lu';
 import { Section, SectionHeader } from './site/ui';
-import { AUDIT_PRICE } from '../lib/site';
 
 const faqs = [
   {
     q: 'What does the audit include?',
-    a: `A 60-minute call where you walk me through the workflow, then a short written report: how it runs today, what it costs you, whether to fix or replace it, and a fixed quote for the work. The audit costs ${AUDIT_PRICE}, and that amount is credited against any build.`,
+    a: 'A 60-minute call where you walk me through the workflow, then a short written report: how it runs today, what it costs you, whether to fix or replace it, and a fixed quote for the work. The audit is free, and there’s no obligation to go ahead with the work.',
   },
   {
     q: 'What if I don’t need an app?',
@@ -27,7 +26,7 @@ const faqs = [
 
 export default function FAQ() {
   return (
-    <Section id="faq" labelledBy="faq-title">
+    <Section id="faq" labelledBy="faq-title" muted>
       <div className="max-w-3xl mx-auto">
         <SectionHeader id="faq-title" title="Questions you might have" />
         <div className="space-y-3">

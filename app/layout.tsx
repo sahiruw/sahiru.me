@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Sahiru Wijesinghe: workflow systems for small and mid-size businesses",
   description:
-    "I fix or replace the spreadsheets, scripts and manual handoffs your operations run on. Start with a paid workflow audit.",
+    "I fix or replace the spreadsheets, scripts and manual handoffs your operations run on. Start with a free workflow audit.",
   openGraph: { siteName: "Sahiru Wijesinghe", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
@@ -50,7 +50,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var t = localStorage.getItem('theme');
-                  if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                  if (t !== 'dark' && t !== 'light') t = 'light';
                   document.documentElement.setAttribute('data-theme', t);
                 } catch(e) {}
               })();

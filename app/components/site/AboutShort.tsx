@@ -20,7 +20,7 @@ export default function AboutShort() {
             from the University of Moratuwa.
           </p>
           <p>
-            For 6+ years I’ve automated spreadsheets and business workflows for 700+ freelance clients. Now I help
+            For 6+ years I’ve automated spreadsheets and business workflows across 700+ freelance projects. Now I help
             businesses replace the workflows that have outgrown the sheet.
           </p>
         </div>
@@ -29,9 +29,7 @@ export default function AboutShort() {
           className="mt-10 p-5 sm:p-6 rounded-2xl border text-sm leading-relaxed"
           style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
         >
-          <h3 className="font-mono text-xs uppercase tracking-wider mb-2" style={{ color: 'var(--text-faint)' }}>
-            For technical teams
-          </h3>
+
           <p>
             I work in TypeScript, React and Next.js, NestJS, Python, PostgreSQL, Google Apps Script and AWS. See
             the{' '}

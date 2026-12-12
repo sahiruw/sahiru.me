@@ -1,7 +1,7 @@
 import { LuCheck } from 'react-icons/lu';
 import { Section, Eyebrow } from './ui';
 import AuditForm from './AuditForm';
-import { AUDIT_PRICE, SCHEDULING_URL } from '../../lib/site';
+import { AUDIT_PRICE, SCHEDULING_URL, FIVERR_URL } from '../../lib/site';
 
 const includes = [
   'A 60-minute call about one workflow',
@@ -10,9 +10,9 @@ const includes = [
   'A fixed quote for the work',
 ];
 
-export default function AuditSection({ source = 'home' }: { source?: string }) {
+export default function AuditSection({ source = 'home', muted = true }: { source?: string; muted?: boolean }) {
   return (
-    <Section id="audit" labelledBy="audit-title" muted>
+    <Section id="audit" labelledBy="audit-title" muted={muted}>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5">
           <Eyebrow>Next step</Eyebrow>
@@ -31,7 +31,7 @@ export default function AuditSection({ source = 'home' }: { source?: string }) {
           <p className="mt-6 text-2xl font-serif font-bold" style={{ color: 'var(--text)' }}>
             {AUDIT_PRICE}
             <span className="block text-sm font-sans font-normal mt-1" style={{ color: 'var(--text-muted)' }}>
-              Credited against any build
+              No obligation to build anything
             </span>
           </p>
 
@@ -43,6 +43,20 @@ export default function AuditSection({ source = 'home' }: { source?: string }) {
               </li>
             ))}
           </ul>
+
+          <p className="mt-8 text-sm" style={{ color: 'var(--text-muted)' }}>
+            Just need one formula, macro or script fixed?{' '}
+            <a
+              href={FIVERR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4"
+              style={{ color: 'var(--text)' }}
+            >
+              Hire me on Fiverr
+            </a>{' '}
+            for small one-off jobs.
+          </p>
 
           {SCHEDULING_URL && (
             <p className="mt-8 text-sm" style={{ color: 'var(--text-muted)' }}>

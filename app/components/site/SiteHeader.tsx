@@ -7,7 +7,10 @@ const linkClass = 'px-2.5 sm:px-3 py-2 text-sm rounded-lg hover:underline underl
 export default function SiteHeader({ home = true, hasAudit = true }: { home?: boolean; hasAudit?: boolean }) {
   const prefix = home ? '' : '/';
   return (
-    <header className="relative z-20">
+    <header
+      className="sticky top-0 z-30 border-b backdrop-blur-md"
+      style={{ background: 'color-mix(in srgb, var(--bg) 88%, transparent)', borderColor: 'var(--border)' }}
+    >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
         <Link href="/" className="font-serif italic font-semibold text-base sm:text-lg whitespace-nowrap" style={{ color: 'var(--text)' }}>
           Sahiru Wijesinghe
@@ -22,13 +25,13 @@ export default function SiteHeader({ home = true, hasAudit = true }: { home?: bo
           <a href={`${prefix}#faq`} className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             FAQ
           </a>
-          <Link href="/portfolio" className={linkClass} style={{ color: 'var(--text-muted)' }}>
+          <Link href="/portfolio" className={`hidden sm:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             Portfolio
           </Link>
           <a
             href={hasAudit ? '#audit' : '/#audit'}
-            className={`hidden sm:inline-block font-semibold ${linkClass}`}
-            style={{ color: 'var(--amber-text)' }}
+            className="ml-1 sm:ml-2 inline-block rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap"
+            style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
           >
             Book an audit
           </a>

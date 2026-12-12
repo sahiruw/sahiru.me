@@ -12,7 +12,7 @@ export default function PageShell({
   hasAudit?: boolean;
 }) {
   return (
-    <div className="relative overflow-x-hidden min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+    <div className="relative overflow-x-clip min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg"

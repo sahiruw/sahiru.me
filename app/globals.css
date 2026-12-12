@@ -11,7 +11,7 @@
   /* Light mode palette */
   --bg:          #FAF9F7;
   --bg-card:     #FFFFFF;
-  --bg-muted:    #F1EFE9;
+  --bg-muted:    #EFEBE3;
   --border:      #E5E1D8;
   --text:        #1C1917;
   --text-muted:  #57534E;
@@ -30,7 +30,7 @@
 [data-theme="light"] {
   --bg:          #FAF9F7;
   --bg-card:     #FFFFFF;
-  --bg-muted:    #F1EFE9;
+  --bg-muted:    #EFEBE3;
   --border:      #E5E1D8;
   --text:        #1C1917;
   --text-muted:  #57534E;
@@ -49,7 +49,7 @@
 [data-theme="dark"] {
   --bg:          #0F172A;
   --bg-card:     #1E293B;
-  --bg-muted:    #162032;
+  --bg-muted:    #1B2639;
   --border:      #334155;
   --text:        #F8FAFC;
   --text-muted:  #CBD5E1;
@@ -64,26 +64,7 @@
   --scrollbar:   #334155;
 }
 
-/* Auto-detect browser preference when no explicit theme is set */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:          #0F172A;
-    --bg-card:     #1E293B;
-    --bg-muted:    #162032;
-    --border:      #334155;
-    --text:        #F8FAFC;
-    --text-muted:  #CBD5E1;
-    --text-faint:  #94A3B8;
-    --amber:       #F59E0B;
-    --amber-text:  #FBBF24;
-    --on-amber:    #1C1917;
-    --danger:      #F87171;
-    --amber-light: rgba(245,158,11,0.12);
-    --violet:      #8B5CF6;
-    --scrollbar-bg:#1E293B;
-    --scrollbar:   #334155;
-  }
-}
+/* Light is the default; dark applies only when chosen with the toggle. */
 
 /* ─── Base Styles ────────────────────────────────────────────────────────── */
 html {
@@ -145,3 +126,6 @@ body {
 @layer utilities {
   .text-balance { text-wrap: balance; }
 }
+
+/* Keep jump-link targets clear of the sticky header */
+section[id], [id="main"] { scroll-margin-top: 4.5rem; }

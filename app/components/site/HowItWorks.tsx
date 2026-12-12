@@ -4,7 +4,7 @@ import { AUDIT_PRICE } from '../../lib/site';
 const steps = [
   {
     title: 'Workflow audit',
-    body: 'A 60-minute call plus a short written report: how the workflow runs now, what it costs you, whether to fix or replace it, and a fixed quote. Credited against any build.',
+    body: 'A 60-minute call plus a short written report: how the workflow runs now, what it costs you, whether to fix or replace it, and a fixed quote. No obligation to go ahead.',
     price: AUDIT_PRICE,
     start: true,
   },
@@ -32,7 +32,7 @@ export default function HowItWorks() {
         id="how-it-works-title"
         eyebrow="How it works"
         title="Start small. Decide with real numbers."
-        intro="Every engagement starts with a paid audit. You get a clear answer and a fixed quote before you commit to anything bigger."
+        intro="Every engagement starts with a free audit. You get a clear answer and a fixed quote before you commit to anything bigger."
       />
 
       {/* A connected sequence: vertical rail on mobile, horizontal on large screens */}
@@ -63,7 +63,7 @@ export default function HowItWorks() {
                 </span>
               )}
             </h3>
-            <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[15px] leading-relaxed mb-3" style={{ color: 'var(--text-muted)' }}>
               {step.body}
             </p>
             <p className="text-sm font-semibold" style={{ color: step.start ? 'var(--amber-text)' : 'var(--text)' }}>

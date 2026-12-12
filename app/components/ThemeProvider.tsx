@@ -9,19 +9,18 @@ interface ThemeContextValue {
   toggle: () => void;
 }
 
-const ThemeContext = createContext<ThemeContextValue>({ theme: 'dark', mounted: false, toggle: () => {} });
+const ThemeContext = createContext<ThemeContextValue>({ theme: 'light', mounted: false, toggle: () => {} });
 
 // The inline script in layout.tsx sets data-theme before first paint, so the
 // page can render on the server; only the toggle waits for the resolved theme.
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const attr = document.documentElement.getAttribute('data-theme') as Theme | null;
     const saved = localStorage.getItem('theme') as Theme | null;
-    const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const resolved = attr ?? saved ?? preferred;
+    const resolved = attr ?? saved ?? 'light';
     setTheme(resolved);
     document.documentElement.setAttribute('data-theme', resolved);
     setMounted(true);

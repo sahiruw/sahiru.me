@@ -50,7 +50,7 @@ export default function HowIWork() {
               <h3 className="text-base font-bold mb-1.5" style={{ color: 'var(--text)' }}>
                 {title}
               </h3>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+              <p className="text-[15px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 {body}
               </p>
             </li>

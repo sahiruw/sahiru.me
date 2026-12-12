@@ -146,51 +146,7 @@ export default function RestaurantOrderingCaseStudy() {
           Now in final testing. Results will be added after the first month live.
         </p>
 
-        <section aria-labelledby="technical-notes" className="mt-16 pt-10 border-t" style={{ borderColor: 'var(--border)' }}>
-          <h2
-            id="technical-notes"
-            className="text-2xl sm:text-3xl font-serif font-bold tracking-tight mb-2 scroll-mt-4"
-            style={{ color: 'var(--text)' }}
-          >
-            Technical notes
-          </h2>
-          <p className="text-sm mb-6" style={{ color: 'var(--text-faint)' }}>
-            For technical readers.
-          </p>
-          <div className="rounded-2xl border overflow-hidden" style={{ borderColor: 'var(--border)' }}>
-            <table className="w-full text-left text-sm sm:text-base">
-              <thead className="sr-only">
-                <tr>
-                  <th scope="col">Area</th>
-                  <th scope="col">Detail</th>
-                </tr>
-              </thead>
-              <tbody>
-                {technicalNotes.map(([area, detail], i) => (
-                  <tr
-                    key={area}
-                    className="flex flex-col sm:table-row"
-                    style={{
-                      background: i % 2 ? 'var(--bg-muted)' : 'var(--bg-card)',
-                      borderTop: i ? '1px solid var(--border)' : undefined,
-                    }}
-                  >
-                    <th
-                      scope="row"
-                      className="px-5 pt-4 sm:py-4 sm:w-40 align-top font-mono text-xs sm:text-sm uppercase tracking-wider font-semibold"
-                      style={{ color: 'var(--amber-text)' }}
-                    >
-                      {area}
-                    </th>
-                    <td className="px-5 pt-1 pb-4 sm:py-4 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                      {detail}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+        
       </article>
 
       <AuditSection source="case-study" />
