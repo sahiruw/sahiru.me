@@ -18,9 +18,18 @@ export const SCHEDULING_URL: string | null = null;
 // Case study walkthrough. Use demo data only: no client name, logo,
 // location names or real vendor details. Put the files in /public/work/.
 // e.g. { src: '/work/restaurant-ordering.mp4', poster: '/work/restaurant-ordering-poster.jpg' }
-export const CASE_STUDY_MEDIA: { src: string | null; poster: string | null } = {
-  src: null,
+// Without a poster image, the player shows a frame from the video itself:
+// startAt (seconds) for the case study player, previewAt for the home page tile.
+export const CASE_STUDY_MEDIA: {
+  src: string | null;
+  poster: string | null;
+  startAt: number;
+  previewAt: number;
+} = {
+  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/demo-x0RF3k9FPdTc4osdfZrc4uGgGTqbkX.mp4',
   poster: null,
+  startAt: 3,
+  previewAt: 25,
 };
 
 export const CASE_STUDY_PATH = '/work/restaurant-ordering';

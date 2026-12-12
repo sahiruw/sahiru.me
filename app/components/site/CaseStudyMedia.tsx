@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { LuPlay } from 'react-icons/lu';
 import { CountScreenMock } from './Mocks';
 import { CASE_STUDY_MEDIA } from '../../lib/site';
 
@@ -9,7 +10,7 @@ import { CASE_STUDY_MEDIA } from '../../lib/site';
  * Until CASE_STUDY_MEDIA is filled in, both show an illustration with demo data.
  */
 export default function CaseStudyMedia({ mode = 'video' }: { mode?: 'video' | 'poster' }) {
-  const { src, poster } = CASE_STUDY_MEDIA;
+  const { src, poster, startAt, previewAt } = CASE_STUDY_MEDIA;
 
   if (mode === 'video' && src) {
     return (
@@ -17,13 +18,50 @@ export default function CaseStudyMedia({ mode = 'video' }: { mode?: 'video' | 'p
         className="w-full aspect-video rounded-2xl border"
         style={{ borderColor: 'var(--border)', background: '#000' }}
         controls
-        preload="none"
+        preload="metadata"
         playsInline
         poster={poster ?? undefined}
         aria-label="Two-minute walkthrough of the ordering app, using demo data"
       >
-        <source src={src} type="video/mp4" />
+        <source src={poster ? src : `${src}#t=${startAt}`} type="video/mp4" />
       </video>
+    );
+  }
+
+  // Home page tile with no poster image: a still frame from the video itself.
+  if (mode === 'poster' && src && !poster) {
+    return (
+      <div
+        className="relative w-full aspect-video rounded-2xl border overflow-hidden group"
+        style={{ borderColor: 'var(--border)', background: '#10262A' }}
+      >
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          src={`${src}#t=${previewAt}`}
+          preload="metadata"
+          muted
+          playsInline
+          tabIndex={-1}
+          aria-hidden="true"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 right-3"
+        >
+          <span
+            className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+            style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
+          >
+            <LuPlay className="h-5 w-5 ml-0.5" />
+          </span>
+        </span>
+        <span
+          className="absolute bottom-3 left-3 font-mono text-[11px] px-2 py-1 rounded-md border"
+          style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+        >
+          2-min walkthrough · demo data
+        </span>
+      </div>
     );
   }
 
