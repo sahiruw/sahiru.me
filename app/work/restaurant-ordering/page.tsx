@@ -5,7 +5,7 @@ import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
 import { Eyebrow } from '../../components/site/ui';
-import { CASE_STUDY_PATH } from '../../lib/site';
+import { CASE_STUDY_MEDIA, CASE_STUDY_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Case study: one ordering app for three restaurants | Sahiru Wijesinghe',
@@ -95,9 +95,11 @@ export default function RestaurantOrderingCaseStudy() {
         {/* 2-minute walkthrough video (demo data only) */}
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia mode="video" />
-          <figcaption className="mt-3 text-sm text-center" style={{ color: 'var(--text-faint)' }}>
-            2-minute walkthrough, recorded with demo data
-          </figcaption>
+          {CASE_STUDY_MEDIA.src && (
+            <figcaption className="mt-3 text-sm text-center" style={{ color: 'var(--text-faint)' }}>
+              2-minute walkthrough, recorded with demo data
+            </figcaption>
+          )}
         </figure>
 
         <H2>What was going wrong</H2>

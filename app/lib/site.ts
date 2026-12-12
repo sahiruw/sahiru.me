@@ -26,7 +26,7 @@ export const CASE_STUDY_MEDIA: {
   startAt: number;
   previewAt: number;
 } = {
-  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/demo-x0RF3k9FPdTc4osdfZrc4uGgGTqbkX.mp4',
+  src: null,
   poster: null,
   startAt: 3,
   previewAt: 25,
