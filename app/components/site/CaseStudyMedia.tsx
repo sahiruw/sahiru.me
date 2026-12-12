@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { LuPlay } from 'react-icons/lu';
 import { CountScreenMock } from './Mocks';
-import { CASE_STUDY_MEDIA } from '../../lib/site';
+import { CASE_STUDY_MEDIA, type CaseStudyMediaConfig } from '../../lib/site';
 
 /**
  * Walkthrough video for the restaurant case study.
@@ -9,8 +9,16 @@ import { CASE_STUDY_MEDIA } from '../../lib/site';
  * - mode="poster": just the poster image, for the home page teaser.
  * Until CASE_STUDY_MEDIA is filled in, both show an illustration with demo data.
  */
-export default function CaseStudyMedia({ mode = 'video' }: { mode?: 'video' | 'poster' }) {
-  const { src, poster, startAt, previewAt } = CASE_STUDY_MEDIA;
+export default function CaseStudyMedia({
+  mode = 'video',
+  media = CASE_STUDY_MEDIA,
+  label = 'Two-minute walkthrough of the ordering app, using demo data',
+}: {
+  mode?: 'video' | 'poster';
+  media?: CaseStudyMediaConfig;
+  label?: string;
+}) {
+  const { src, poster, startAt, previewAt } = media;
 
   if (mode === 'video' && src) {
     return (
@@ -21,9 +29,9 @@ export default function CaseStudyMedia({ mode = 'video' }: { mode?: 'video' | 'p
         preload="metadata"
         playsInline
         poster={poster ?? undefined}
-        aria-label="Two-minute walkthrough of the ordering app, using demo data"
+        aria-label={label}
       >
-        <source src={poster ? src : `${src}#t=${startAt}`} type="video/mp4" />
+        <source src={poster || !startAt ? src : `${src}#t=${startAt}`} type="video/mp4" />
       </video>
     );
   }

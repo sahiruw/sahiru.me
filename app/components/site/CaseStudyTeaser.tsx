@@ -1,8 +1,22 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import { LuArrowRight } from 'react-icons/lu';
+import { LuArrowRight, LuPlay } from 'react-icons/lu';
 import { Section, SectionHeader } from './ui';
 import CaseStudyMedia from './CaseStudyMedia';
-import { CASE_STUDY_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH } from '../../lib/site';
+
+function ReadMore({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="-mt-4 inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-[var(--amber)] py-2"
+      style={{ color: 'var(--text)' }}
+    >
+      {children}
+      <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />
+    </Link>
+  );
+}
 
 export default function CaseStudyTeaser() {
   return (
@@ -11,22 +25,56 @@ export default function CaseStudyTeaser() {
         <div>
           <SectionHeader
             id="case-study-title"
-            eyebrow="Case study"
+            eyebrow="Case study 01"
             align="left"
             title="Three restaurants, one ordering app"
             intro="A restaurant group ordered from three copies of the same Google Sheet, and some orders never reached their suppliers, so I replaced all three with one app the owner runs himself."
           />
-          <Link
-            href={CASE_STUDY_PATH}
-            className="-mt-4 inline-flex items-center gap-2 font-semibold underline underline-offset-4 decoration-[var(--amber)] py-2"
-            style={{ color: 'var(--text)' }}
-          >
-            Read the full case study
-            <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />
-          </Link>
+          <ReadMore href={CASE_STUDY_PATH}>Read the full case study</ReadMore>
         </div>
         <Link href={CASE_STUDY_PATH} aria-label="Open the restaurant ordering case study" className="block rounded-2xl">
           <CaseStudyMedia mode="poster" />
+        </Link>
+      </div>
+
+      <div className="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="lg:order-2">
+          <SectionHeader
+            id="case-study-2-title"
+            eyebrow="Case study 02"
+            align="left"
+            title="Asbestos survey reports, written on site"
+            intro="A surveyor kept notes in a notebook and typed every Word report at home. Now he fills in one form on his phone, and the finished 30-page report arrives by email as a PDF and an editable Word file."
+          />
+          <ReadMore href={ASBESTOS_PATH}>Read the full case study</ReadMore>
+        </div>
+        <Link
+          href={ASBESTOS_PATH}
+          aria-label="Open the asbestos survey reports case study"
+          className="lg:order-1 block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <Image
+            src={ASBESTOS_TILE}
+            alt="The survey form on a phone, shown with made-up data"
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-cover"
+          />
+          <span aria-hidden="true" className="absolute bottom-3 right-3">
+            <span
+              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
+            >
+              <LuPlay className="h-5 w-5 ml-0.5" />
+            </span>
+          </span>
+          <span
+            className="absolute bottom-3 left-3 font-mono text-[11px] px-2 py-1 rounded-md border"
+            style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          >
+            1-min walkthrough · made-up data
+          </span>
         </Link>
       </div>
     </Section>

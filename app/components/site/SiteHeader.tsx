@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import ThemeToggle from '../ThemeToggle';
-import { CASE_STUDY_PATH } from '../../lib/site';
 
 const linkClass = 'px-2.5 sm:px-3 py-2 text-sm rounded-lg hover:underline underline-offset-4';
 
@@ -16,9 +15,9 @@ export default function SiteHeader({ home = true, hasAudit = true }: { home?: bo
           Sahiru Wijesinghe
         </Link>
         <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
-          <Link href={CASE_STUDY_PATH} className={`hidden md:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
-            Case study
-          </Link>
+          <a href={`${prefix}#case-study`} className={`hidden md:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+            Case studies
+          </a>
           <a href={`${prefix}#how-it-works`} className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             How it works
           </a>

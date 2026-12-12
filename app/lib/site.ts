@@ -33,4 +33,21 @@ export const CASE_STUDY_MEDIA: {
 };
 
 export const CASE_STUDY_PATH = '/work/restaurant-ordering';
+
+export type CaseStudyMediaConfig = {
+  src: string | null;
+  poster: string | null;
+  startAt: number;
+  previewAt: number;
+};
+
+// Case study 02: on-site asbestos survey reports. Video and stills use demo data.
+export const ASBESTOS_PATH = '/work/asbestos-reports';
+export const ASBESTOS_MEDIA: CaseStudyMediaConfig = {
+  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/asbestos-reports-demo-ylY6GbAoP02m16oDoR4dwd0IVdc9ma.mp4',
+  poster: '/work/asbestos-reports-poster.jpg',
+  startAt: 0,
+  previewAt: 0,
+};
+export const ASBESTOS_TILE = '/work/asbestos-reports-tile.jpg';
 export const RESUME_PATH = '/Sahiru 1.2.1.pdf';

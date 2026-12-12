@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CASE_STUDY_PATH, RESUME_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, RESUME_PATH } from '../../lib/site';
 
 export default function SiteFooter() {
   return (
@@ -17,7 +17,10 @@ export default function SiteFooter() {
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href={CASE_STUDY_PATH} className="hover:underline underline-offset-4 py-1">
-            Case study
+            Restaurant ordering
+          </Link>
+          <Link href={ASBESTOS_PATH} className="hover:underline underline-offset-4 py-1">
+            Asbestos reports
           </Link>
           <Link href="/portfolio" className="hover:underline underline-offset-4 py-1">
             Portfolio
