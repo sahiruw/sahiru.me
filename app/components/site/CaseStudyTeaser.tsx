@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LuArrowRight, LuPlay } from 'react-icons/lu';
 import { Section, SectionHeader } from './ui';
 import CaseStudyMedia from './CaseStudyMedia';
-import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE, KOI_PATH, KOI_TILE } from '../../lib/site';
+import { ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, EWA_PATH, EWA_TILE, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE, KOI_PATH, KOI_TILE } from '../../lib/site';
 
 function ReadMore({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -155,6 +155,46 @@ export default function CaseStudyTeaser() {
             style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
           >
             1-min walkthrough · names changed
+          </span>
+        </Link>
+      </div>
+      <div className="mt-16 sm:mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div>
+          <SectionHeader
+            id="case-study-5-title"
+            eyebrow="Case study 05 · AI automation"
+            align="left"
+            title="About 1,000 utility bills a month, read by AI"
+            intro="A property management company typed every electricity and water bill PDF into Excel. Now a Make.com automation reads them with AI, writes one tab per building with last month alongside, and emails the team the link."
+          />
+          <ReadMore href={EWA_PATH}>Read the full case study</ReadMore>
+        </div>
+        <Link
+          href={EWA_PATH}
+          aria-label="Open the AI utility bill reading case study"
+          className="block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          style={{ borderColor: 'var(--border)' }}
+        >
+          <Image
+            src={EWA_TILE}
+            alt="The AI step that pulls 17 fields out of each bill, in Make.com"
+            fill
+            sizes="(max-width: 1024px) 100vw, 560px"
+            className="object-cover"
+          />
+          <span aria-hidden="true" className="absolute bottom-3 right-3">
+            <span
+              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
+            >
+              <LuPlay className="h-5 w-5 ml-0.5" />
+            </span>
+          </span>
+          <span
+            className="absolute bottom-3 left-3 font-mono text-[11px] px-2 py-1 rounded-md border"
+            style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
+          >
+            1-min walkthrough · live Make.com scenario
           </span>
         </Link>
       </div>

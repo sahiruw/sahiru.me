@@ -1,0 +1,1 @@
+Case study: a Make.com scenario that reads about 1,000 utility bill PDFs a month with AI and writes them to a spreadsheet.

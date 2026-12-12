@@ -5,7 +5,7 @@ import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
 import { Eyebrow } from '../../components/site/ui';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_PATH, KOI_MEDIA, KOI_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_MEDIA, KOI_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
   title: 'Case study: a koi importer’s spreadsheet, rebuilt as a web app | Sahiru Wijesinghe',
@@ -195,6 +195,10 @@ export default function KoiCaseStudy() {
           ·{' '}
           <Link href={FIELD_SAFETY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
             field safety forms
+          </Link>{' '}
+          ·{' '}
+          <Link href={EWA_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
+            AI bill reading
           </Link>
           .
         </p>

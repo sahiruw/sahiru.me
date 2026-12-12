@@ -4,7 +4,7 @@ import { LuArrowRight, LuFileText, LuGithub, LuLinkedin } from 'react-icons/lu';
 import PageShell from '../components/site/PageShell';
 import { Eyebrow } from '../components/site/ui';
 import { projects } from '../api/projects/projects';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH } from '../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH } from '../lib/site';
 
 export const metadata: Metadata = {
   title: 'Portfolio | Sahiru Wijesinghe, Software Engineer',
@@ -223,6 +223,26 @@ export default function PortfolioPage() {
               <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                 Bulk purchase upload, per-breeder shipping, invoices and packing lists in Excel, photo PDFs from Google
                 Drive, and admin and assistant roles. Next.js, Supabase (PostgreSQL), Google Drive API.
+              </p>
+              <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text)' }}>
+                Read the case study <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />
+              </span>
+            </Link>
+            <Link
+              href={EWA_PATH}
+              className="sm:col-span-2 p-6 rounded-2xl border-2 block transition-colors"
+              style={{ background: 'var(--bg-card)', borderColor: 'var(--amber)' }}
+            >
+              <p className="text-xs font-mono uppercase tracking-wider" style={{ color: 'var(--amber-text)' }}>
+                Case study · AI automation
+              </p>
+              <h3 className="text-xl font-serif font-bold mt-2" style={{ color: 'var(--text)' }}>
+                AI that reads about 1,000 utility bills a month
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+                Make.com scenarios that pick up bill PDFs from ten inboxes, extract 17 fields with AI, and write one
+                spreadsheet tab per building with last month alongside. Make.com, Make AI Toolkit, Zoho Mail, WorkDrive and
+                Sheet.
               </p>
               <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold" style={{ color: 'var(--text)' }}>
                 Read the case study <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />

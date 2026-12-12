@@ -77,4 +77,14 @@ export const KOI_MEDIA: CaseStudyMediaConfig = {
   previewAt: 0,
 };
 export const KOI_TILE = '/work/koi-export-tile.jpg';
+// Case study 05: Make.com + AI utility bill extraction (client kept anonymous).
+// Video shows the live Make.com scenario; the spreadsheet in it is sample data.
+export const EWA_PATH = '/work/ewa-bills';
+export const EWA_MEDIA: CaseStudyMediaConfig = {
+  src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/ewa-bills-demo-Qh53oAKyeoFi01AlxgemPsXy94Sjrk.mp4',
+  poster: '/work/ewa-bills-poster.jpg',
+  startAt: 0,
+  previewAt: 0,
+};
+export const EWA_TILE = '/work/ewa-bills-tile.jpg';
 export const RESUME_PATH = '/Sahiru 1.2.1.pdf';
