@@ -1,82 +1,42 @@
-'use client';
-import { useRouter, useParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { LuArrowLeft, LuCheckCircle, LuAlertTriangle, LuLightbulb, LuCalendar } from 'react-icons/lu';
 import ThemeToggle from '../../components/ThemeToggle';
+import { projects } from '../../api/projects/projects';
 
-interface ProjectDetail {
-    id: number;
-    title: string;
-    category: string;
-    imageUrl: string;
-    shortDescription: string;
-    tags: string[];
-    urls: { url: string; title: string; type?: string }[];
-    color: string;
-    problem: string;
-    solution: string;
-    architecture: string;
-    results: string[];
-    challenges?: string;
-    lessonsLearned?: string;
+type Props = { params: { id: string } };
+
+// Only the projects in the list exist; any other id is a real 404.
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+    return projects.map((p) => ({ id: String(p.id) }));
 }
 
-const ProjectPage = () => {
-    const router = useRouter();
-    const { id } = useParams();
-    const [project, setProject] = useState<ProjectDetail | null>(null);
-    const [loading, setLoading] = useState(true);
+const findProject = (id: string) => projects.find((p) => String(p.id) === id);
 
-    useEffect(() => {
-        if (id) {
-            fetch(`/api/projects/${id}`)
-                .then(response => response.json())
-                .then(data => {
-                    setProject(data?.data || null);
-                    setLoading(false);
-                })
-                .catch(error => {
-                    console.error('Error fetching project data:', error);
-                    setLoading(false);
-                });
-        }
-    }, [id]);
+export function generateMetadata({ params }: Props): Metadata {
+    const project = findProject(params.id);
+    if (!project) return {};
+    const url = `/projects/${project.id}`;
+    return {
+        title: `${project.title} | Sahiru Wijesinghe`,
+        description: project.shortDescription,
+        alternates: { canonical: url },
+        openGraph: {
+            title: project.title,
+            description: project.shortDescription,
+            url,
+            type: 'article',
+            images: ['/opengraph-image.png'],
+        },
+    };
+}
 
-    if (loading) {
-        return (
-            <div
-                className="min-h-screen relative flex items-center justify-center px-4"
-                style={{ background: 'var(--bg)', color: 'var(--text)' }}
-            >
-                <ThemeToggle />
-                <div className="text-xs font-mono animate-pulse" style={{ color: 'var(--text-muted)' }}>
-                    Loading project details...
-                </div>
-            </div>
-        );
-    }
-
-    if (!project) {
-        return (
-            <div
-                className="min-h-screen relative flex flex-col items-center justify-center px-4 text-center"
-                style={{ background: 'var(--bg)', color: 'var(--text)' }}
-            >
-                <ThemeToggle />
-                <h1 className="text-2xl font-serif font-bold mb-4" style={{ color: 'var(--text)' }}>
-                    Project Not Found
-                </h1>
-                <Link
-                    href="/projects"
-                    className="text-xs font-mono inline-flex items-center gap-2 hover:opacity-80 transition-opacity"
-                    style={{ color: 'var(--amber-text)' }}
-                >
-                    <LuArrowLeft /> Return to Projects
-                </Link>
-            </div>
-        );
-    }
+const ProjectPage = ({ params }: Props) => {
+    const project = findProject(params.id);
+    if (!project) notFound();
 
     return (
         <div
@@ -92,13 +52,13 @@ const ProjectPage = () => {
             <div className="max-w-5xl mx-auto relative z-10">
                 
                 {/* Back navigation */}
-                <button 
-                    onClick={() => router.back()}
+                <Link
+                    href="/projects"
                     className="inline-flex items-center gap-2 text-xs font-mono font-semibold mb-8 transition-colors hover:opacity-80 cursor-pointer"
                     style={{ color: 'var(--amber-text)' }}
                 >
-                    <LuArrowLeft className="text-sm" /> Back
-                </button>
+                    <LuArrowLeft className="text-sm" /> All engineering work
+                </Link>
 
                 {/* Header */}
                 <div className="mb-10 border-b pb-8" style={{ borderColor: 'var(--border)' }}>

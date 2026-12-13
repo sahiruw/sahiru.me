@@ -1,6 +1,14 @@
 // Single place for values Sahiru needs to fill in or change.
 
-export const SITE_URL = 'https://sahiru.me';
+// sahiru.me redirects to www, so every canonical and share URL uses www.
+export const SITE_URL = 'https://www.sahiru.me';
+
+// One plain description, reused in metadata, structured data and llms.txt.
+export const SITE_DESCRIPTION =
+  'Sahiru Wijesinghe is a freelance developer in Sri Lanka who replaces spreadsheet-based systems with web apps and adds AI automation for small businesses.';
+
+export const GITHUB_URL = 'https://github.com/sahiruw';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/sahiruw/';
 
 // The workflow audit is free. Change this if you start charging for it.
 export const AUDIT_PRICE = 'Free';

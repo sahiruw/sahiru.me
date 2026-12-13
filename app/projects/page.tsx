@@ -1,35 +1,9 @@
-'use client';
-import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { LuArrowLeft, LuCheckCircle, LuArrowRight } from 'react-icons/lu';
 import ThemeToggle from '../components/ThemeToggle';
-
-interface Project {
-    id: number;
-    title: string;
-    category: string;
-    shortDescription: string;
-    tags: string[];
-    urls: { url: string; title: string }[];
-    problem: string;
-    solution: string;
-    results: string[];
-}
+import { projects } from '../api/projects/projects';
 
 const Projects = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-
-  useEffect(() => {
-      fetch('/api/projects')
-          .then((res) => res.json())
-          .then((data) => {
-              if (Array.isArray(data.message)) {
-                  setProjects(data.message);
-              }
-          })
-          .catch((err) => console.error("Error loading projects:", err));
-  }, []);
-
   return (
     <div
       className="min-h-screen relative overflow-x-hidden px-4 sm:px-6 lg:px-8 py-12"

@@ -4,13 +4,14 @@ import { LuArrowLeft } from 'react-icons/lu';
 import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
+import { CaseStudySummary, RelatedWork } from '../../components/site/CaseStudyExtras';
 import { Eyebrow } from '../../components/site/ui';
-import { ASBESTOS_MEDIA, ASBESTOS_PATH, CASE_STUDY_PATH } from '../../lib/site';
+import { ASBESTOS_MEDIA, ASBESTOS_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Case study: asbestos survey reports written on site | Sahiru Wijesinghe',
+  title: 'Asbestos survey report form: phone to Word and PDF | Sahiru Wijesinghe',
   description:
-    'An asbestos surveyor wrote notes on site and typed every Word report at home. Now he fills one form on his phone and the finished report arrives by email.',
+    'A UK asbestos surveyor fills in one form on his phone, and the finished 30-page report arrives by email as a PDF and an editable Word file.',
   alternates: { canonical: ASBESTOS_PATH },
   openGraph: {
     title: 'He surveyed all day, then typed reports all evening.',
@@ -55,11 +56,11 @@ export default function AsbestosReportsCaseStudy() {
     <PageShell home={false}>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
-          href="/"
+          href="/work"
           className="inline-flex items-center gap-2 text-sm font-mono mb-8 py-1 hover:underline underline-offset-4"
           style={{ color: 'var(--amber-text)' }}
         >
-          <LuArrowLeft aria-hidden="true" /> Home
+          <LuArrowLeft aria-hidden="true" /> All case studies
         </Link>
 
         <div>
@@ -78,6 +79,8 @@ export default function AsbestosReportsCaseStudy() {
           survey became a Word report, typed and laid out one at a time. Now the surveyor fills in one form on his phone
           and the finished report is waiting in his inbox.
         </p>
+
+        <CaseStudySummary path={ASBESTOS_PATH} />
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
@@ -148,16 +151,7 @@ export default function AsbestosReportsCaseStudy() {
           Google Workspace automation fills the Word template, makes the PDF and emails both files.
         </p>
 
-        <p
-          className="mt-10 p-4 rounded-xl border text-base"
-          style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)', color: 'var(--text-muted)' }}
-        >
-          Also see{' '}
-          <Link href={CASE_STUDY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            case study 01: one ordering app for three restaurants
-          </Link>
-          .
-        </p>
+        <RelatedWork path={ASBESTOS_PATH} />
       </article>
 
       <AuditSection source="case-study-asbestos" />

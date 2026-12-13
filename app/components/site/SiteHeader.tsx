@@ -15,9 +15,9 @@ export default function SiteHeader({ home = true, hasAudit = true }: { home?: bo
           Sahiru Wijesinghe
         </Link>
         <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
-          <a href={`${prefix}#case-study`} className={`hidden md:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+          <Link href="/work" className={`hidden md:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             Case studies
-          </a>
+          </Link>
           <a href={`${prefix}#how-it-works`} className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             How it works
           </a>

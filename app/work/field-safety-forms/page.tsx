@@ -4,13 +4,14 @@ import { LuArrowLeft } from 'react-icons/lu';
 import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
+import { CaseStudySummary, RelatedWork } from '../../components/site/CaseStudyExtras';
 import { Eyebrow } from '../../components/site/ui';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH, KOI_PATH } from '../../lib/site';
+import { FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Case study: field safety forms for a quarry contractor | Sahiru Wijesinghe',
+  title: 'Pre-shift inspection forms with QR codes for MSHA sites | Sahiru Wijesinghe',
   description:
-    'Pre-shift inspections, workplace exams and safety meetings for Robert Collins Company, from QR code to filed PDF and alert email. Then the same system for Even Par Mine.',
+    'Pre-shift inspection, workplace exam and safety meeting forms for a quarry contractor: scan a QR code, fill in the form, and the PDF files and emails itself.',
   alternates: { canonical: FIELD_SAFETY_PATH },
   openGraph: {
     title: 'Every machine checked before every shift, and nobody forwarding PDFs.',
@@ -65,11 +66,11 @@ export default function FieldSafetyCaseStudy() {
     <PageShell home={false}>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
-          href="/"
+          href="/work"
           className="inline-flex items-center gap-2 text-sm font-mono mb-8 py-1 hover:underline underline-offset-4"
           style={{ color: 'var(--amber-text)' }}
         >
-          <LuArrowLeft aria-hidden="true" /> Home
+          <LuArrowLeft aria-hidden="true" /> All case studies
         </Link>
 
         <div>
@@ -89,6 +90,8 @@ export default function FieldSafetyCaseStudy() {
           fill in a form on their phone. Since 2025 I have turned those forms into a system that files and emails its own
           paperwork, and then built the same thing for a second company, Even Par Mine.
         </p>
+
+        <CaseStudySummary path={FIELD_SAFETY_PATH} />
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
@@ -172,24 +175,7 @@ export default function FieldSafetyCaseStudy() {
           dropdowns are cached, and the code lives in the client’s own GitHub account.
         </p>
 
-        <p
-          className="mt-10 p-4 rounded-xl border text-base"
-          style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)', color: 'var(--text-muted)' }}
-        >
-          More work:{' '}
-          <Link href={CASE_STUDY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            restaurant ordering app
-          </Link>{' '}
-          ·{' '}
-          <Link href={ASBESTOS_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            asbestos survey reports
-          </Link>{' '}
-          ·{' '}
-          <Link href={KOI_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            koi import system
-          </Link>
-          .
-        </p>
+        <RelatedWork path={FIELD_SAFETY_PATH} />
       </article>
 
       <AuditSection source="case-study-field-safety" />

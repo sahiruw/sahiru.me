@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description: 'Experience, projects, publications and résumé.',
     url: '/portfolio',
     type: 'profile',
+    images: ['/opengraph-image.png'],
   },
 };
 

@@ -4,13 +4,14 @@ import { LuArrowLeft } from 'react-icons/lu';
 import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
+import { CaseStudySummary, RelatedWork } from '../../components/site/CaseStudyExtras';
 import { Eyebrow } from '../../components/site/ui';
 import { CASE_STUDY_MEDIA, CASE_STUDY_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Case study: one ordering app for three restaurants | Sahiru Wijesinghe',
+  title: 'Restaurant ordering app replacing three Google Sheets | Sahiru Wijesinghe',
   description:
-    'A restaurant group ordered from three copies of the same Google Sheet, and some orders never reached suppliers. I replaced them with one app the owner runs himself.',
+    'A three-location restaurant group ordered from copies of one Google Sheet, and some orders never reached suppliers. See the web app that replaces them.',
   alternates: { canonical: CASE_STUDY_PATH },
   openGraph: {
     title: 'Their suppliers weren’t getting the orders. The spreadsheet said they had been sent.',
@@ -68,11 +69,11 @@ export default function RestaurantOrderingCaseStudy() {
     <PageShell home={false}>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
-          href="/"
+          href="/work"
           className="inline-flex items-center gap-2 text-sm font-mono mb-8 py-1 hover:underline underline-offset-4"
           style={{ color: 'var(--amber-text)' }}
         >
-          <LuArrowLeft aria-hidden="true" /> Home
+          <LuArrowLeft aria-hidden="true" /> All case studies
         </Link>
 
         <div>
@@ -91,6 +92,8 @@ export default function RestaurantOrderingCaseStudy() {
           from its own copy of the same Google Sheet, connected by scripts. I replaced all three with one app the owner
           runs himself.
         </p>
+
+        <CaseStudySummary path={CASE_STUDY_PATH} />
 
         {/* 2-minute walkthrough video (demo data only) */}
         <figure className="my-10 sm:my-12">
@@ -148,7 +151,7 @@ export default function RestaurantOrderingCaseStudy() {
           Now in final testing. Results will be added after the first month live.
         </p>
 
-        
+        <RelatedWork path={CASE_STUDY_PATH} />
       </article>
 
       <AuditSection source="case-study" />

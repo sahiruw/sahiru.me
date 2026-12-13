@@ -28,9 +28,9 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Sahiru Wijesinghe: workflow systems for small and mid-size businesses",
+  title: "Spreadsheet to web app developer | Sahiru Wijesinghe",
   description:
-    "I fix or replace the spreadsheets, scripts and manual handoffs your operations run on. Start with a free workflow audit.",
+    "Freelance developer replacing Excel and Google Sheets systems with web apps, and adding AI automation for small businesses. Start with a free workflow audit.",
   openGraph: { siteName: "Sahiru Wijesinghe", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };

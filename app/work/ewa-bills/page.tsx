@@ -4,13 +4,14 @@ import { LuArrowLeft } from 'react-icons/lu';
 import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
+import { CaseStudySummary, RelatedWork } from '../../components/site/CaseStudyExtras';
 import { Eyebrow } from '../../components/site/ui';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_MEDIA, EWA_PATH, FIELD_SAFETY_PATH, KOI_PATH } from '../../lib/site';
+import { EWA_MEDIA, EWA_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Case study: AI that reads 1,000 utility bills a month | Sahiru Wijesinghe',
+  title: 'Utility bill PDFs to a spreadsheet with AI and Make.com | Sahiru Wijesinghe',
   description:
-    'A Make.com automation for a property management company in Bahrain. Every electricity and water bill PDF is read with AI, written to a spreadsheet per building, and compared with last month.',
+    'A Bahrain property manager gets about 1,000 utility bill PDFs a month. A Make.com automation reads each one with AI and writes it to a spreadsheet.',
   alternates: { canonical: EWA_PATH },
   openGraph: {
     title: 'About 1,000 utility bills a month, and nobody types them in.',
@@ -65,11 +66,11 @@ export default function EwaCaseStudy() {
     <PageShell home={false}>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
-          href="/"
+          href="/work"
           className="inline-flex items-center gap-2 text-sm font-mono mb-8 py-1 hover:underline underline-offset-4"
           style={{ color: 'var(--amber-text)' }}
         >
-          <LuArrowLeft aria-hidden="true" /> Home
+          <LuArrowLeft aria-hidden="true" /> All case studies
         </Link>
 
         <div>
@@ -89,6 +90,8 @@ export default function EwaCaseStudy() {
           automation that reads every bill with AI, writes it to a spreadsheet with one tab per building, puts last
           month’s total next to it, and emails the team a link.
         </p>
+
+        <CaseStudySummary path={EWA_PATH} />
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
@@ -155,28 +158,7 @@ export default function EwaCaseStudy() {
           Make’s time limit and Zoho Sheet’s API limits.
         </p>
 
-        <p
-          className="mt-10 p-4 rounded-xl border text-base"
-          style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)', color: 'var(--text-muted)' }}
-        >
-          More work:{' '}
-          <Link href={CASE_STUDY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            restaurant ordering app
-          </Link>{' '}
-          ·{' '}
-          <Link href={ASBESTOS_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            asbestos survey reports
-          </Link>{' '}
-          ·{' '}
-          <Link href={FIELD_SAFETY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            field safety forms
-          </Link>{' '}
-          ·{' '}
-          <Link href={KOI_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            koi import system
-          </Link>
-          .
-        </p>
+        <RelatedWork path={EWA_PATH} />
       </article>
 
       <AuditSection source="case-study-ewa" />

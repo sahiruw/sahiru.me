@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Section } from './ui';
-import { CASE_STUDY_PATH, RESUME_PATH } from '../../lib/site';
+import { KOI_PATH, RESUME_PATH } from '../../lib/site';
 
 export default function AboutShort() {
   return (
@@ -33,8 +33,8 @@ export default function AboutShort() {
           <p>
             I work in TypeScript, React and Next.js, NestJS, Python, PostgreSQL, Google Apps Script and AWS. See
             the{' '}
-            <Link href={`${CASE_STUDY_PATH}#technical-notes`} className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
-              case study’s technical notes
+            <Link href={`${KOI_PATH}#technical-notes`} className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
+              koi import app’s technical notes
             </Link>
             ,{' '}
             <Link href="/portfolio" className="underline underline-offset-4" style={{ color: 'var(--text)' }}>

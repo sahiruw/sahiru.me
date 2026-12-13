@@ -28,7 +28,7 @@ export default function CaseStudyMedia({
         controls
         preload="metadata"
         playsInline
-        poster={poster ?? undefined}
+        poster={poster ? `/_next/image?url=${encodeURIComponent(poster)}&w=1080&q=75` : undefined}
         aria-label={label}
       >
         <source src={poster || !startAt ? src : `${src}#t=${startAt}`} type="video/mp4" />

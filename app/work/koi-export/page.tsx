@@ -4,13 +4,14 @@ import { LuArrowLeft } from 'react-icons/lu';
 import PageShell from '../../components/site/PageShell';
 import CaseStudyMedia from '../../components/site/CaseStudyMedia';
 import AuditSection from '../../components/site/AuditSection';
+import { CaseStudySummary, RelatedWork } from '../../components/site/CaseStudyExtras';
 import { Eyebrow } from '../../components/site/ui';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_MEDIA, KOI_PATH } from '../../lib/site';
+import { KOI_MEDIA, KOI_PATH } from '../../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Case study: a koi importer’s spreadsheet, rebuilt as a web app | Sahiru Wijesinghe',
+  title: 'Google Sheet to web app: a koi importer case study | Sahiru Wijesinghe',
   description:
-    'A Hawaii-based koi importer ran purchasing, shipping and invoicing on a 27-tab Google Sheet. I fixed it under deadline, then rebuilt it as KoiTrade, a web app with bulk upload, per-breeder shipping, Excel invoices and staff roles.',
+    'A Hawaii koi importer ran purchasing, shipping and invoicing on a 27-tab Google Sheet. See how it was rebuilt as a web app with staff roles and Excel invoices.',
   alternates: { canonical: KOI_PATH },
   openGraph: {
     title: 'From a 27-tab spreadsheet to an app the assistant can use safely.',
@@ -70,11 +71,11 @@ export default function KoiCaseStudy() {
     <PageShell home={false}>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
-          href="/"
+          href="/work"
           className="inline-flex items-center gap-2 text-sm font-mono mb-8 py-1 hover:underline underline-offset-4"
           style={{ color: 'var(--amber-text)' }}
         >
-          <LuArrowLeft aria-hidden="true" /> Home
+          <LuArrowLeft aria-hidden="true" /> All case studies
         </Link>
 
         <div>
@@ -94,6 +95,8 @@ export default function KoiCaseStudy() {
           tabs and more than 2,000 shipped koi on record. I kept that sheet running, then rebuilt it as KoiTrade, a web app
           the owner and his assistant use every day.
         </p>
+
+        <CaseStudySummary path={KOI_PATH} />
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
@@ -180,28 +183,7 @@ export default function KoiCaseStudy() {
           the longer reports at ten seconds.
         </p>
 
-        <p
-          className="mt-10 p-4 rounded-xl border text-base"
-          style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)', color: 'var(--text-muted)' }}
-        >
-          More work:{' '}
-          <Link href={CASE_STUDY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            restaurant ordering app
-          </Link>{' '}
-          ·{' '}
-          <Link href={ASBESTOS_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            asbestos survey reports
-          </Link>{' '}
-          ·{' '}
-          <Link href={FIELD_SAFETY_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            field safety forms
-          </Link>{' '}
-          ·{' '}
-          <Link href={EWA_PATH} className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
-            AI bill reading
-          </Link>
-          .
-        </p>
+        <RelatedWork path={KOI_PATH} />
       </article>
 
       <AuditSection source="case-study-koi" />

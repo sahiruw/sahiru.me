@@ -16,6 +16,9 @@ export default function SiteFooter() {
           <p className="mt-1 font-mono text-xs">© {new Date().getFullYear()} Sahiru Wijesinghe</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/work" className="hover:underline underline-offset-4 py-1">
+            All case studies
+          </Link>
           <Link href={CASE_STUDY_PATH} className="hover:underline underline-offset-4 py-1">
             Restaurant ordering
           </Link>

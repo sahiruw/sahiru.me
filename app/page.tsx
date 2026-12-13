@@ -9,11 +9,13 @@ import HowIWork from './components/site/HowIWork';
 import AboutShort from './components/site/AboutShort';
 import FAQ from './components/FAQ';
 import AuditSection from './components/site/AuditSection';
+import JsonLd from './components/site/JsonLd';
+import { homeSchema } from './lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Sahiru Wijesinghe: replace the spreadsheets that keep breaking',
+  title: 'Spreadsheet to web app developer | Sahiru Wijesinghe',
   description:
-    'I fix or replace the spreadsheets, Google Sheets scripts and manual handoffs your operations run on. Start with a free workflow audit and a fixed quote.',
+    'Freelance developer replacing Excel and Google Sheets systems with web apps, and adding AI automation for small businesses. Start with a free workflow audit.',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Your operations run on spreadsheets that keep breaking.',
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <PageShell>
+      <JsonLd data={homeSchema()} />
       <Hero />
       <Problems />
       <CaseStudyTeaser />

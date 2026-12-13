@@ -1,0 +1,114 @@
+import {
+  ASBESTOS_MEDIA, ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, EWA_MEDIA, EWA_PATH, EWA_TILE,
+  FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE, KOI_MEDIA, KOI_PATH, KOI_TILE,
+} from './site';
+
+// One entry per case study. Drives the "At a glance" box, related work, the
+// /work index, the sitemap, llms.txt and structured data. Every fact here must
+// also be true of the case study page itself.
+export type CaseStudy = {
+  path: string;
+  name: string;
+  description: string;
+  published: string;
+  tile: string | null;
+  tileAlt: string;
+  video: { src: string; poster: string; name: string } | null;
+  facts: [label: string, value: string][];
+};
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    path: CASE_STUDY_PATH,
+    name: 'One ordering app for three restaurants',
+    description:
+      'A restaurant group ordered from three copies of one Google Sheet, and some orders never reached suppliers. One app replaces all three.',
+    published: '2026-12-12',
+    tile: null,
+    tileAlt: '',
+    video: null,
+    facts: [
+      ['Client', 'Restaurant group with three locations, San Diego area, US'],
+      ['Problem', 'Three linked Google Sheets marked orders as sent that some vendors never received'],
+      ['Built', 'One web app for counting stock on a phone and sending each vendor a PDF order'],
+      ['Status', 'In final testing, going live one restaurant at a time'],
+    ],
+  },
+  {
+    path: ASBESTOS_PATH,
+    name: 'Asbestos survey reports written on site',
+    description:
+      'A UK asbestos surveyor fills in one form on his phone, and the finished 30-page report arrives by email as a PDF and a Word file.',
+    published: '2026-12-12',
+    tile: ASBESTOS_TILE,
+    tileAlt: 'The asbestos survey form on a phone, shown with made-up data',
+    video: { src: ASBESTOS_MEDIA.src!, poster: ASBESTOS_MEDIA.poster!, name: 'Asbestos survey form and report walkthrough' },
+    facts: [
+      ['Client', 'Asbestos surveying firm, UK'],
+      ['Problem', 'Every survey was written in a notebook on site, then typed into a 30-page Word report at home'],
+      ['Built', 'A phone form that fills the firm’s own Word template and emails the report'],
+      ['Tools', 'Next.js, Vercel, Google Sheets, Google Drive, Google Workspace automation'],
+      ['Result', 'The PDF and Word report arrive by email about a minute after the form is submitted'],
+    ],
+  },
+  {
+    path: FIELD_SAFETY_PATH,
+    name: 'Field safety forms for a quarry contractor',
+    description:
+      'Crews scan a QR code on each machine and fill in a form. Inspections, workplace exams and safety meetings file their own PDFs and email the right supervisor.',
+    published: '2026-12-12',
+    tile: FIELD_SAFETY_TILE,
+    tileAlt: 'The field safety forms on a phone, shown with made-up entries',
+    video: { src: FIELD_SAFETY_MEDIA.src!, poster: FIELD_SAFETY_MEDIA.poster!, name: 'Field safety forms walkthrough' },
+    facts: [
+      ['Client', 'Robert Collins Company, a quarry and mine contractor, then Even Par Mine'],
+      ['Problem', 'Workplace exam PDFs were forwarded by hand, and photos needed a Google sign-in'],
+      ['Built', 'QR-code phone forms that create, file and email their own PDFs'],
+      ['Tools', 'Google Forms, Google Sheets, Apps Script, Next.js, Vercel'],
+      ['Timeline', 'In use since 2025. The second company’s forms took under a month'],
+      ['Result', 'Every submission becomes a filed PDF, and anything marked Bad sends an alert with photos'],
+    ],
+  },
+  {
+    path: KOI_PATH,
+    name: 'A koi importer’s spreadsheet, rebuilt as a web app',
+    description:
+      'A koi importer’s 27-tab Google Sheet for purchasing, shipping and invoicing, rebuilt as a web app the owner’s assistant can use safely.',
+    published: '2026-12-12',
+    tile: KOI_TILE,
+    tileAlt: 'The KoiTrade web app, shown with customer names changed',
+    video: { src: KOI_MEDIA.src!, poster: KOI_MEDIA.poster!, name: 'KoiTrade web app walkthrough' },
+    facts: [
+      ['Client', 'Koi importer, Hawaii, US'],
+      ['Problem', 'A 27-tab Google Sheet where one wrong edit broke the shipping list and invoices'],
+      ['Built', 'KoiTrade, a web app for purchases, shipping, invoices and photo sheets'],
+      ['Tools', 'Next.js, Supabase, PostgreSQL, Google Drive, Excel templates'],
+      ['Timeline', 'Rebuild agreed in March 2025, live in October 2025'],
+      ['Result', 'The assistant can prepare shipping paperwork without being able to change prices or koi records'],
+    ],
+  },
+  {
+    path: EWA_PATH,
+    name: 'AI that reads about 1,000 utility bills a month',
+    description:
+      'A Make.com automation reads every electricity and water bill PDF with AI, writes one spreadsheet tab per building and adds last month’s total.',
+    published: '2026-12-13',
+    tile: EWA_TILE,
+    tileAlt: 'The Make.com scenario that reads utility bills with AI',
+    video: { src: EWA_MEDIA.src!, poster: EWA_MEDIA.poster!, name: 'Make.com utility bill automation walkthrough' },
+    facts: [
+      ['Client', 'Property management company, Bahrain'],
+      ['Problem', 'Around 1,000 bill PDFs a month, across ten inboxes, typed into Excel by hand'],
+      ['Built', 'A scheduled automation that reads 17 fields from each bill into a spreadsheet'],
+      ['Tools', 'Make.com, Make AI Toolkit, Python, Zoho Mail, Zoho WorkDrive, Zoho Sheet'],
+      ['Timeline', 'First property in August 2026, every property by October 2026'],
+      ['Result', 'Bills are read every month without typing, with last month’s total beside each one'],
+    ],
+  },
+];
+
+export function getCaseStudy(path: string): CaseStudy {
+  const study = CASE_STUDIES.find((s) => s.path === path);
+  if (!study) throw new Error(`No case study for ${path}`);
+  return study;
+}
