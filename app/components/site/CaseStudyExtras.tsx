@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CASE_STUDIES, getCaseStudy } from '../../lib/caseStudies';
 import { caseStudySchema } from '../../lib/schema';
+import { CASE_STUDY_PATH, KOI_PATH, SPREADSHEET_SERVICE_PATH } from '../../lib/site';
 import JsonLd from './JsonLd';
 
 /** "At a glance" facts near the top of a case study, plus its structured data. */
@@ -50,6 +51,15 @@ export function RelatedWork({ path }: { path: string }) {
           </li>
         ))}
       </ul>
+      {(path === KOI_PATH || path === CASE_STUDY_PATH) && (
+        <p className="mt-4 text-base" style={{ color: 'var(--text-muted)' }}>
+          Running on a sheet like this one?{' '}
+          <Link href={SPREADSHEET_SERVICE_PATH} className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
+            See how I turn a spreadsheet into a web app
+          </Link>
+          .
+        </p>
+      )}
     </nav>
   );
 }

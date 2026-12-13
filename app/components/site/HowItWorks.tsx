@@ -1,5 +1,6 @@
+import Link from 'next/link';
 import { Section, SectionHeader, AuditButton } from './ui';
-import { AUDIT_PRICE } from '../../lib/site';
+import { AUDIT_PRICE, SPREADSHEET_SERVICE_PATH } from '../../lib/site';
 
 const steps = [
   {
@@ -17,6 +18,7 @@ const steps = [
     title: 'Build',
     body: 'A web app that replaces one workflow, delivered in about 30 days.',
     price: 'Fixed quote after the audit',
+    link: { href: SPREADSHEET_SERVICE_PATH, label: 'Turning a spreadsheet into a web app' },
   },
   {
     title: 'Care plan',
@@ -69,6 +71,15 @@ export default function HowItWorks() {
             <p className="text-sm font-semibold" style={{ color: step.start ? 'var(--amber-text)' : 'var(--text)' }}>
               {step.price}
             </p>
+            {step.link && (
+              <Link
+                href={step.link.href}
+                className="mt-3 inline-block text-sm underline underline-offset-4 decoration-[var(--amber)]"
+                style={{ color: 'var(--text)' }}
+              >
+                {step.link.label}
+              </Link>
+            )}
           </li>
         ))}
       </ol>

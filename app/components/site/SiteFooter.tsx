@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH, SPREADSHEET_SERVICE_PATH } from '../../lib/site';
 
 export default function SiteFooter() {
   return (
@@ -16,6 +16,9 @@ export default function SiteFooter() {
           <p className="mt-1 font-mono text-xs">© {new Date().getFullYear()} Sahiru Wijesinghe</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href={SPREADSHEET_SERVICE_PATH} className="hover:underline underline-offset-4 py-1">
+            Spreadsheet to web app
+          </Link>
           <Link href="/work" className="hover:underline underline-offset-4 py-1">
             All case studies
           </Link>

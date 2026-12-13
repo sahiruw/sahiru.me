@@ -51,6 +51,27 @@ export function breadcrumbSchema(items: [name: string, path: string][]) {
   };
 }
 
+export function serviceSchema({ name, description, path }: { name: string; description: string; path: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${abs(path)}#service`,
+        name,
+        serviceType: name,
+        description,
+        url: abs(path),
+        provider: { '@type': 'Person', '@id': PERSON_ID, name: 'Sahiru Wijesinghe', url: abs('/') },
+      },
+      breadcrumbSchema([
+        ['Home', '/'],
+        [name, path],
+      ]),
+    ],
+  };
+}
+
 export function caseStudySchema(study: CaseStudy) {
   const url = abs(study.path);
   return {

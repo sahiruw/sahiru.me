@@ -53,6 +53,9 @@ export const CASE_STUDY_MEDIA: {
 
 export const CASE_STUDY_PATH = '/work/restaurant-ordering';
 
+// Service pages.
+export const SPREADSHEET_SERVICE_PATH = '/services/spreadsheet-to-web-app';
+
 export type CaseStudyMediaConfig = {
   src: string | null;
   poster: string | null;
