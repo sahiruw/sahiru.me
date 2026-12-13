@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { CLARITY_ID, SITE_URL } from "./lib/site";
@@ -61,6 +62,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased" style={{ backgroundColor: "var(--bg)", color: "var(--text)" }}>
         <ThemeProvider>
+          <Analytics />
           <SpeedInsights />
           {children}
         </ThemeProvider>
