@@ -17,6 +17,11 @@ export const WHATSAPP_URL = `https://wa.me/94772626113?text=${encodeURIComponent
   'Hi Sahiru, I have a question about a workflow audit.',
 )}`;
 
+// Microsoft Clarity project ID (clarity.ms). Set NEXT_PUBLIC_CLARITY_ID or paste
+// the ID here to enable session replays, heatmaps and event tracking in production.
+// Leave null to keep Clarity off.
+export const CLARITY_ID: string | null = process.env.NEXT_PUBLIC_CLARITY_ID ?? null;
+
 // Calendly event link, e.g. 'https://calendly.com/your-name/workflow-audit'.
 // Setting it adds a "Pick a time" tab next to the form. Leave null to hide it.
 export const SCHEDULING_URL: string | null = 'https://calendly.com/sahiruwrcg/30min';

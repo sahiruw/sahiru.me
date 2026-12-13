@@ -1,6 +1,7 @@
 'use client';
 import React, { useState } from 'react';
 import { LuCheckCircle2, LuLoader2 } from 'react-icons/lu';
+import { setSessionTag, trackEvent } from '../../lib/analytics';
 import { FORM_ENDPOINT, WHATSAPP_URL } from '../../lib/site';
 import { primaryButtonClass, primaryButtonStyle } from './ui';
 
@@ -52,10 +53,14 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
       const json = await res.json().catch(() => ({}));
       const ok = res.ok && (json.success === true || json.success === 'true');
       if (!ok) throw new Error(json.message || `HTTP ${res.status}`);
+      setSessionTag('audit_source', source);
+      trackEvent('audit_form_submitted');
       setStatus('sent');
       form.reset();
     } catch (err) {
       console.error('Audit form failed to send:', err);
+      setSessionTag('audit_source', source);
+      trackEvent('audit_form_error');
       setStatus('error');
     } finally {
       clearTimeout(slowTimer);

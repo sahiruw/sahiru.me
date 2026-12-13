@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Inter, Playfair_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "./components/ThemeProvider";
-import { SITE_URL } from "./lib/site";
+import { CLARITY_ID, SITE_URL } from "./lib/site";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -63,6 +64,17 @@ export default function RootLayout({
           <SpeedInsights />
           {children}
         </ThemeProvider>
+        {process.env.NODE_ENV === "production" && CLARITY_ID && (
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`
+              (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", ${JSON.stringify(CLARITY_ID)});
+            `}
+          </Script>
+        )}
       </body>
     </html>
   );
