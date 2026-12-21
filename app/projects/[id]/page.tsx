@@ -76,17 +76,19 @@ export default function ProjectPage({ params }: Props) {
                             <li key={tag}>{tag}</li>
                         ))}
                     </ul>
-                    {project.links?.map((link) => (
-                        <a
-                            key={link.url}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center gap-1.5 font-bold underline underline-offset-4"
-                        >
-                            {link.title} <LuArrowUpRight aria-hidden="true" />
-                        </a>
-                    ))}
+                    <div className="flex shrink-0 flex-col items-start gap-2">
+                        {project.links?.map((link) => (
+                            <a
+                                key={link.url}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex shrink-0 items-center gap-1.5 font-bold underline underline-offset-4"
+                            >
+                                {link.title} <LuArrowUpRight aria-hidden="true" />
+                            </a>
+                        ))}
+                    </div>
                 </div>
 
                 {project.images && (

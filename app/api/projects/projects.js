@@ -7,24 +7,24 @@ export const projects = [
     crate: 'c-blue',
     title: "Deplora: AI-Assisted Deployment Pipelines",
     category: "AI Engineering & DevOps",
-    shortDescription: "A research system that reads a codebase and a plain-language request, then generates and checks cloud deployment pipelines. Published at MERCon 2025 (IEEE).",
-    tags: ["Python", "FastAPI", "LangChain", "Neo4j", "Terraform", "Gemini API"],
+    shortDescription: "A research system that reads a codebase and a plain-language request, then plans a cloud deployment, writes the files and runs the pipeline. Led to a paper at MERCon 2025 (IEEE).",
+    tags: ["Python", "FastAPI", "Next.js", "Neo4j", "Terraform", "Jenkins", "Docker"],
     links: [
       { title: "Read the paper (MERCon 2025, IEEE)", url: "https://doi.org/10.1109/MERCon67903.2025.11217057" },
+      { title: "See the code on GitHub", url: "https://github.com/orgs/Deplora-Tech/repositories" },
     ],
     images: [
       { src: "/projects/deplora.png", width: 1920, height: 1080, alt: "Deplora's start screen, asking what do you want to build, with suggestions such as generating a Docker deployment plan" },
     ],
+    // Facts checked against the Deplora-Tech repositories in December 2026.
     problem: "Setting up deployments is slow when developers have to hand-write infrastructure code and CI/CD pipelines for each cloud environment.",
-    solution: "Built Deplora, a deployment assistant that works out intent from a plain-language request and the codebase structure, then generates Terraform scripts and GitHub Actions workflows.",
-    architecture: "FastAPI backend with LangChain and graph-based retrieval (Neo4j). Intent classification and LLM reasoning produce infrastructure code that is validated before use.",
+    solution: "Built Deplora with two teammates as our final-year research project. You describe the deployment you want in a chat. Deplora works out the intent, analyzes the repository, and writes the Dockerfile, Terraform and Jenkinsfile.",
+    architecture: "A Next.js chat interface over FastAPI services. A knowledge graph in Neo4j learns preferences, such as cloud provider or database, for each user, project and organization. Before writing Terraform, Deplora looks up the documentation for the resources it plans to use. Jenkins then runs the pipeline.",
     results: [
-      "Research published at the MERCon 2025 IEEE conference",
-      "Static checks catch security misconfigurations before deployment",
-      "Generated pipelines are validated, not just generated"
+      "A paper on intent classification for deployment plans, published at MERCon 2025 (IEEE)",
+      "One chat covers planning, changing and running a deployment",
+      "Plans take earlier preferences into account"
     ],
-    challenges: "Making sure generated infrastructure code was valid and safe. Solved with deterministic static-analysis checks on every output.",
-    lessonsLearned: "Generated code is only useful when a deterministic check stands between it and production."
   },
   {
     id: 3,
