@@ -63,7 +63,7 @@ const timeline: [string, string, string][] = [
 
 export default function FieldSafetyCaseStudy() {
   return (
-    <PageShell home={false}>
+    <PageShell>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
           href="/work"
@@ -156,7 +156,7 @@ export default function FieldSafetyCaseStudy() {
         </ol>
 
         <figure
-          className="mt-12 p-6 sm:p-8 rounded-2xl border"
+          className="mt-12 p-6 sm:p-8 rounded-lg border"
           style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)' }}
         >
           <blockquote className="text-xl sm:text-2xl font-serif font-bold leading-snug" style={{ color: 'var(--text)' }}>

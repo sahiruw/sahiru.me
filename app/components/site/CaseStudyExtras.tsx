@@ -9,7 +9,7 @@ export function CaseStudySummary({ path }: { path: string }) {
   return (
     <section
       aria-labelledby="at-a-glance"
-      className="mt-8 p-5 sm:p-6 rounded-2xl border"
+      className="mt-8 p-5 sm:p-6 rounded-lg border"
       style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}
     >
       <JsonLd data={caseStudySchema(study)} />
@@ -35,7 +35,7 @@ export function RelatedWork({ path }: { path: string }) {
   return (
     <nav
       aria-labelledby="more-work"
-      className="mt-12 p-5 sm:p-6 rounded-2xl border"
+      className="mt-12 p-5 sm:p-6 rounded-lg border"
       style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)' }}
     >
       <h2 id="more-work" className="text-lg font-serif font-bold mb-3" style={{ color: 'var(--text)' }}>

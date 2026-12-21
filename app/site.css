@@ -1,42 +1,14 @@
-/* Home page only. The wrapper redefines the site's colour and type tokens, so
-   the shared header and footer pick up the same look. */
-.home-world {
-  --blue: #2457e6;
-  --yellow: #ffbe1a;
-  --red: #c9361d;
-  --white: #f3f6fb;
-  --ink: #0b1c42;
-
-  --bg: #d3e0f7;
-  --bg-card: #e6eefc;
-  --bg-muted: #c3d4f3;
-  --border: #a9bfe8;
-  --text: #0b1c42;
-  --text-muted: #2c3f6b;
-  --text-faint: #3d5080;
-  --amber: #2457e6;
-  --amber-text: #1b45bd;
-  --font-playfair: var(--font-archivo);
-  font-family: var(--font-archivo), sans-serif;
-}
-[data-theme='dark'] .home-world {
-  --bg: #0b1a3c;
-  --bg-card: #142752;
-  --bg-muted: #10214a;
-  --border: #2d4478;
-  --text: #f3f6fb;
-  --text-muted: #c1cfee;
-  --text-faint: #9fb2dc;
-  --amber: #ffbe1a;
-  --amber-text: #ffbe1a;
-}
-.home-world header .font-serif,
-.home-world footer .font-serif { font-family: inherit; font-style: normal; font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; }
-.home-world footer .font-mono { font-family: inherit; font-size: 0.875rem; }
+/* The crate look, shared by every page. Colours are in globals.css. */
+.site { font-family: var(--font-archivo), sans-serif; }
+.site h1,
+.site h2,
+.site h3 { font-weight: 800; font-stretch: 116%; letter-spacing: -0.025em; text-wrap: balance; }
+.site h1 { line-height: 1.04; }
+.brand { font-weight: 800; font-stretch: 118%; letter-spacing: -0.02em; }
 
 .home-world h1,
 .home-world h2,
-.home-world h3 { font-weight: 800; font-stretch: 120%; letter-spacing: -0.03em; text-wrap: balance; }
+.home-world h3 { font-stretch: 120%; letter-spacing: -0.03em; }
 .home-world h2 { font-size: clamp(2.25rem, 5.4vw, 4.5rem); line-height: 1; }
 
 /* Lines up with the shared header and footer. */
@@ -102,6 +74,7 @@
   .crates { grid-template-columns: repeat(6, 1fr); }
   .crates > * { grid-column: span 2; }
   .crates > :first-child { grid-column: span 4; }
+  .crates > :nth-child(n + 6) { grid-column: span 3; }
 }
 .c-blue { --c: var(--blue); --on: #fff; }
 .c-yellow { --c: var(--yellow); --on: #0b1c42; }
@@ -120,11 +93,36 @@
   content: ''; position: absolute; top: 1.15rem; left: 50%; width: 6.5rem; height: 1.2rem; margin-left: -3.25rem;
   border-radius: 1rem; background: var(--bg);
 }
-.crate:hover { transform: translateY(-0.75rem) rotate(-1.2deg); }
+a.crate:hover, a:hover > .crate { transform: translateY(-0.75rem) rotate(-1.2deg); }
+.crate h2,
 .crate h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.1; }
+.crates > :first-child .crate h2,
 .crates > :first-child .crate h3 { font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1; max-width: 16ch; }
 .crate p { margin-top: 0.75rem; line-height: 1.5; max-width: 38rem; }
 .crate .kind { margin: 0 0 0.6rem; font-weight: 650; }
+
+/* A crate holding a picture */
+.crate-photo { min-height: 0; height: auto; padding: 3.5rem 0.75rem 1.35rem; }
+.crate-photo > span { border-radius: 0.25rem; }
+
+/* A single project: its crate, then the story in rows */
+.crate-lead { min-height: 0; padding: 6.5rem 1.5rem 2.5rem; }
+.crate-lead h1 { font-size: clamp(2rem, 5.6vw, 4.25rem); line-height: 1; max-width: 18ch; }
+.crate-lead p { font-size: 1.125rem; max-width: 44rem; }
+.crate-lead .kind { font-size: 1rem; }
+@media (min-width: 640px) { .crate-lead { padding: 7rem 3rem 3.25rem; } }
+.story > * { display: grid; gap: 0.75rem 3rem; padding: 2rem 0; border-top: 1px solid var(--border); }
+.story h2 { font-size: 1.375rem; line-height: 1.15; }
+.story p, .story li { font-size: 1.0625rem; line-height: 1.65; color: var(--text-muted); max-width: 44rem; }
+@media (min-width: 900px) { .story > * { grid-template-columns: 1fr 2.2fr; } }
+
+.crate-next { min-height: 0; padding: 4.5rem 1.5rem 1.6rem; }
+
+/* Steps in order, one crate each */
+.steps { display: grid; gap: 1rem; }
+.steps .crate { justify-content: flex-start; min-height: 0; padding: 4.75rem 1.4rem 1.75rem; }
+@media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 .rows { margin-top: 4rem; }
 .rows a { display: grid; gap: 0.35rem 3rem; padding: 1.4rem 0; border-top: 1px solid var(--border); }
@@ -150,5 +148,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crate, .crate:hover, .stage-view canvas { transition: none; transform: none; }
+  .crate, a.crate:hover, a:hover > .crate, .stage-view canvas { transition: none; transform: none; }
 }

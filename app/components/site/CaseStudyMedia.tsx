@@ -23,7 +23,7 @@ export default function CaseStudyMedia({
   if (mode === 'video' && src) {
     return (
       <video
-        className="w-full aspect-video rounded-2xl border"
+        className="w-full aspect-video rounded-lg border"
         style={{ borderColor: 'var(--border)', background: '#000' }}
         controls
         preload="metadata"
@@ -40,8 +40,8 @@ export default function CaseStudyMedia({
   if (mode === 'poster' && src && !poster) {
     return (
       <div
-        className="relative w-full aspect-video rounded-2xl border overflow-hidden group"
-        style={{ borderColor: 'var(--border)', background: '#10262A' }}
+        className="relative w-full aspect-video rounded-lg border overflow-hidden group"
+        style={{ borderColor: 'var(--border)', background: 'var(--ink)' }}
       >
         <video
           className="absolute inset-0 w-full h-full object-cover"
@@ -57,7 +57,7 @@ export default function CaseStudyMedia({
           className="absolute bottom-3 right-3"
         >
           <span
-            className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+            className="h-12 w-12 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:scale-110"
             style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
           >
             <LuPlay className="h-5 w-5 ml-0.5" />
@@ -76,7 +76,7 @@ export default function CaseStudyMedia({
   if (poster) {
     return (
       <div
-        className="relative w-full aspect-video rounded-2xl border overflow-hidden"
+        className="relative w-full aspect-video rounded-lg border overflow-hidden"
         style={{ borderColor: 'var(--border)' }}
       >
         <Image
@@ -94,7 +94,7 @@ export default function CaseStudyMedia({
   // counting screen, built from HTML with demo data.
   return (
     <div
-      className="relative w-full rounded-2xl border overflow-hidden flex items-center justify-center pt-8 pb-14 sm:pt-10 sm:pb-14"
+      className="relative w-full rounded-lg border overflow-hidden flex items-center justify-center pt-8 pb-14 sm:pt-10 sm:pb-14"
       style={{
         borderColor: 'var(--border)',
         background: 'radial-gradient(circle at 70% 30%, var(--amber-light), transparent 60%), var(--bg-muted)',

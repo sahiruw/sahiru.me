@@ -10,7 +10,7 @@ const SIZE_OPTIONS = ['1–5', '6–20', '21–100', '100+'];
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const fieldClass =
-  'w-full rounded-xl border px-4 py-3 text-base bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-faint)] focus:border-[var(--amber)]';
+  'w-full rounded-md border px-4 py-3 text-base bg-[var(--bg)] border-[var(--border)] text-[var(--text)] placeholder:text-[var(--text-faint)] focus:border-[var(--amber)]';
 const labelClass = 'block text-sm font-medium mb-1.5';
 
 export default function AuditForm({ source = 'home' }: { source?: string }) {
@@ -165,7 +165,7 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="text-sm rounded-xl border p-4" style={{ borderColor: '#DC2626', color: 'var(--text)' }}>
+        <p role="alert" className="text-sm rounded-md border p-4" style={{ borderColor: 'var(--danger)', color: 'var(--text)' }}>
           Sorry, your request didn&apos;t go through. Please try again in a minute, or message me on{' '}
           <a
             href={WHATSAPP_URL}

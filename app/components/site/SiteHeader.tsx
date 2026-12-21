@@ -4,18 +4,21 @@ import { SERVICES_PATH } from '../../lib/site';
 
 const linkClass = 'px-2.5 sm:px-3 py-2 text-sm rounded-lg hover:underline underline-offset-4';
 
-export default function SiteHeader({ home = false, services = false }: { home?: boolean; services?: boolean }) {
+export default function SiteHeader({ audit = true, services = false }: { audit?: boolean; services?: boolean }) {
   return (
     <header
       className="sticky top-0 z-30 border-b backdrop-blur-md"
       style={{ background: 'color-mix(in srgb, var(--bg) 88%, transparent)', borderColor: 'var(--border)' }}
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-        <Link href="/" className="font-serif italic font-semibold text-base sm:text-lg whitespace-nowrap" style={{ color: 'var(--text)' }}>
+        <Link href="/" className="brand font-semibold text-base sm:text-lg whitespace-nowrap" style={{ color: 'var(--text)' }}>
           Sahiru Wijesinghe
         </Link>
         <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
-          <Link href="/work" className={`${home ? 'inline-block' : 'hidden md:inline-block'} ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+          <Link href="/projects" className={`hidden ${audit ? 'lg:inline-block' : 'sm:inline-block'} ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+            Projects
+          </Link>
+          <Link href="/work" className={`${!audit ? 'inline-block' : 'hidden md:inline-block'} ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             Case studies
           </Link>
           {services ? (
@@ -32,8 +35,7 @@ export default function SiteHeader({ home = false, services = false }: { home?: 
               Freelance
             </Link>
           )}
-          {/* Every page except the home page ends with the audit section. */}
-          {!home && (
+          {audit && (
             <a
               href="#audit"
               className="ml-1 sm:ml-2 inline-block rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap"

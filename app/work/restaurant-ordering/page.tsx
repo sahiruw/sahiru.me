@@ -66,7 +66,7 @@ const strong = { color: 'var(--text)' } as const;
 
 export default function RestaurantOrderingCaseStudy() {
   return (
-    <PageShell home={false}>
+    <PageShell>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
           href="/work"
@@ -145,7 +145,7 @@ export default function RestaurantOrderingCaseStudy() {
         </Bullets>
 
         <p
-          className="mt-10 p-4 rounded-xl border italic text-base"
+          className="mt-10 p-4 rounded-md border italic text-base"
           style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)', color: 'var(--text-muted)' }}
         >
           Now in final testing. Results will be added after the first month live.

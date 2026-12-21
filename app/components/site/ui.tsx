@@ -2,7 +2,7 @@ import React from 'react';
 import { LuArrowRight } from 'react-icons/lu';
 
 export const primaryButtonClass =
-  'inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 font-semibold text-base shadow-md transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5';
+  'inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-semibold text-base transition-transform duration-200 hover:-translate-y-0.5';
 
 export const primaryButtonStyle: React.CSSProperties = {
   background: 'var(--amber)',
@@ -20,10 +20,7 @@ export function AuditButton({ className = '', label = 'Book a workflow audit' }:
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span
-      className="inline-block text-xs font-mono font-semibold tracking-wider uppercase px-3 py-1 rounded-full border"
-      style={{ color: 'var(--amber-text)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
-    >
+    <span className="inline-block font-semibold" style={{ color: 'var(--amber-text)' }}>
       {children}
     </span>
   );
@@ -34,7 +31,7 @@ export function SectionHeader({
   title,
   intro,
   id,
-  align = 'center',
+  align = 'left',
 }: {
   eyebrow?: string;
   title: React.ReactNode;
@@ -47,7 +44,7 @@ export function SectionHeader({
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2
         id={id}
-        className="text-3xl sm:text-4xl font-bold font-serif mt-4 tracking-tight text-balance"
+        className="text-3xl sm:text-4xl font-bold font-serif mt-3 tracking-tight text-balance"
         style={{ color: 'var(--text)' }}
       >
         {title}

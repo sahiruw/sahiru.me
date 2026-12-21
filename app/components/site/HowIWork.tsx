@@ -34,14 +34,14 @@ export default function HowIWork() {
             className="text-3xl sm:text-4xl font-bold font-serif tracking-tight text-balance"
             style={{ color: 'var(--text)' }}
           >
-            No surprises, <span className="italic" style={{ color: 'var(--amber-text)' }}>no lock-in.</span>
+            No surprises, no lock-in.
           </h2>
           <p className="text-base sm:text-lg mt-4 leading-relaxed max-w-md" style={{ color: 'var(--text-muted)' }}>
             Replacing a system your business runs on is a risk. This is how I keep that risk small.
           </p>
         </div>
         <ul
-          className="grid grid-cols-1 sm:grid-cols-2 rounded-2xl border overflow-hidden"
+          className="grid grid-cols-1 sm:grid-cols-2 rounded-lg border overflow-hidden"
           style={{ borderColor: 'var(--border)', background: 'var(--border)', gap: '1px' }}
         >
           {principles.map(({ icon: Icon, title, body }) => (

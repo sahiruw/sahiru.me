@@ -3,65 +3,46 @@
 @tailwind utilities;
 
 /* ─── Design Tokens ─────────────────────────────────────────────────────── */
+/* --amber is the accent: blue on light, yellow on dark. */
 :root {
-  --font-inter: 'Inter', sans-serif;
-  --font-playfair: 'Playfair Display', Georgia, serif;
-  --font-jetbrains: 'JetBrains Mono', monospace;
+  /* Crate colours, the same in both themes */
+  --blue: #2457e6;
+  --yellow: #ffbe1a;
+  --red: #c9361d;
+  --white: #f3f6fb;
+  --ink: #0b1c42;
 
-  /* Light mode palette */
-  --bg:          #FAF9F7;
-  --bg-card:     #FFFFFF;
-  --bg-muted:    #EFEBE3;
-  --border:      #E5E1D8;
-  --text:        #1C1917;
-  --text-muted:  #57534E;
-  --text-faint:  #6B6560;
-  --amber:       #D97706;
-  --amber-text:  #A3480A;
-  --on-amber:    #1C1917;
-  --danger:      #B91C1C;
-  --amber-light: #FEF3C7;
-  --violet:      #7C3AED;
-  --scrollbar-bg:#E5E1D8;
-  --scrollbar:   #A8A29E;
+  --bg:          #d3e0f7;
+  --bg-card:     #e6eefc;
+  --bg-muted:    #c3d4f3;
+  --border:      #a9bfe8;
+  --text:        #0b1c42;
+  --text-muted:  #2c3f6b;
+  --text-faint:  #3d5080;
+  --amber:       #2457e6;
+  --amber-text:  #1b45bd;
+  --on-amber:    #ffffff;
+  --danger:      #a82a14;
+  --amber-light: #cfdefb;
+  --scrollbar-bg:#c3d4f3;
+  --scrollbar:   #7f9bd3;
 }
 
-/* Explicit light theme */
-[data-theme="light"] {
-  --bg:          #FAF9F7;
-  --bg-card:     #FFFFFF;
-  --bg-muted:    #EFEBE3;
-  --border:      #E5E1D8;
-  --text:        #1C1917;
-  --text-muted:  #57534E;
-  --text-faint:  #6B6560;
-  --amber:       #D97706;
-  --amber-text:  #A3480A;
-  --on-amber:    #1C1917;
-  --danger:      #B91C1C;
-  --amber-light: #FEF3C7;
-  --violet:      #7C3AED;
-  --scrollbar-bg:#E5E1D8;
-  --scrollbar:   #A8A29E;
-}
-
-/* Dark mode palette */
 [data-theme="dark"] {
-  --bg:          #0F172A;
-  --bg-card:     #1E293B;
-  --bg-muted:    #1B2639;
-  --border:      #334155;
-  --text:        #F8FAFC;
-  --text-muted:  #CBD5E1;
-  --text-faint:  #94A3B8;
-  --amber:       #F59E0B;
-  --amber-text:  #FBBF24;
-  --on-amber:    #1C1917;
-  --danger:      #F87171;
-  --amber-light: rgba(245,158,11,0.12);
-  --violet:      #8B5CF6;
-  --scrollbar-bg:#1E293B;
-  --scrollbar:   #334155;
+  --bg:          #0b1a3c;
+  --bg-card:     #142752;
+  --bg-muted:    #10214a;
+  --border:      #2d4478;
+  --text:        #f3f6fb;
+  --text-muted:  #c1cfee;
+  --text-faint:  #9fb2dc;
+  --amber:       #ffbe1a;
+  --amber-text:  #ffbe1a;
+  --on-amber:    #0b1c42;
+  --danger:      #ff9a85;
+  --amber-light: #243a6e;
+  --scrollbar-bg:#142752;
+  --scrollbar:   #3a5287;
 }
 
 /* Light is the default; dark applies only when chosen with the toggle. */
@@ -81,16 +62,6 @@ body {
   background-color: var(--bg);
   color: var(--text);
   transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* ─── Grain overlay ──────────────────────────────────────────────────────── */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 40;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ─── Scrollbar ──────────────────────────────────────────────────────────── */

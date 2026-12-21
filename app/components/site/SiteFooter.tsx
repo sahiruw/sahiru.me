@@ -9,11 +9,11 @@ export default function SiteFooter() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <p className="font-serif italic font-semibold text-base" style={{ color: 'var(--text)' }}>
+          <p className="brand font-semibold text-base" style={{ color: 'var(--text)' }}>
             Sahiru Wijesinghe
           </p>
-          <p className="mt-1 font-mono text-xs">Software Engineer • Backend, Cloud, Workflow Automation</p>
-          <p className="mt-1 font-mono text-xs">© {new Date().getFullYear()} Sahiru Wijesinghe</p>
+          <p className="mt-1 text-sm">Software Engineer: backend, cloud and workflow automation</p>
+          <p className="mt-1 text-sm">© {new Date().getFullYear()} Sahiru Wijesinghe</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
           <Link href="/work" className="hover:underline underline-offset-4 py-1">
@@ -38,7 +38,7 @@ export default function SiteFooter() {
             Portfolio
           </Link>
           <Link href="/projects" className="hover:underline underline-offset-4 py-1">
-            Engineering work
+            All projects
           </Link>
           <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4 py-1">
             Résumé

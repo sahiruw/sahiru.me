@@ -66,7 +66,7 @@ export default function ContactPanel({ source = 'home' }: { source?: string }) {
         <div
           role="group"
           aria-label="How would you like to book?"
-          className="grid grid-cols-2 gap-1 p-1 mb-6 rounded-xl border"
+          className="grid grid-cols-2 gap-1 p-1 mb-6 rounded-md border"
           style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)' }}
         >
           {tabs.map(({ key, label, Icon }) => {
@@ -108,9 +108,9 @@ export default function ContactPanel({ source = 'home' }: { source?: string }) {
           <div ref={calendarRef} className="h-[700px]">
             {showCalendar && (
               <iframe
-                src={`${SCHEDULING_URL}${SCHEDULING_URL.includes('?') ? '&' : '?'}embed_domain=${window.location.host}&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=ff5a00`}
+                src={`${SCHEDULING_URL}${SCHEDULING_URL.includes('?') ? '&' : '?'}embed_domain=${window.location.host}&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=2457e6`}
                 title="Pick a time for your workflow audit"
-                className="w-full h-full rounded-xl border"
+                className="w-full h-full rounded-md border"
                 style={{ borderColor: 'var(--border)' }}
               />
             )}

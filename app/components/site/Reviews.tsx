@@ -59,7 +59,7 @@ export default function Reviews() {
         {reviews.map(({ quote, who, work }) => (
           <li
             key={quote}
-            className="p-6 rounded-2xl border flex flex-col"
+            className="p-6 rounded-lg border flex flex-col"
             style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
           >
             <div className="flex gap-0.5 mb-3" aria-label="5 out of 5 stars">

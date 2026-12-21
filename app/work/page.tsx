@@ -24,9 +24,11 @@ export const metadata: Metadata = {
   },
 };
 
+const crateColors = ['c-blue', 'c-yellow', 'c-red', 'c-white', 'c-ink'];
+
 export default function WorkIndex() {
   return (
-    <PageShell home={false}>
+    <PageShell>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -48,19 +50,18 @@ export default function WorkIndex() {
         </p>
 
         <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-          {CASE_STUDIES.map((s) => (
+          {CASE_STUDIES.map((s, i) => (
             <li key={s.path}>
-              <Link href={s.path} className="group block rounded-2xl">
-                {s.tile ? (
-                  <span
-                    className="relative block w-full aspect-video rounded-2xl border overflow-hidden"
-                    style={{ borderColor: 'var(--border)' }}
-                  >
-                    <Image src={s.tile} alt={s.tileAlt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
-                  </span>
-                ) : (
-                  <CaseStudyMedia mode="poster" />
-                )}
+              <Link href={s.path} className="group block rounded-lg">
+                <span className={`crate crate-photo ${crateColors[i % crateColors.length]}`}>
+                  {s.tile ? (
+                    <span className="relative block w-full aspect-video overflow-hidden">
+                      <Image src={s.tile} alt={s.tileAlt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
+                    </span>
+                  ) : (
+                    <CaseStudyMedia mode="poster" />
+                  )}
+                </span>
                 <h2
                   className="mt-5 text-xl sm:text-2xl font-serif font-bold group-hover:underline underline-offset-4"
                   style={{ color: 'var(--text)' }}

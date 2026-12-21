@@ -14,10 +14,10 @@ export function BeforeAfter() {
       role="img"
     >
       {/* Before: the sheet */}
-      <div className="rounded-xl border shadow-sm overflow-hidden" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
+      <div className="rounded-md border overflow-hidden" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
         <div className="flex items-center justify-between px-3 py-2 border-b" style={{ borderColor: 'var(--border)', background: 'var(--bg-muted)' }}>
           <span className={mono} style={{ color: 'var(--text-muted)' }}>orders_location2 (copy).xlsx</span>
-          <span className={`${mono} uppercase tracking-wider`} style={{ color: 'var(--text-faint)' }}>Before</span>
+          <span className={`${mono}`} style={{ color: 'var(--text-faint)' }}>Before</span>
         </div>
         <table className={`w-full ${mono}`} style={{ color: 'var(--text-muted)' }}>
           <thead>
@@ -65,10 +65,10 @@ export function BeforeAfter() {
       </div>
 
       {/* After: the app */}
-      <div className="rounded-xl border-2 shadow-md overflow-hidden" style={{ background: 'var(--bg-card)', borderColor: 'var(--amber)' }}>
+      <div className="rounded-md border-2 overflow-hidden" style={{ background: 'var(--bg-card)', borderColor: 'var(--amber)' }}>
         <div className="flex items-center justify-between px-3 py-2 border-b" style={{ borderColor: 'var(--border)', background: 'var(--amber-light)' }}>
           <span className={`${mono} font-semibold`} style={{ color: 'var(--text)' }}>Purchase order #1042</span>
-          <span className={`${mono} uppercase tracking-wider`} style={{ color: 'var(--amber-text)' }}>After</span>
+          <span className={`${mono}`} style={{ color: 'var(--amber-text)' }}>After</span>
         </div>
         <div className="px-3 py-3 space-y-2.5">
           <div className={`flex items-center justify-between ${mono}`} style={{ color: 'var(--text-muted)' }}>
@@ -110,9 +110,9 @@ export function CountScreenMock() {
     ['Napkins', 'case', 6, 6],
   ];
   return (
-    <div className="w-[230px] sm:w-[250px] rounded-[2rem] border-[6px] shadow-xl overflow-hidden" style={{ borderColor: 'var(--text)', background: 'var(--bg-card)' }}>
+    <div className="w-[230px] sm:w-[250px] rounded-[2rem] border-[6px] overflow-hidden" style={{ borderColor: 'var(--text)', background: 'var(--bg-card)' }}>
       <div className="px-4 pt-4 pb-3 border-b" style={{ borderColor: 'var(--border)' }}>
-        <p className={`${mono} uppercase tracking-wider`} style={{ color: 'var(--text-faint)' }}>Stock count</p>
+        <p className={`${mono}`} style={{ color: 'var(--text-faint)' }}>Stock count</p>
         <p className="text-sm font-semibold mt-0.5" style={{ color: 'var(--text)' }}>Location 2 · Back of house</p>
       </div>
       <ul className="px-4 py-2">

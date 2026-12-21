@@ -32,7 +32,7 @@ export default function CaseStudyTeaser() {
           />
           <ReadMore href={CASE_STUDY_PATH}>Read the full case study</ReadMore>
         </div>
-        <Link href={CASE_STUDY_PATH} aria-label="Open the restaurant ordering case study" className="block rounded-2xl">
+        <Link href={CASE_STUDY_PATH} aria-label="Open the restaurant ordering case study" className="block rounded-lg">
           <CaseStudyMedia mode="poster" />
         </Link>
       </div>
@@ -51,7 +51,7 @@ export default function CaseStudyTeaser() {
         <Link
           href={ASBESTOS_PATH}
           aria-label="Open the asbestos survey reports case study"
-          className="lg:order-1 block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          className="lg:order-1 block rounded-lg relative w-full aspect-video border overflow-hidden group"
           style={{ borderColor: 'var(--border)' }}
         >
           <Image
@@ -63,7 +63,7 @@ export default function CaseStudyTeaser() {
           />
           <span aria-hidden="true" className="absolute bottom-3 right-3">
             <span
-              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              className="h-12 w-12 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:scale-110"
               style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
             >
               <LuPlay className="h-5 w-5 ml-0.5" />
@@ -92,7 +92,7 @@ export default function CaseStudyTeaser() {
         <Link
           href={FIELD_SAFETY_PATH}
           aria-label="Open the field safety forms case study"
-          className="block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          className="block rounded-lg relative w-full aspect-video border overflow-hidden group"
           style={{ borderColor: 'var(--border)' }}
         >
           <Image
@@ -104,7 +104,7 @@ export default function CaseStudyTeaser() {
           />
           <span aria-hidden="true" className="absolute bottom-3 right-3">
             <span
-              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              className="h-12 w-12 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:scale-110"
               style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
             >
               <LuPlay className="h-5 w-5 ml-0.5" />
@@ -132,7 +132,7 @@ export default function CaseStudyTeaser() {
         <Link
           href={KOI_PATH}
           aria-label="Open the koi import system case study"
-          className="lg:order-1 block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          className="lg:order-1 block rounded-lg relative w-full aspect-video border overflow-hidden group"
           style={{ borderColor: 'var(--border)' }}
         >
           <Image
@@ -144,7 +144,7 @@ export default function CaseStudyTeaser() {
           />
           <span aria-hidden="true" className="absolute bottom-3 right-3">
             <span
-              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              className="h-12 w-12 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:scale-110"
               style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
             >
               <LuPlay className="h-5 w-5 ml-0.5" />
@@ -172,7 +172,7 @@ export default function CaseStudyTeaser() {
         <Link
           href={EWA_PATH}
           aria-label="Open the AI utility bill reading case study"
-          className="block rounded-2xl relative w-full aspect-video border overflow-hidden group"
+          className="block rounded-lg relative w-full aspect-video border overflow-hidden group"
           style={{ borderColor: 'var(--border)' }}
         >
           <Image
@@ -184,7 +184,7 @@ export default function CaseStudyTeaser() {
           />
           <span aria-hidden="true" className="absolute bottom-3 right-3">
             <span
-              className="h-12 w-12 rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-110"
+              className="h-12 w-12 rounded-full flex items-center justify-center transition-transform duration-200 group-hover:scale-110"
               style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
             >
               <LuPlay className="h-5 w-5 ml-0.5" />

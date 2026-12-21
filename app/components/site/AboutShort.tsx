@@ -7,7 +7,7 @@ export default function AboutShort() {
   return (
     <Section id="about" labelledBy="about-title" muted>
       <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-8 sm:gap-10 items-start">
-        <div className="relative h-28 w-28 sm:h-40 sm:w-40 rounded-2xl overflow-hidden border mx-auto sm:mx-0" style={{ borderColor: 'var(--border)' }}>
+        <div className="relative h-28 w-28 sm:h-40 sm:w-40 rounded-lg overflow-hidden border mx-auto sm:mx-0" style={{ borderColor: 'var(--border)' }}>
           <Image src="/me3.png" alt="Sahiru Wijesinghe" fill sizes="160px" className="object-cover object-top" />
         </div>
         <div>
@@ -26,7 +26,7 @@ export default function AboutShort() {
         </div>
 
         <div
-          className="mt-10 p-5 sm:p-6 rounded-2xl border text-sm leading-relaxed"
+          className="mt-10 p-5 sm:p-6 rounded-lg border text-sm leading-relaxed"
           style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
         >
 

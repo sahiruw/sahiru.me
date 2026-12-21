@@ -36,13 +36,10 @@ export default function Problems() {
             on them.
           </p>
         </div>
-        <ol className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-          {problems.map(({ title, body }, i) => (
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
+          {problems.map(({ title, body }) => (
             <li key={title} className="pl-5 border-l-2" style={{ borderColor: 'var(--amber)' }}>
-              <span className="font-mono text-xs" style={{ color: 'var(--amber-text)' }} aria-hidden="true">
-                0{i + 1}
-              </span>
-              <h3 className="text-lg font-bold font-serif mt-1 mb-1.5" style={{ color: 'var(--text)' }}>
+              <h3 className="text-lg font-bold font-serif mb-1.5" style={{ color: 'var(--text)' }}>
                 {title}
               </h3>
               <p className="text-[15px] sm:text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
@@ -50,7 +47,7 @@ export default function Problems() {
               </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </Section>
   );

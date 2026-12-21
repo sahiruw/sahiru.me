@@ -40,9 +40,9 @@ const config: Config = {
         }
       },
       fontFamily: {
-        serif: ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
-        mono: ["var(--font-jetbrains)", "JetBrains Mono", "monospace"],
+        serif: ["var(--font-archivo)", "sans-serif"],
+        sans: ["var(--font-archivo)", "sans-serif"],
+        mono: ["var(--font-archivo)", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import Link from 'next/link';
-import { LuArrowLeft, LuCheckCircle, LuAlertTriangle, LuLightbulb, LuCalendar } from 'react-icons/lu';
-import ThemeToggle from '../../components/ThemeToggle';
+import { LuArrowLeft, LuArrowUpRight } from 'react-icons/lu';
+import PageShell from '../../components/site/PageShell';
 import { projects } from '../../api/projects/projects';
 
 type Props = { params: { id: string } };
@@ -14,7 +15,16 @@ export function generateStaticParams() {
     return projects.map((p) => ({ id: String(p.id) }));
 }
 
-const findProject = (id: string) => projects.find((p) => String(p.id) === id);
+// Not every project has links, pictures or lessons to show.
+type Project = (typeof projects)[number] & {
+    links?: { title: string; url: string }[];
+    images?: { src: string; width: number; height: number; alt: string }[];
+    imagesCaption?: string;
+    challenges?: string;
+    lessonsLearned?: string;
+};
+
+const findProject = (id: string): Project | undefined => projects.find((p) => String(p.id) === id);
 
 export function generateMetadata({ params }: Props): Metadata {
     const project = findProject(params.id);
@@ -34,173 +44,96 @@ export function generateMetadata({ params }: Props): Metadata {
     };
 }
 
-const ProjectPage = ({ params }: Props) => {
+export default function ProjectPage({ params }: Props) {
     const project = findProject(params.id);
     if (!project) notFound();
 
+    const next = projects[(projects.findIndex((p) => p.id === project.id) + 1) % projects.length];
+    const story = [
+        ['The problem', project.problem],
+        ['What I built', project.solution],
+        ['How it works', project.architecture],
+        ['Main challenge', project.challenges],
+        ['Takeaway', project.lessonsLearned],
+    ].filter(([, body]) => body);
+
     return (
-        <div
-            className="min-h-screen relative overflow-x-hidden px-4 sm:px-6 lg:px-8 py-12"
-            style={{ background: 'var(--bg)', color: 'var(--text)' }}
-        >
-            {/* Theme toggle */}
-            <ThemeToggle />
-
-            {/* Grain texture */}
-            <div className="grain-overlay" />
-
-            <div className="max-w-5xl mx-auto relative z-10">
-                
-                {/* Back navigation */}
-                <Link
-                    href="/projects"
-                    className="inline-flex items-center gap-2 text-xs font-mono font-semibold mb-8 transition-colors hover:opacity-80 cursor-pointer"
-                    style={{ color: 'var(--amber-text)' }}
-                >
-                    <LuArrowLeft className="text-sm" /> All engineering work
+        <PageShell audit={false}>
+            <article className="home-wide pt-6 sm:pt-10 pb-20 sm:pb-28">
+                <Link href="/projects" className="inline-flex items-center gap-2 py-1 font-semibold hover:underline underline-offset-4" style={{ color: 'var(--amber-text)' }}>
+                    <LuArrowLeft aria-hidden="true" /> All projects
                 </Link>
 
-                {/* Header */}
-                <div className="mb-10 border-b pb-8" style={{ borderColor: 'var(--border)' }}>
-                    <span
-                        className="text-xs font-mono font-semibold px-3 py-1 rounded-md border"
-                        style={{ color: 'var(--amber-text)', borderColor: 'var(--amber)', background: 'var(--amber-light)' }}
-                    >
-                        {project.category}
-                    </span>
+                <header className={`crate crate-lead mt-5 ${project.crate}`}>
+                    <p className="kind">{project.category}</p>
+                    <h1>{project.title}</h1>
+                    <p>{project.shortDescription}</p>
+                </header>
 
-                    <h1 className="text-3xl sm:text-5xl font-bold font-serif mt-4 tracking-tight leading-tight" style={{ color: 'var(--text)' }}>
-                        {project.title}
-                    </h1>
-
-                    <p className="text-base sm:text-lg mt-4 leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                        {project.shortDescription}
-                    </p>
-
-                    {/* Tech Stack Pills */}
-                    <div className="mt-6 flex flex-wrap gap-2">
-                        {project.tags.map((tag, idx) => (
-                            <span
-                                key={idx}
-                                className="text-xs font-mono px-3 py-1 rounded-lg border"
-                                style={{ background: 'var(--bg-muted)', borderColor: 'var(--border)', color: 'var(--text-muted)' }}
-                            >
-                                {tag}
-                            </span>
+                <div className="mt-8 mb-10 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+                    <ul className="job-tech !mt-0" aria-label="Technologies">
+                        {project.tags.map((tag) => (
+                            <li key={tag}>{tag}</li>
                         ))}
-                    </div>
+                    </ul>
+                    {project.links?.map((link) => (
+                        <a
+                            key={link.url}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex shrink-0 items-center gap-1.5 font-bold underline underline-offset-4"
+                        >
+                            {link.title} <LuArrowUpRight aria-hidden="true" />
+                        </a>
+                    ))}
                 </div>
 
-                {/* Key Metrics / Results Banner */}
-                {project.results && project.results.length > 0 && (
-                    <div className="mb-12 p-6 sm:p-8 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-                        <h2 className="text-xs font-mono font-bold uppercase tracking-wider mb-4" style={{ color: 'var(--text-faint)' }}>
-                            What Changed
-                        </h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            {project.results.map((res, idx) => (
-                                <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm font-sans" style={{ color: 'var(--text-muted)' }}>
-                                    <LuCheckCircle className="text-base mt-0.5 flex-shrink-0" style={{ color: 'var(--amber-text)' }} />
-                                    <span>{res}</span>
-                                </div>
+                {project.images && (
+                    <figure className="mb-12">
+                        <div className={`grid gap-4 ${project.images.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+                            {project.images.map((img) => (
+                                <Image
+                                    key={img.src}
+                                    {...img}
+                                    alt={img.alt}
+                                    sizes={project.images!.length > 1 ? '(max-width: 640px) 100vw, 560px' : '(max-width: 1152px) 100vw, 1088px'}
+                                    className="w-full h-auto rounded-lg"
+                                />
                             ))}
                         </div>
-                    </div>
+                        {project.imagesCaption && (
+                            <figcaption className="mt-3 text-sm" style={{ color: 'var(--text-faint)' }}>
+                                {project.imagesCaption}
+                            </figcaption>
+                        )}
+                    </figure>
                 )}
 
-                {/* Case Study Breakdown Grid */}
-                <div className="space-y-8">
-                    
-                    {/* The Problem */}
-                    <section className="p-6 sm:p-8 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-                        <h2 className="text-xl font-bold font-serif mb-3 flex items-center gap-2" style={{ color: 'var(--text)' }}>
-                            <span className="h-2.5 w-2.5 rounded-full" style={{ background: 'var(--amber)' }} />
-                            1. The Problem
-                        </h2>
-                        <p className="text-xs sm:text-sm leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                            {project.problem}
-                        </p>
+                <div className="story">
+                    {story.map(([title, body]) => (
+                        <section key={title}>
+                            <h2>{title}</h2>
+                            <p>{body}</p>
+                        </section>
+                    ))}
+                    <section>
+                        <h2>Outcome</h2>
+                        <ul className="list-disc pl-5 space-y-1.5 marker:text-[var(--amber)]">
+                            {project.results.map((r) => (
+                                <li key={r}>{r}</li>
+                            ))}
+                        </ul>
                     </section>
-
-                    {/* The Solution */}
-                    <section className="p-6 sm:p-8 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-                        <h2 className="text-xl font-bold font-serif mb-3 flex items-center gap-2" style={{ color: 'var(--text)' }}>
-                            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                            2. What I Built
-                        </h2>
-                        <p className="text-xs sm:text-sm leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                            {project.solution}
-                        </p>
-                    </section>
-
-                    {/* System Architecture */}
-                    <section className="p-6 sm:p-8 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-                        <h2 className="text-xl font-bold font-serif mb-3 flex items-center gap-2" style={{ color: 'var(--text)' }}>
-                            <span className="h-2.5 w-2.5 rounded-full" style={{ background: 'var(--violet)' }} />
-                            3. How It Works
-                        </h2>
-                        <p className="text-xs sm:text-sm leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                            {project.architecture}
-                        </p>
-                    </section>
-
-                    {/* Technical Challenges & Lessons */}
-                    {(project.challenges || project.lessonsLearned) && (
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {project.challenges && (
-                                <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-muted)', borderColor: 'var(--border)' }}>
-                                    <h3 className="text-xs font-mono font-bold uppercase mb-2 flex items-center gap-2" style={{ color: 'var(--amber-text)' }}>
-                                        <LuAlertTriangle /> Main Challenge
-                                    </h3>
-                                    <p className="text-xs leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                                        {project.challenges}
-                                    </p>
-                                </div>
-                            )}
-
-                            {project.lessonsLearned && (
-                                <div className="p-6 rounded-2xl border" style={{ background: 'var(--bg-muted)', borderColor: 'var(--border)' }}>
-                                    <h3 className="text-xs font-mono font-bold uppercase mb-2 flex items-center gap-2" style={{ color: 'var(--amber-text)' }}>
-                                        <LuLightbulb /> Takeaway
-                                    </h3>
-                                    <p className="text-xs leading-relaxed font-sans" style={{ color: 'var(--text-muted)' }}>
-                                        {project.lessonsLearned}
-                                    </p>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
                 </div>
 
-                {/* Call to action footer */}
-                <div className="mt-16 p-8 rounded-3xl border text-center" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-                    <h3 className="text-2xl font-bold font-serif mb-2" style={{ color: 'var(--text)' }}>
-                        Have a workflow that keeps breaking?
-                    </h3>
-                    <p className="text-xs sm:text-sm max-w-lg mx-auto mb-6 font-sans" style={{ color: 'var(--text-muted)' }}>
-                        Start with a workflow audit: a 60-minute call, a written report and a fixed quote.
-                    </p>
-                    <a
-                        href="/services#audit"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-md hover:-translate-y-0.5"
-                        style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
-                    >
-                        <LuCalendar className="text-base" aria-hidden="true" /> Book a workflow audit
-                    </a>
-                </div>
-
-                {/* Footer */}
-                <footer className="mt-20 pt-8 border-t text-xs flex flex-col sm:flex-row items-center justify-between gap-4 font-mono" style={{ borderColor: 'var(--border)', color: 'var(--text-faint)' }}>
-                    <div>© {new Date().getFullYear()} Sahiru Wijesinghe</div>
-                    <Link href="/projects" className="hover:text-[var(--amber-text)] transition-colors">
-                        Back to Portfolio
+                <nav aria-label="More projects" className="mt-12">
+                    <p className="mb-3 font-semibold" style={{ color: 'var(--text-muted)' }}>Next project</p>
+                    <Link href={`/projects/${next.id}`} className={`crate crate-next ${next.crate}`}>
+                        <span className="text-2xl font-extrabold">{next.title}</span>
                     </Link>
-                </footer>
-
-            </div>
-        </div>
+                </nav>
+            </article>
+        </PageShell>
     );
-};
-
-export default ProjectPage;
+}

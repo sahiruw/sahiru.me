@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Archivo } from 'next/font/google';
 import Link from 'next/link';
 import { LuFileText, LuGithub, LuLinkedin } from 'react-icons/lu';
 import PageShell from './components/site/PageShell';
@@ -8,9 +7,6 @@ import CrateStage from './components/home/CrateStage';
 import { projects } from './api/projects/projects';
 import { homeSchema } from './lib/schema';
 import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, GITHUB_URL, KOI_PATH, LINKEDIN_URL, RESUME_PATH, SERVICES_PATH } from './lib/site';
-import './home.css';
-
-const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', axes: ['wdth'] });
 
 export const metadata: Metadata = {
   title: 'Sahiru Wijesinghe | Software Engineer',
@@ -120,13 +116,12 @@ const highlights = [
   'AWS Cloud Technical Essentials certificate',
 ];
 
-// The colour of each project crate and each stack of skills.
-const crateColors = ['c-blue', 'c-yellow', 'c-red', 'c-white', 'c-ink'];
+// The colour of each stack of skills.
 const stackColors = ['c-yellow', 'c-blue', 'c-white', 'c-red', 'c-ink'];
 
 export default function Home() {
   return (
-    <PageShell home className={`home-world ${archivo.variable}`}>
+    <PageShell audit={false} className="home-world">
       <JsonLd data={homeSchema()} />
 
       <CrateStage>
@@ -187,9 +182,9 @@ export default function Home() {
         <section aria-labelledby="work">
           <h2 id="work">Selected work</h2>
           <ul className="crates">
-            {projects.map((p, i) => (
+            {projects.map((p) => (
               <li key={p.id}>
-                <Link href={`/projects/${p.id}`} className={`crate ${crateColors[i % crateColors.length]}`}>
+                <Link href={`/projects/${p.id}`} className={`crate ${p.crate}`}>
                   <p className="kind">{p.category}</p>
                   <h3>{p.title}</h3>
                   <p>{p.shortDescription}</p>

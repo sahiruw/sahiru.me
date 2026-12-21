@@ -4,19 +4,17 @@
 export const projects = [
   {
     id: 2,
+    crate: 'c-blue',
     title: "Deplora: AI-Assisted Deployment Pipelines",
     category: "AI Engineering & DevOps",
-    imageUrl: "/projects/deplora.png",
     shortDescription: "A research system that reads a codebase and a plain-language request, then generates and checks cloud deployment pipelines. Published at MERCon 2025 (IEEE).",
     tags: ["Python", "FastAPI", "LangChain", "Neo4j", "Terraform", "Gemini API"],
-    urls: [
-      {
-        title: "IEEE Paper / Code",
-        url: "https://github.com/sahiruw/deplora",
-        type: "codebase",
-      },
+    links: [
+      { title: "Read the paper (MERCon 2025, IEEE)", url: "https://doi.org/10.1109/MERCon67903.2025.11217057" },
     ],
-    color: "#1E1B4B",
+    images: [
+      { src: "/projects/deplora.png", width: 1920, height: 1080, alt: "Deplora's start screen, asking what do you want to build, with suggestions such as generating a Docker deployment plan" },
+    ],
     problem: "Setting up deployments is slow when developers have to hand-write infrastructure code and CI/CD pipelines for each cloud environment.",
     solution: "Built Deplora, a deployment assistant that works out intent from a plain-language request and the codebase structure, then generates Terraform scripts and GitHub Actions workflows.",
     architecture: "FastAPI backend with LangChain and graph-based retrieval (Neo4j). Intent classification and LLM reasoning produce infrastructure code that is validated before use.",
@@ -30,19 +28,11 @@ export const projects = [
   },
   {
     id: 3,
+    crate: 'c-yellow',
     title: "Supply Chain Staging & Integration Services",
     category: "Backend & Enterprise Integrations",
-    imageUrl: "/projects/BAirways.jpg",
     shortDescription: "Backend services and staging databases for enterprise warehouse logistics at a large food distributor.",
     tags: ["Java", "Spring Boot", "Apache Kafka", "PostgreSQL", "PL/pgSQL", "AWS"],
-    urls: [
-      {
-        title: "Project Details",
-        url: "/projects/3",
-        type: "casestudy",
-      },
-    ],
-    color: "#064E3B",
     problem: "Legacy warehouse management interfaces struggled with peak transaction spikes, which delayed data synchronization and order fulfillment.",
     solution: "Event-driven middleware with Kafka and tuned PL/pgSQL procedures to buffer, transform and load shipment records as they arrive.",
     architecture: "Spring Boot services communicating asynchronously through Apache Kafka. PostgreSQL staging database with stored procedures and automated archiving.",
@@ -56,19 +46,11 @@ export const projects = [
   },
   {
     id: 4,
+    crate: 'c-red',
     title: "Cloud Governance & Cost Controls",
     category: "Cloud Infrastructure & DevOps",
-    imageUrl: "/projects/poapp.jpg",
     shortDescription: "Automated cloud governance, security checks and faster machine-image builds for a financial technology platform.",
     tags: ["AWS", "Terraform", "Packer", "Cloud Custodian", "OWASP ZAP", "Datadog"],
-    urls: [
-      {
-        title: "Project Details",
-        url: "/projects/4",
-        type: "casestudy",
-      },
-    ],
-    color: "#312E81",
     problem: "Unused cloud resources in development sandboxes drove up costs, and manual security checks slowed releases.",
     solution: "Policy-driven governance that cleans up unused resources automatically, OWASP ZAP security scans in CI/CD, and optimized machine-image builds.",
     architecture: "Modular Terraform. Cloud Custodian policies running on AWS Lambda. Packer pipelines for machine images.",
@@ -82,19 +64,11 @@ export const projects = [
   },
   {
     id: 5,
+    crate: 'c-white',
     title: "Google Workspace & Office Automation",
     category: "Business Automation",
-    imageUrl: "/projects/BAirways.jpg",
     shortDescription: "Freelance automation work for clients around the world: Google Sheets, Apps Script, Excel VBA and REST API integrations.",
     tags: ["Google Apps Script", "VBA", "Python", "REST APIs", "Google Sheets"],
-    urls: [
-      {
-        title: "Project Details",
-        url: "/projects/5",
-        type: "casestudy",
-      },
-    ],
-    color: "#701A75",
     problem: "Teams spent hours copying data out of emails, converting PDF invoices and updating spreadsheets by hand.",
     solution: "Scripts, webhooks and add-ins that move data from email into spreadsheets, generate PDFs and connect to outside CRMs and APIs.",
     architecture: "Google Apps Script triggers, small Python services and Excel VBA macros calling REST APIs.",
@@ -108,19 +82,11 @@ export const projects = [
   },
   {
     id: 6,
+    crate: 'c-ink',
     title: "Documentation Search Assistant (RAG)",
     category: "AI Engineering & Vector Search",
-    imageUrl: "/projects/deplora.png",
     shortDescription: "A retrieval-augmented assistant that lets support teams ask questions about technical documentation in plain language.",
     tags: ["Python", "FastAPI", "LangChain", "Pinecone", "OpenAI API", "Docker"],
-    urls: [
-      {
-        title: "Project Details",
-        url: "/projects/6",
-        type: "casestudy",
-      },
-    ],
-    color: "#042F2E",
     problem: "Support engineers lost time hunting for policies and technical guidelines spread across many PDF manuals.",
     solution: "A retrieval pipeline that indexes company documents and answers questions with page citations.",
     architecture: "LangChain retrieving from a Pinecone vector index, with answers generated behind a FastAPI backend.",
@@ -131,5 +97,45 @@ export const projects = [
     ],
     challenges: "Splitting mixed-format PDFs without losing table context. Solved with layout-aware PDF parsing.",
     lessonsLearned: "In document search, how you split the documents matters more than which model you use."
+  },
+  // Facts for 7 and 8 come from the CV and the project code.
+  {
+    id: 7,
+    crate: 'c-yellow',
+    title: "Medicare Assistance Platform",
+    category: "Full-Stack Web & AWS",
+    shortDescription: "A web platform that helps senior citizens understand health insurance, with an AI assistant, guides and a way to reach an advisor.",
+    tags: ["Next.js", "FastAPI", "OpenAI API", "Amazon Cognito", "SES", "S3", "ECS", "Docker"],
+    problem: "Choosing a health insurance plan means comparing plan types, doctors and prescriptions. The platform gives seniors one place to ask questions, read plain guides and contact an advisor.",
+    solution: "Contributed secure sign-in, real-time chat and the AWS deployment. Visitors can ask the assistant a question and attach files to it, browse articles and FAQs, or send a message to the team. Staff write and edit the articles and FAQs in the same site.",
+    architecture: "A Next.js front end and a FastAPI backend, each in its own Docker container on Amazon ECS. GitHub Actions builds and deploys them. Amazon Cognito handles staff sign-in, SES sends contact messages and S3 stores uploaded images.",
+    results: [
+      "An assistant that keeps the conversation in mind when it answers",
+      "Articles and FAQs that staff publish without a developer",
+      "A contact form with rate limits to hold back spam"
+    ],
+  },
+  {
+    id: 8,
+    crate: 'c-red',
+    title: "Post Office Management System",
+    category: "Mobile App & Route Planning",
+    shortDescription: "A system for handling mail and parcels, with a mobile app for postmen and dispatchers and delivery routes planned for them.",
+    tags: ["React Native", "Expo", "React", "Express", "Firebase", "Google Maps"],
+    images: [
+      { src: "/projects/post-office-route.jpg", width: 819, height: 572, alt: "The app's map with the optimized delivery route for the day" },
+      { src: "/projects/post-office-details.jpg", width: 819, height: 572, alt: "Details of one mail item on the map, with a switch to mark it delivered" },
+      { src: "/projects/post-office-signature.jpg", width: 819, height: 572, alt: "Taking the receiver's signature on the phone" },
+      { src: "/projects/post-office-bundle.jpg", width: 819, height: 572, alt: "Scanning mail items into a bundle for dispatch" },
+    ],
+    imagesCaption: "Pages from the app's user manual, shown with test data.",
+    problem: "A postman needs to know which items to deliver and in what order, and the post office needs to know what happened to each one.",
+    solution: "Contributed to the postman mobile app, the admin portal and the backend. Postmen follow the day's route on a map, collect signatures and note failed deliveries. Dispatchers scan barcodes to pack mail into bundles and to accept bundles that arrive.",
+    architecture: "A React Native app and a React admin portal over Firebase, with an Express service that plans routes. For each postman, it measures the distances between addresses and orders the stops with the Christofides algorithm and simulated annealing.",
+    results: [
+      "Each postman gets an ordered route, which also opens in Google Maps",
+      "Signatures are captured on the phone for registered items",
+      "Scanning the wrong barcode into a bundle shows a warning"
+    ],
   }
 ];

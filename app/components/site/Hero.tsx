@@ -25,13 +25,10 @@ export default function Hero() {
 
         <h1
           id="hero-title"
-          className="text-[1.85rem] leading-[1.15] sm:text-5xl lg:text-[3.25rem] font-serif font-bold tracking-tight text-balance mb-4 sm:mb-6"
+          className="text-[1.85rem] leading-[1.15] sm:text-[2.6rem] lg:text-[2.9rem] font-serif font-bold tracking-tight text-balance mb-4 sm:mb-6"
           style={{ color: 'var(--text)' }}
         >
-          Your operations run on spreadsheets that keep breaking.{' '}
-          <span className="italic" style={{ color: 'var(--amber-text)' }}>
-            I replace them with systems that don’t.
-          </span>
+          Your operations run on spreadsheets that keep breaking. I replace them with systems that don’t.
         </h1>
 
         <p className="text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-6 sm:mb-8" style={{ color: 'var(--text-muted)' }}>

@@ -63,7 +63,7 @@ const timeline: [string, string, string][] = [
 
 export default function EwaCaseStudy() {
   return (
-    <PageShell home={false}>
+    <PageShell>
       <article className="relative z-10 max-w-3xl mx-auto px-5 sm:px-6 pt-6 sm:pt-12 pb-16 sm:pb-24">
         <Link
           href="/work"

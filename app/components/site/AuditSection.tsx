@@ -68,7 +68,7 @@ export default function AuditSection({ source = 'home', muted = true }: { source
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl border px-6 py-3.5 font-semibold text-base hover:underline underline-offset-4"
+              className="flex w-full items-center justify-center gap-2 rounded-md border px-6 py-3.5 font-semibold text-base hover:underline underline-offset-4"
               style={{ borderColor: 'var(--border)', color: 'var(--text)', background: 'var(--bg-card)' }}
             >
               <FaWhatsapp aria-hidden="true" className="text-xl" style={{ color: '#25D366' }} />
@@ -78,7 +78,7 @@ export default function AuditSection({ source = 'home', muted = true }: { source
         </div>
 
         <div
-          className="lg:col-span-7 p-5 sm:p-8 rounded-3xl border"
+          className="lg:col-span-7 p-5 sm:p-8 rounded-lg border"
           style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
         >
           <ContactPanel source={source} />

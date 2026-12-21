@@ -34,10 +34,10 @@ export default function FAQ() {
             <details
               key={item.q}
               open={idx === 0}
-              className="group rounded-2xl border overflow-hidden"
+              className="group rounded-lg border overflow-hidden"
               style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
             >
-              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-5 sm:p-6 flex items-center justify-between gap-4 rounded-2xl">
+              <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden p-5 sm:p-6 flex items-center justify-between gap-4 rounded-lg">
                 <h3 className="text-base sm:text-lg font-bold font-serif" style={{ color: 'var(--text)' }}>
                   {item.q}
                 </h3>
