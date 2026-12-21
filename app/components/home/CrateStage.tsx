@@ -7,8 +7,10 @@ import type { CrateScene } from './scene';
 const TEXT = 'a, button, p, h1, h2, h3, li li';
 
 /**
- * Holds the 3D crates still behind its children while they scroll past.
- * Children marked with data-scene pick the formation. The drawing is
+ * Holds the 3D crates still while its children scroll past: behind them on
+ * wide screens, in a strip above them on phones.
+ * Children marked with data-scene pick the formation, and data-note is a
+ * caption that stays with the crates. The drawing is
  * decoration: all the content is in the children and works without it.
  */
 export default function CrateStage({ children }: { children: React.ReactNode }) {
@@ -17,6 +19,7 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
   const scene = useRef<CrateScene | null>(null);
   const [ready, setReady] = useState(false);
   const [playful, setPlayful] = useState(false);
+  const [step, setStep] = useState<{ scene?: string; note?: string }>({ scene: 'name' });
 
   useEffect(() => {
     const root = wrap.current;
@@ -27,11 +30,15 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
     let cancelled = false;
 
     const start = async () => {
-      const { createCrateScene } = await import('./scene');
+      const { createCrateScene, SIDE_BY_SIDE } = await import('./scene');
       if (cancelled) return;
       let crates: CrateScene;
       try {
-        crates = createCrateScene(surface, { reducedMotion, onFirstFrame: () => setReady(true) });
+        crates = createCrateScene(surface, {
+          reducedMotion,
+          onFirstFrame: () => setReady(true),
+          onFrame: (bottom) => root.style.setProperty('--crates-end', `${Math.round(bottom)}px`),
+        });
       } catch {
         return; // No WebGL: the page reads fine without the crates.
       }
@@ -39,10 +46,14 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
       setPlayful(!reducedMotion);
 
       const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-scene]'));
+      const sideBySide = window.matchMedia(SIDE_BY_SIDE);
       const pick = () => {
-        const line = window.innerHeight * 0.55;
+        // Halfway down the part of the screen where the text is read.
+        const line = window.innerHeight * (sideBySide.matches ? 0.55 : 0.73);
         const active = steps.filter((s) => s.getBoundingClientRect().top <= line).pop() ?? steps[0];
-        crates.show(active.dataset.scene as SceneName);
+        const { scene: name, note } = active.dataset;
+        crates.show(name as SceneName);
+        setStep((was) => (was.scene === name ? was : { scene: name, note }));
       };
       const theme = () => crates.setTheme(document.documentElement.getAttribute('data-theme') === 'dark');
       const move = (e: PointerEvent) => {
@@ -87,17 +98,22 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
 
   return (
     <div ref={wrap} className="stage">
-      <div className="stage-view" aria-hidden="true">
-        <canvas ref={canvas} className={ready ? 'is-ready' : ''} />
-      </div>
-      <div className="stage-content">
-        {playful && (
+      <div className="stage-pins">
+        {playful && step.scene === 'name' && (
           <button type="button" className="knock" onClick={() => scene.current?.knock()}>
             Knock it over
           </button>
         )}
-        {children}
+        {step.note && (
+          <p key={step.scene} className="scene-note">
+            {step.note}
+          </p>
+        )}
       </div>
+      <div className="stage-view" aria-hidden="true">
+        <canvas ref={canvas} className={ready ? 'is-ready' : ''} />
+      </div>
+      <div className="stage-content">{children}</div>
     </div>
   );
 }

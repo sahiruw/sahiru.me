@@ -3,6 +3,12 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { CRATE_COUNT, LOOP, RACK, buildFormations, noise, type SceneName, type Spot } from './formations';
 
 const FOV = 24;
+/** Crates beside the text. Otherwise they sit in a strip above it. Same query as site.css. */
+export const SIDE_BY_SIDE = '(min-width: 768px), (min-width: 560px) and (orientation: landscape)';
+/** Phones held sideways: the name goes beside the text as well. Same query as site.css. */
+const SHORT = '(max-height: 560px)';
+/** The site header covers this much of the strip, in pixels. */
+const HEADER = 64;
 /** Seconds a knocked crate lies about before it goes back. */
 const RETURN_AFTER = 1.5;
 
@@ -116,7 +122,16 @@ export type CrateScene = {
 
 export function createCrateScene(
   canvas: HTMLCanvasElement,
-  { reducedMotion, onFirstFrame }: { reducedMotion: boolean; onFirstFrame: () => void },
+  {
+    reducedMotion,
+    onFirstFrame,
+    onFrame,
+  }: {
+    reducedMotion: boolean;
+    onFirstFrame: () => void;
+    /** Called with where the crates end, in pixels from the top of the canvas. */
+    onFrame: (bottom: number) => void;
+  },
 ): CrateScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true;
@@ -147,9 +162,11 @@ export function createCrateScene(
   props.scale.y = 0.0001;
   scene.add(props);
 
-  // Narrow matches the CSS breakpoint; tall screens get the name on two lines.
-  let narrow = canvas.clientWidth < 768;
-  let tall = canvas.clientWidth < canvas.clientHeight * 0.9;
+  // The strip and tall screens get the name on two lines.
+  const sideBySide = window.matchMedia(SIDE_BY_SIDE);
+  const short = window.matchMedia(SHORT);
+  const isTall = () => !sideBySide.matches || short.matches || canvas.clientWidth < canvas.clientHeight * 0.9;
+  let tall = isTall();
   let formations = buildFormations(tall);
   let current: SceneName = 'name';
   let clock = 0;
@@ -231,8 +248,13 @@ export function createCrateScene(
 
   /** The part of the canvas to fill, as fractions: left, right, top, bottom. */
   const region = (): [number, number, number, number] => {
-    if (current === 'name') return narrow ? [0.09, 0.91, 0.17, 0.47] : [0.06, 0.94, 0.13, 0.6];
-    return narrow ? [0.05, 0.95, 0.1, 0.45] : [0.5, 0.97, 0.12, 0.88];
+    const h = canvas.clientHeight;
+    const top = (HEADER + 14) / h;
+    if (sideBySide.matches && short.matches) return current === 'name' ? [0.5, 0.8, top, 0.95] : [0.5, 0.97, top, 0.88];
+    if (sideBySide.matches) return current === 'name' ? [0.06, 0.94, 0.13, 0.6] : [0.5, 0.97, 0.12, 0.88];
+    // The name leaves room for the button, the build times for their caption.
+    if (current === 'name') return [0.04, 0.6, top, 0.97];
+    return [0.05, 0.95, top, 1 - (current === 'builds' ? 44 : 14) / h];
   };
 
   const frameShot = () => {
@@ -255,6 +277,12 @@ export function createCrateScene(
     }
     shot.ox = 0.5 - (x0 + x1) / 2;
     shot.oy = 0.5 - (y0 + y1) / 2;
+    let below = 0;
+    for (let n = 0; n < 8; n++) {
+      tmp.set(n & 1 ? a[0] : b[0], n & 2 ? a[1] : b[1], n & 4 ? a[2] : b[2]).sub(shot.at);
+      below = Math.max(below, -tmp.dot(up) / (tan * (shot.dist - tmp.dot(shot.dir))));
+    }
+    onFrame(((y0 + y1 + below) / 2) * canvas.clientHeight);
     dirty = true;
   };
 
@@ -436,8 +464,7 @@ export function createCrateScene(
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    narrow = w < 768;
-    if (w < h * 0.9 !== tall) {
+    if (isTall() !== tall) {
       tall = !tall;
       formations = buildFormations(tall);
       loose.length = 0;

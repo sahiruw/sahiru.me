@@ -46,6 +46,7 @@ const experience = [
     role: 'Intern Software Engineer (Platform Engineering)',
     org: 'GTN Technologies',
     scene: 'builds',
+    // Shown under the crates for as long as this scene is up.
     note: 'AMI build time before and after',
     body: 'Infrastructure automation and security for fintech platforms. Static code analysis in CI, automated DAST with OWASP ZAP, Cloud Custodian cost policies, modular Terraform and DORA metrics in Datadog. Cut AMI build times by 62.5% with Packer optimizations.',
     tech: ['AWS', 'Terraform', 'Packer', 'Cloud Custodian', 'OWASP ZAP', 'Datadog'],
@@ -159,7 +160,7 @@ export default function Home() {
           </h2>
           <ol>
             {experience.map((e) => (
-              <li key={e.scene} className="job home-wide" data-scene={e.scene}>
+              <li key={e.scene} className="job home-wide" data-scene={e.scene} data-note={e.note}>
                 <div className="job-text">
                   <p className="job-when">{e.period}</p>
                   <h3>{e.role}</h3>
@@ -171,7 +172,6 @@ export default function Home() {
                     ))}
                   </ul>
                 </div>
-                {e.note && <p className="scene-note">{e.note}</p>}
               </li>
             ))}
           </ol>
