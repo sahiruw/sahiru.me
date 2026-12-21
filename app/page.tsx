@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
 };
 
-// All facts and figures below come from the résumé (public/Sahiru 1.2.1.pdf),
+// All facts and figures below come from the résumé (public/Sahiru-Wijesinghe-CV.pdf),
 // except the APIC role, which Sahiru described in December 2026.
 // Each scene is what the 3D crates build while that job is on screen.
 const experience = [
