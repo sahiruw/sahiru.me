@@ -3,9 +3,9 @@
 
 export const CRATE_COUNT = 132;
 
-export type SceneName = 'name' | 'warehouse' | 'builds' | 'sheet' | 'markup';
+export type SceneName = 'name' | 'gateway' | 'warehouse' | 'builds' | 'sheet' | 'markup';
 
-export type Spot = { x: number; y: number; z: number; yaw: number };
+export type Spot = { x: number; y: number; z: number; yaw: number; size?: number };
 
 type Corner = [number, number, number];
 
@@ -110,7 +110,64 @@ function nameFormation(tall: boolean): Formation {
   };
 }
 
-// Sysco Labs: stock on racking, with orders going round on a conveyor.
+// Sysco Labs, APIC: requests queue up, pass the gateway and fan out to three
+// services. Red ones are not authorized, so they are turned away at the gate.
+function gatewayFormation(): Formation {
+  const fixed: Spot[] = [];
+  const box = (x: number, y: number, z: number) => fixed.push({ x, y: y + 0.5, z, yaw: 0 });
+  for (let y = 0; y < 5; y++)
+    for (const x of [-0.5, 0.5]) for (const z of [-4, -3, 3, 4]) box(x, y, z);
+  for (const x of [-0.5, 0.5]) for (let z = -2; z <= 2; z++) box(x, 4, z);
+  const gate = fixed.length;
+  const lanes = 3;
+  const perLane = 13;
+  const moving = lanes * perLane;
+  for (let n = 0; n < CRATE_COUNT - gate - moving; n++) {
+    const layer = Math.floor(n / 12);
+    const c = n % 12;
+    box(9 + (c % 2), layer, (Math.floor(c / 4) - 1) * 4.2 + (c % 4 < 2 ? -0.5 : 0.5));
+  }
+  const start = -9.5;
+  const length = 17;
+  const turn = -2.6;
+  const lane = (i: number) => (i - fixed.length) % lanes;
+  const place = (i: number) => Math.floor((i - fixed.length) / lanes);
+  const denied = (i: number) => i >= fixed.length && lane(i) === 2 && place(i) % 2 === 0;
+  return {
+    live: true,
+    place: (i, t, out) => {
+      out.size = 1;
+      if (i < fixed.length) {
+        Object.assign(out, fixed[i]);
+        return;
+      }
+      const from = (lane(i) - 1) * 1.2;
+      const u = ((place(i) + lane(i) * 0.33) / perLane + t * 0.045) % 1;
+      const x = start + u * length;
+      out.y = 0.5;
+      out.yaw = 0;
+      if (denied(i) && x > turn) {
+        out.x = turn;
+        out.z = from + (x - turn);
+        out.size = Math.min(1, Math.max(0.001, (7.5 - out.z) / 1.2));
+        return;
+      }
+      const k = Math.min(1, Math.max(0, (x - 1) / 5));
+      out.x = x;
+      out.z = from + ((lane(i) - 1) * 4.2 - from) * k * k * (3 - 2 * k);
+      // Grow in at the back of the queue and shrink away at the service.
+      out.size = Math.max(0.001, Math.min(1, u * 14, (1 - u) * 14));
+    },
+    color: (i) => (i < gate ? BLUE : denied(i) ? RED : i < fixed.length ? WHITE : YELLOW),
+    bounds: [
+      [-9.5, 0, -5],
+      [10, 5, 6],
+    ],
+    view: [-1, 0.62, 0.8],
+  };
+}
+
+// Sysco Labs, SWMS: stock on racking, with orders going round on a conveyor.
 export const RACK = { bays: 3, levels: 4, depth: 3, pitch: 1.4, bay: 3.35 };
 export const LOOP = { w: 14.6, d: 7.6, r: 2.4, y: 0.45 };
 
@@ -251,6 +308,7 @@ function markupFormation(): Formation {
 export function buildFormations(tall: boolean): Record<SceneName, Formation> {
   return {
     name: nameFormation(tall),
+    gateway: gatewayFormation(),
     warehouse: warehouseFormation(),
     builds: buildsFormation(),
     sheet: sheetFormation(),

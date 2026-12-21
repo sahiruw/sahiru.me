@@ -76,6 +76,7 @@ function warehouseProps() {
 type Crate = {
   p: THREE.Vector3;
   q: THREE.Quaternion;
+  size: number;
   from: THREE.Vector3;
   fromQ: THREE.Quaternion;
   spin: number;
@@ -97,7 +98,6 @@ const inOut = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 
 const drop = (k: number) => (k < 0.72 ? (k / 0.72) ** 2 : 1 - 0.03 * Math.sin(((k - 0.72) / 0.28) * Math.PI));
 
 const UP = new THREE.Vector3(0, 1, 0);
-const ONE = new THREE.Vector3(1, 1, 1);
 const SPIN_AXES = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)];
 
 export type CrateScene = {
@@ -167,8 +167,10 @@ export function createCrateScene(
   const tmpQ = new THREE.Quaternion();
   const tmp = new THREE.Vector3();
   const matrix = new THREE.Matrix4();
+  const scale = new THREE.Vector3();
 
   const aim = (i: number) => {
+    spot.size = 1;
     formations[current].place(i, clock, spot);
     target.set(spot.x, spot.y, spot.z);
     targetQ.setFromAxisAngle(UP, spot.yaw);
@@ -182,6 +184,7 @@ export function createCrateScene(
     return {
       p: reducedMotion ? target.clone() : from.clone(),
       q: targetQ.clone(),
+      size: 1,
       from,
       fromQ: targetQ.clone(),
       spin: 0,
@@ -214,6 +217,7 @@ export function createCrateScene(
       aim(i);
       c.p.copy(target);
       c.q.copy(targetQ);
+      c.size = spot.size ?? 1;
       c.color.copy(c.toColor);
       c.settled = true;
     }
@@ -360,16 +364,19 @@ export function createCrateScene(
       if (!c.v && (!c.settled || f.live)) {
         aim(i);
         const k = c.settled ? 1 : (clock - c.start) / c.length;
+        const size = spot.size ?? 1;
         if (k >= 1) {
           c.settled = true;
           c.p.copy(target);
           c.q.copy(targetQ);
+          c.size = size;
           c.color.copy(c.toColor);
         } else {
           moving = true;
           if (k > 0) {
             const e = c.fall ? drop(k) : inOut(k);
             c.p.lerpVectors(c.from, target, e);
+            c.size += (size - c.size) * e;
             c.p.y += Math.sin(Math.PI * e) * c.arc;
             c.q.slerpQuaternions(c.fromQ, targetQ, e);
             if (c.spin) c.q.premultiply(tmpQ.setFromAxisAngle(SPIN_AXES[i % 2], c.spin * e));
@@ -377,7 +384,7 @@ export function createCrateScene(
           }
         }
       }
-      mesh.setMatrixAt(i, matrix.compose(c.p, c.q, ONE));
+      mesh.setMatrixAt(i, matrix.compose(c.p, c.q, scale.setScalar(c.size)));
       mesh.setColorAt(i, c.color);
     });
 

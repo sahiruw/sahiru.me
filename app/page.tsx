@@ -25,15 +25,24 @@ export const metadata: Metadata = {
   },
 };
 
-// All facts and figures below come from the résumé (public/Sahiru 1.2.1.pdf).
+// All facts and figures below come from the résumé (public/Sahiru 1.2.1.pdf),
+// except the APIC role, which Sahiru described in December 2026.
 // Each scene is what the 3D crates build while that job is on screen.
 const experience = [
   {
-    period: 'Jun 2025 – Present',
+    period: 'Now',
+    role: 'Software Engineer (APIC)',
+    org: 'Sysco Labs',
+    scene: 'gateway',
+    body: 'Part of the team that manages the Apigee API gateway and the components around it: a Go CLI for API lifecycle management, Spring Boot services that support the CLI and handle authorization, and Drupal developer portals.',
+    tech: ['Apigee', 'Go', 'Spring Boot', 'Drupal'],
+  },
+  {
+    period: 'From Jun 2025',
     role: 'Software Engineer (SWMS)',
     org: 'Sysco Labs',
     scene: 'warehouse',
-    body: 'Build and integrate SIGMA and BlueYonder warehouse interfaces: data mapping, staging workflows and status management. Unit and end-to-end tests, automated purge and archival, Bash utilities, DR runbooks and database performance work.',
+    body: 'Built and integrated SIGMA and BlueYonder warehouse interfaces: data mapping, staging workflows and status management. Unit and end-to-end tests, automated purge and archival, Bash utilities, DR runbooks and database performance work.',
     tech: ['Spring Boot', 'Kafka', 'PostgreSQL', 'PL/pgSQL', 'JUnit', 'Cypress', 'Bash'],
   },
   {
@@ -155,7 +164,7 @@ export default function Home() {
           </h2>
           <ol>
             {experience.map((e) => (
-              <li key={e.org} className="job home-wide" data-scene={e.scene}>
+              <li key={e.scene} className="job home-wide" data-scene={e.scene}>
                 <div className="job-text">
                   <p className="job-when">{e.period}</p>
                   <h3>{e.role}</h3>
