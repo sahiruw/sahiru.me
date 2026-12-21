@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH } from '../../lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, KOI_PATH, RESUME_PATH, SERVICES_PATH } from '../../lib/site';
 
 export default function SiteFooter() {
   return (
@@ -12,7 +12,7 @@ export default function SiteFooter() {
           <p className="font-serif italic font-semibold text-base" style={{ color: 'var(--text)' }}>
             Sahiru Wijesinghe
           </p>
-          <p className="mt-1 font-mono text-xs">Custom Web Apps • Workflow Automation • API Integration</p>
+          <p className="mt-1 font-mono text-xs">Software Engineer • Backend, Cloud, Workflow Automation</p>
           <p className="mt-1 font-mono text-xs">© {new Date().getFullYear()} Sahiru Wijesinghe</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
@@ -34,7 +34,7 @@ export default function SiteFooter() {
           <Link href={EWA_PATH} className="hover:underline underline-offset-4 py-1">
             AI bill reading
           </Link>
-          <Link href="/portfolio" className="hover:underline underline-offset-4 py-1">
+          <Link href="/" className="hover:underline underline-offset-4 py-1">
             Portfolio
           </Link>
           <Link href="/projects" className="hover:underline underline-offset-4 py-1">
@@ -43,8 +43,8 @@ export default function SiteFooter() {
           <a href={RESUME_PATH} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4 py-1">
             Résumé
           </a>
-          <Link href="/#audit" className="hover:underline underline-offset-4 py-1" style={{ color: 'var(--amber-text)' }}>
-            Book a workflow audit
+          <Link href={SERVICES_PATH} className="hover:underline underline-offset-4 py-1">
+            Freelance services
           </Link>
         </nav>
       </div>

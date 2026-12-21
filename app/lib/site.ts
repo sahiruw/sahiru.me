@@ -5,7 +5,7 @@ export const SITE_URL = 'https://www.sahiru.me';
 
 // One plain description, reused in metadata, structured data and llms.txt.
 export const SITE_DESCRIPTION =
-  'Sahiru Wijesinghe is a freelance developer in Sri Lanka who replaces spreadsheet-based systems with web apps and adds AI automation for small businesses.';
+  'Sahiru Wijesinghe is a software engineer in Sri Lanka who works across backend services, cloud infrastructure and workflow automation, and takes on freelance work replacing spreadsheet-based systems with web apps and adding AI automation for small businesses.';
 
 export const GITHUB_URL = 'https://github.com/sahiruw';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/sahiruw/';
@@ -50,6 +50,9 @@ export const CASE_STUDY_MEDIA: {
   startAt: 3,
   previewAt: 25,
 };
+
+// Freelance services page: the audit offer, how it works, FAQ and booking form.
+export const SERVICES_PATH = '/services';
 
 export const CASE_STUDY_PATH = '/work/restaurant-ordering';
 

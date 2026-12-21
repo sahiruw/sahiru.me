@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description,
     url: '/work',
     type: 'website',
-    images: ['/opengraph-image.png'],
+    images: ['/services/opengraph-image.png'],
   },
 };
 

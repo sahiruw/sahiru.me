@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import ThemeToggle from '../ThemeToggle';
+import { SERVICES_PATH } from '../../lib/site';
 
 const linkClass = 'px-2.5 sm:px-3 py-2 text-sm rounded-lg hover:underline underline-offset-4';
 
-export default function SiteHeader({ home = true, hasAudit = true }: { home?: boolean; hasAudit?: boolean }) {
-  const prefix = home ? '' : '/';
+export default function SiteHeader({ home = false, services = false }: { home?: boolean; services?: boolean }) {
   return (
     <header
       className="sticky top-0 z-30 border-b backdrop-blur-md"
@@ -15,25 +15,33 @@ export default function SiteHeader({ home = true, hasAudit = true }: { home?: bo
           Sahiru Wijesinghe
         </Link>
         <nav aria-label="Main" className="flex items-center gap-0.5 sm:gap-1">
-          <Link href="/work" className={`hidden md:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+          <Link href="/work" className={`${home ? 'inline-block' : 'hidden md:inline-block'} ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
             Case studies
           </Link>
-          <a href={`${prefix}#how-it-works`} className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
-            How it works
-          </a>
-          <a href={`${prefix}#faq`} className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
-            FAQ
-          </a>
-          <Link href="/portfolio" className={`hidden sm:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
-            Portfolio
-          </Link>
-          <a
-            href={hasAudit ? '#audit' : '/#audit'}
-            className="ml-1 sm:ml-2 inline-block rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap"
-            style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
-          >
-            Book an audit
-          </a>
+          {services ? (
+            <>
+              <a href="#how-it-works" className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+                How it works
+              </a>
+              <a href="#faq" className={`hidden lg:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+                FAQ
+              </a>
+            </>
+          ) : (
+            <Link href={SERVICES_PATH} className={`hidden sm:inline-block ${linkClass}`} style={{ color: 'var(--text-muted)' }}>
+              Freelance
+            </Link>
+          )}
+          {/* Every page except the home page ends with the audit section. */}
+          {!home && (
+            <a
+              href="#audit"
+              className="ml-1 sm:ml-2 inline-block rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap"
+              style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
+            >
+              Book an audit
+            </a>
+          )}
           <span className="ml-1">
             <ThemeToggle inline />
           </span>

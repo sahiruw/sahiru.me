@@ -37,7 +37,7 @@ export default function AboutShort() {
               koi import app’s technical notes
             </Link>
             ,{' '}
-            <Link href="/portfolio" className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
+            <Link href="/" className="underline underline-offset-4" style={{ color: 'var(--text)' }}>
               my portfolio
             </Link>{' '}
             or{' '}

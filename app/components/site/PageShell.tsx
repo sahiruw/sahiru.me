@@ -4,12 +4,14 @@ import SiteFooter from './SiteFooter';
 
 export default function PageShell({
   children,
-  home = true,
-  hasAudit = true,
+  home = false,
+  services = false,
 }: {
   children: React.ReactNode;
+  /** The portfolio home page: no audit button in the header. */
   home?: boolean;
-  hasAudit?: boolean;
+  /** The freelance services page: header links to its sections. */
+  services?: boolean;
 }) {
   return (
     <div className="relative overflow-x-clip min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
@@ -27,7 +29,7 @@ export default function PageShell({
         className="pointer-events-none absolute top-0 right-0 w-[600px] h-[600px] rounded-full blur-3xl opacity-30 hidden sm:block"
         style={{ background: 'radial-gradient(circle, var(--amber-light), transparent 70%)' }}
       />
-      <SiteHeader home={home} hasAudit={hasAudit} />
+      <SiteHeader home={home} services={services} />
       <main id="main">{children}</main>
       <SiteFooter />
     </div>

@@ -28,9 +28,9 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Spreadsheet to web app developer | Sahiru Wijesinghe",
+  title: "Sahiru Wijesinghe | Software Engineer",
   description:
-    "Freelance developer replacing Excel and Google Sheets systems with web apps, and adding AI automation for small businesses. Start with a free workflow audit.",
+    "Software Engineer at Sysco Labs. Computer Science and Engineering (First Class), University of Moratuwa. Experience, projects, publications and résumé.",
   openGraph: { siteName: "Sahiru Wijesinghe", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };

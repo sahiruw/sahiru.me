@@ -182,7 +182,7 @@ const ProjectPage = ({ params }: Props) => {
                         Start with a workflow audit: a 60-minute call, a written report and a fixed quote.
                     </p>
                     <a
-                        href="/#audit"
+                        href="/services#audit"
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-md hover:-translate-y-0.5"
                         style={{ background: 'var(--amber)', color: 'var(--on-amber)' }}
                     >

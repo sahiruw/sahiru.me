@@ -1,5 +1,5 @@
 import type { CaseStudy } from './caseStudies';
-import { FIVERR_URL, GITHUB_URL, LINKEDIN_URL, SITE_DESCRIPTION, SITE_URL } from './site';
+import { FIVERR_URL, GITHUB_URL, LINKEDIN_URL, SERVICES_PATH, SITE_DESCRIPTION, SITE_URL } from './site';
 
 const PERSON_ID = `${SITE_URL}/#person`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -15,11 +15,12 @@ export function homeSchema() {
         name: 'Sahiru Wijesinghe',
         url: abs('/'),
         image: abs('/me3.png'),
-        jobTitle: 'Freelance developer',
+        jobTitle: 'Software Engineer',
+        worksFor: { '@type': 'Organization', name: 'Sysco Labs' },
         description: SITE_DESCRIPTION,
         address: { '@type': 'PostalAddress', addressCountry: 'LK' },
         alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Moratuwa' },
-        knowsAbout: ['Spreadsheet to web app conversion', 'Google Apps Script', 'Workflow automation', 'Make.com', 'Next.js'],
+        knowsAbout: ['Backend development', 'Cloud infrastructure', 'Spring Boot', 'AWS', 'Next.js', 'Workflow automation', 'Spreadsheet to web app conversion'],
         sameAs: [GITHUB_URL, LINKEDIN_URL, FIVERR_URL],
       },
       {
@@ -30,16 +31,29 @@ export function homeSchema() {
         inLanguage: 'en',
         publisher: { '@id': PERSON_ID },
       },
+    ],
+  };
+}
+
+export function servicesPageSchema() {
+  const auditUrl = abs(`${SERVICES_PATH}#audit`);
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
       {
         '@type': 'Service',
         name: 'Workflow audit',
         serviceType: 'Spreadsheet replacement and workflow automation',
         description:
           'A free 60-minute call and a short written report: how a workflow runs now, what it costs, whether to fix or replace it, and a fixed quote.',
-        url: abs('/#audit'),
-        provider: { '@id': PERSON_ID },
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: abs('/#audit') },
+        url: auditUrl,
+        provider: { '@type': 'Person', '@id': PERSON_ID, name: 'Sahiru Wijesinghe', url: abs('/') },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: auditUrl },
       },
+      breadcrumbSchema([
+        ['Home', '/'],
+        ['Freelance services', SERVICES_PATH],
+      ]),
     ],
   };
 }
