@@ -103,4 +103,4 @@ export const EWA_MEDIA: CaseStudyMediaConfig = {
   previewAt: 0,
 };
 export const EWA_TILE = '/work/ewa-bills-tile.jpg';
-export const RESUME_PATH = '/Sahiru 1.2.1.pdf';
+export const RESUME_PATH = '/Sahiru-Wijesinghe-CV.pdf';

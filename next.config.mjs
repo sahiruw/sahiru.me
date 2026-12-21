@@ -13,6 +13,8 @@ const nextConfig = {
       { source: '/projects/1', destination: '/work/restaurant-ordering', permanent: true },
       // The portfolio is now the home page.
       { source: '/portfolio', destination: '/', permanent: true },
+      // Old résumé file, replaced by the current CV.
+      { source: '/Sahiru%201.2.1.pdf', destination: '/Sahiru-Wijesinghe-CV.pdf', permanent: true },
     ];
   },
   // output: 'export',
