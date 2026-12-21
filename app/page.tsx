@@ -30,15 +30,15 @@ export const metadata: Metadata = {
 // Each scene is what the 3D crates build while that job is on screen.
 const experience = [
   {
-    period: 'Now',
+    period: 'May 2026 – Present',
     role: 'Software Engineer (APIC)',
     org: 'Sysco Labs',
     scene: 'gateway',
-    body: 'Part of the team that manages the Apigee API gateway and the components around it: a Go CLI for API lifecycle management, Spring Boot services that support the CLI and handle authorization, and Drupal developer portals.',
+    body: 'Part of the team that manages the Apigee API gateway and the components around it: a Go CLI for API lifecycle management, Spring Boot services that support the CLI and handle authorization, and Drupal developer portals. I work on the platform’s EU expansion.',
     tech: ['Apigee', 'Go', 'Spring Boot', 'Drupal'],
   },
   {
-    period: 'From Jun 2025',
+    period: 'Jun 2025 – Apr 2026',
     role: 'Software Engineer (SWMS)',
     org: 'Sysco Labs',
     scene: 'warehouse',
