@@ -5,6 +5,7 @@ export const projects = [
   {
     id: 2,
     crate: 'c-blue',
+    art: "A command prompt built from crates, with rows of stacked crates behind it",
     title: "Deplora: AI-Assisted Deployment Pipelines",
     category: "AI Engineering & DevOps",
     shortDescription: "A research system that reads a codebase and a plain-language request, then plans a cloud deployment, writes the files and runs the pipeline. Led to a paper at MERCon 2025 (IEEE).",
@@ -14,7 +15,7 @@ export const projects = [
       { title: "See the code on GitHub", url: "https://github.com/orgs/Deplora-Tech/repositories" },
     ],
     images: [
-      { src: "/projects/deplora.png", width: 1920, height: 1080, alt: "Deplora's start screen, asking what do you want to build, with suggestions such as generating a Docker deployment plan" },
+      { src: "/projects/deplora-screen.webp", width: 1600, height: 900, alt: "Deplora's start screen, asking what do you want to build, with suggestions such as generating a Docker deployment plan" },
     ],
     // Facts checked against the Deplora-Tech repositories in December 2026.
     problem: "Setting up deployments is slow when developers have to hand-write infrastructure code and CI/CD pipelines for each cloud environment.",
@@ -29,6 +30,7 @@ export const projects = [
   {
     id: 3,
     crate: 'c-yellow',
+    art: "Three lines of crates feeding one large stack, with a single line leaving it",
     title: "Supply Chain Staging & Integration Services",
     category: "Backend & Enterprise Integrations",
     shortDescription: "Backend services and staging databases for enterprise warehouse logistics at a large food distributor.",
@@ -47,6 +49,7 @@ export const projects = [
   {
     id: 4,
     crate: 'c-red',
+    art: "A tall stack of crates beside one less than half its height",
     title: "Cloud Governance & Cost Controls",
     category: "Cloud Infrastructure & DevOps",
     shortDescription: "Automated cloud governance, security checks and faster machine-image builds for a financial technology platform.",
@@ -65,6 +68,7 @@ export const projects = [
   {
     id: 5,
     crate: 'c-white',
+    art: "A spreadsheet built from crates, with some cells raised",
     title: "Google Workspace & Office Automation",
     category: "Business Automation",
     shortDescription: "Freelance automation work for clients around the world: Google Sheets, Apps Script, Excel VBA and REST API integrations.",
@@ -83,6 +87,7 @@ export const projects = [
   {
     id: 6,
     crate: 'c-ink',
+    art: "A wall of white crates with one yellow crate pulled out",
     title: "Documentation Search Assistant (RAG)",
     category: "AI Engineering & Vector Search",
     shortDescription: "A retrieval-augmented assistant that lets support teams ask questions about technical documentation in plain language.",
@@ -102,6 +107,7 @@ export const projects = [
   {
     id: 7,
     crate: 'c-yellow',
+    art: "A speech bubble built from crates, with a white cross on it",
     title: "Medicare Assistance Platform",
     category: "Full-Stack Web & AWS",
     shortDescription: "A web platform that helps senior citizens understand health insurance, with an AI assistant, guides and a way to reach an advisor.",
@@ -118,17 +124,19 @@ export const projects = [
   {
     id: 8,
     crate: 'c-red',
+    art: "A line of small crates linking five stops",
     title: "Post Office Management System",
     category: "Mobile App & Route Planning",
     shortDescription: "A system for handling mail and parcels, with a mobile app for postmen and dispatchers and delivery routes planned for them.",
     tags: ["React Native", "Expo", "React", "Express", "Firebase", "Google Maps"],
     images: [
-      { src: "/projects/post-office-route.jpg", width: 819, height: 572, alt: "The app's map with the optimized delivery route for the day" },
-      { src: "/projects/post-office-details.jpg", width: 819, height: 572, alt: "Details of one mail item on the map, with a switch to mark it delivered" },
-      { src: "/projects/post-office-signature.jpg", width: 819, height: 572, alt: "Taking the receiver's signature on the phone" },
-      { src: "/projects/post-office-bundle.jpg", width: 819, height: 572, alt: "Scanning mail items into a bundle for dispatch" },
+      { src: "/projects/post-office-route.webp", width: 350, height: 718, alt: "The app's map with the optimized delivery route for the day" },
+      { src: "/projects/post-office-details.webp", width: 350, height: 718, alt: "Details of one mail item on the map, with a switch to mark it delivered" },
+      { src: "/projects/post-office-signature.webp", width: 350, height: 718, alt: "Taking the receiver's signature on the phone" },
+      { src: "/projects/post-office-bundle.webp", width: 350, height: 718, alt: "Scanning mail items into a bundle for dispatch" },
     ],
-    imagesCaption: "Pages from the app's user manual, shown with test data.",
+    phones: true,
+    imagesCaption: "Screens from the postman app, shown with test data.",
     problem: "A postman needs to know which items to deliver and in what order, and the post office needs to know what happened to each one.",
     solution: "Contributed to the postman mobile app, the admin portal and the backend. Postmen follow the day's route on a map, collect signatures and note failed deliveries. Dispatchers scan barcodes to pack mail into bundles and to accept bundles that arrive.",
     architecture: "A React Native app and a React admin portal over Firebase, with an Express service that plans routes. For each postman, it measures the distances between addresses and orders the stops with the Christofides algorithm and simulated annealing.",

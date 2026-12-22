@@ -95,7 +95,6 @@ export default function FieldSafetyCaseStudy() {
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
-            mode="video"
             media={FIELD_SAFETY_MEDIA}
             label="One-minute walkthrough of the Even Par Mine safety forms on a phone, with made-up entries"
           />

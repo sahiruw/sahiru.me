@@ -40,18 +40,9 @@ export const SCHEDULING_URL: string | null = 'https://calendly.com/sahiruwrcg/30
 // Case study walkthrough. Use demo data only: no client name, logo,
 // location names or real vendor details. Put the files in /public/work/.
 // e.g. { src: '/work/restaurant-ordering.mp4', poster: '/work/restaurant-ordering-poster.jpg' }
-// Without a poster image, the player shows a frame from the video itself:
-// startAt (seconds) for the case study player, previewAt for the home page tile.
-export const CASE_STUDY_MEDIA: {
-  src: string | null;
-  poster: string | null;
-  startAt: number;
-  previewAt: number;
-} = {
+export const CASE_STUDY_MEDIA: CaseStudyMediaConfig = {
   src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/demo-x0RF3k9FPdTc4osdfZrc4uGgGTqbkX.mp4',
-  poster: null,
-  startAt: 3,
-  previewAt: 25,
+  poster: '/work/restaurant-ordering-poster.jpg',
 };
 
 // Freelance services page: the audit offer, how it works, FAQ and booking form.
@@ -60,10 +51,8 @@ export const SERVICES_PATH = '/services';
 export const CASE_STUDY_PATH = '/work/restaurant-ordering';
 
 export type CaseStudyMediaConfig = {
-  src: string | null;
-  poster: string | null;
-  startAt: number;
-  previewAt: number;
+  src: string;
+  poster: string;
 };
 
 // Case study 02: on-site asbestos survey reports. Video and stills use demo data.
@@ -71,10 +60,7 @@ export const ASBESTOS_PATH = '/work/asbestos-reports';
 export const ASBESTOS_MEDIA: CaseStudyMediaConfig = {
   src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/asbestos-reports-demo-16Q4Tq0r8tmDnmeoRhTcw1dDvInU3Y.mp4',
   poster: '/work/asbestos-reports-poster.jpg',
-  startAt: 0,
-  previewAt: 0,
 };
-export const ASBESTOS_TILE = '/work/asbestos-reports-tile.jpg';
 
 // Case study 03: field safety forms for Robert Collins Company and Even Par Mine.
 // Video recorded in the live app with made-up entries (nothing submitted).
@@ -82,28 +68,19 @@ export const FIELD_SAFETY_PATH = '/work/field-safety-forms';
 export const FIELD_SAFETY_MEDIA: CaseStudyMediaConfig = {
   src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/field-safety-forms-demo-Dp0PsY0fb8dp1BwxGvLHQUgtTP116C.mp4',
   poster: '/work/field-safety-forms-poster.jpg',
-  startAt: 0,
-  previewAt: 0,
 };
-export const FIELD_SAFETY_TILE = '/work/field-safety-forms-tile.jpg';
 // Case study 04: koi import admin system (client kept anonymous).
 // Video recorded on a local copy with customer names changed.
 export const KOI_PATH = '/work/koi-export';
 export const KOI_MEDIA: CaseStudyMediaConfig = {
   src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/koi-export-demo-oVxoOqarPnkPAjounIbtshl9jKavGT.mp4',
   poster: '/work/koi-export-poster.jpg',
-  startAt: 0,
-  previewAt: 0,
 };
-export const KOI_TILE = '/work/koi-export-tile.jpg';
 // Case study 05: Make.com + AI utility bill extraction (client kept anonymous).
 // Video shows the live Make.com scenario; the spreadsheet in it is sample data.
 export const EWA_PATH = '/work/ewa-bills';
 export const EWA_MEDIA: CaseStudyMediaConfig = {
   src: 'https://io9t4o4ldkx4egfm.public.blob.vercel-storage.com/ewa-bills-demo-Qh53oAKyeoFi01AlxgemPsXy94Sjrk.mp4',
   poster: '/work/ewa-bills-poster.jpg',
-  startAt: 0,
-  previewAt: 0,
 };
-export const EWA_TILE = '/work/ewa-bills-tile.jpg';
 export const RESUME_PATH = '/Sahiru-Wijesinghe-CV.pdf';

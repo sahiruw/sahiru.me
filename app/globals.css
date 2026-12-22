@@ -45,7 +45,9 @@
   --scrollbar:   #3a5287;
 }
 
-/* Light is the default; dark applies only when chosen with the toggle. */
+/* The device's setting decides until the visitor uses the toggle. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
 /* ─── Base Styles ────────────────────────────────────────────────────────── */
 html {

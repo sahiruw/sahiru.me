@@ -1,61 +1,77 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { LuArrowRight } from 'react-icons/lu';
+import CrateStage from '../home/CrateStage';
 import { AuditButton } from './ui';
-import { BeforeAfter } from './Mocks';
-import { AUDIT_PRICE, CASE_STUDY_PATH } from '../../lib/site';
+import { AUDIT_PRICE } from '../../lib/site';
 
+const problems = [
+  ['Errors nobody catches', 'A formula breaks or a row lands in the wrong place. Nobody notices until a customer or supplier does.'],
+  ['A script only one person understands', 'When they are away, nobody dares touch it.'],
+  ['The same change, in every copy', 'Each location or team has its own copy, and they drift apart.'],
+  ['Orders and reports that fail silently', 'The sheet says it was sent. It never arrived.'],
+];
+
+const fixes = [
+  ['One place for everyone', 'Every person and location works in the same system, so there are no copies to keep in step.'],
+  ['Mistakes stopped at the door', 'Entries are checked as they go in, and each person can only change what they should.'],
+  ['Paperwork that does itself', 'Orders, reports and invoices are filled in, filed and emailed for you.'],
+  ['Yours to keep', 'You own the code and the data, whether or not you keep working with me.'],
+];
+
+function Points({ items }: { items: string[][] }) {
+  return (
+    <ul className="points">
+      {items.map(([title, body]) => (
+        <li key={title}>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The offer, told by one heap of crates: the mess, the mistakes in it, and the same crates in order. */
 export default function Hero() {
   return (
-    <section
-      id="top"
-      aria-labelledby="hero-title"
-      className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-4 pb-14 sm:pt-14 sm:pb-24 grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-10 lg:gap-14 items-center"
-    >
-      <div className="text-center lg:text-left">
-        <div className="flex items-center justify-center lg:justify-start gap-3 mb-5 sm:mb-6">
-          <div className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-[var(--border)] shrink-0">
-            <Image src="/me3.png" alt="Portrait of Sahiru Wijesinghe" fill sizes="40px" className="object-cover object-top" priority />
-          </div>
-          <p className="text-left text-xs sm:text-sm leading-snug" style={{ color: 'var(--text-muted)' }}>
-            Software engineer · 6+ years automating
-            <br className="sm:hidden" /> business workflows
+    <CrateStage>
+      <section aria-labelledby="hero-title" className="job home-wide" data-scene="pile">
+        <div className="job-text">
+          <h1 id="hero-title">Your operations run on spreadsheets that keep breaking. I replace them with systems that don’t.</h1>
+          <p className="job-body">
+            I fix ordering, inventory, scheduling and reporting workflows that live in Google Sheets, Excel and scripts,
+            or replace them with a simple web app you own.
           </p>
+          <div className="mt-6">
+            <AuditButton className="w-full sm:w-auto" />
+            <p className="mt-3 text-[0.9375rem]" style={{ color: 'var(--text-muted)' }}>
+              {AUDIT_PRICE}. A 30-minute call and a written report, no obligation.
+            </p>
+          </div>
+          <div className="mt-6 flex items-center gap-3">
+            <Image src="/me3.png" alt="" width={48} height={48} className="h-12 w-12 rounded-md object-cover object-top" priority />
+            <p className="text-[0.9375rem] leading-snug" style={{ color: 'var(--text-muted)' }}>
+              I’m Sahiru, a software engineer.{' '}
+              <a href="#reviews" className="font-semibold underline underline-offset-4" style={{ color: 'var(--text)' }}>
+                4.8 out of 5 from 600+ Fiverr reviews
+              </a>
+            </p>
+          </div>
         </div>
+      </section>
 
-        <h1
-          id="hero-title"
-          className="text-[1.85rem] leading-[1.15] sm:text-[2.6rem] lg:text-[2.9rem] font-serif font-bold tracking-tight text-balance mb-4 sm:mb-6"
-          style={{ color: 'var(--text)' }}
-        >
-          Your operations run on spreadsheets that keep breaking. I replace them with systems that don’t.
-        </h1>
-
-        <p className="text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-6 sm:mb-8" style={{ color: 'var(--text-muted)' }}>
-          I fix ordering, inventory, scheduling and reporting workflows that live in Google Sheets, Excel and scripts,
-          or replace them with a simple web app you own.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-6">
-          <AuditButton className="w-full sm:w-auto" />
-          <Link
-            href={CASE_STUDY_PATH}
-            className="inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4 decoration-[var(--border)] hover:decoration-[var(--amber)] py-2"
-            style={{ color: 'var(--text)' }}
-          >
-            See the restaurant case study
-            <LuArrowRight aria-hidden="true" style={{ color: 'var(--amber-text)' }} />
-          </Link>
+      <section id="problems" aria-labelledby="problems-title" className="job home-wide" data-scene="faults">
+        <div className="job-text">
+          <h2 id="problems-title">Problems you’ll recognize</h2>
+          <Points items={problems} />
         </div>
+      </section>
 
-        <p className="mt-4 text-xs sm:text-sm" style={{ color: 'var(--text-faint)' }}>
-          {AUDIT_PRICE} · 30-minute call and a written report · no obligation
-        </p>
-      </div>
-
-      <div className="max-w-md lg:max-w-none mx-auto w-full">
-        <BeforeAfter />
-      </div>
-    </section>
+      <section aria-labelledby="fix-title" className="job home-wide" data-scene="tidy">
+        <div className="job-text">
+          <h2 id="fix-title">The same work, in order</h2>
+          <Points items={fixes} />
+        </div>
+      </section>
+    </CrateStage>
   );
 }

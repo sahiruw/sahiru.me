@@ -20,6 +20,8 @@ type Project = (typeof projects)[number] & {
     links?: { title: string; url: string }[];
     images?: { src: string; width: number; height: number; alt: string }[];
     imagesCaption?: string;
+    /** The images are phone screens, shown side by side. */
+    phones?: boolean;
     challenges?: string;
     lessonsLearned?: string;
 };
@@ -65,9 +67,12 @@ export default function ProjectPage({ params }: Props) {
                 </Link>
 
                 <header className={`crate crate-lead mt-5 ${project.crate}`}>
-                    <p className="kind">{project.category}</p>
-                    <h1>{project.title}</h1>
-                    <p>{project.shortDescription}</p>
+                    <div>
+                        <p className="kind">{project.category}</p>
+                        <h1>{project.title}</h1>
+                        <p>{project.shortDescription}</p>
+                    </div>
+                    <Image src={`/projects/art/${project.id}.webp`} alt={project.art} width={960} height={640} sizes="(max-width: 900px) 90vw, 440px" className="crate-art" priority />
                 </header>
 
                 <div className="mt-8 mb-10 flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
@@ -93,13 +98,13 @@ export default function ProjectPage({ params }: Props) {
 
                 {project.images && (
                     <figure className="mb-12">
-                        <div className={`grid gap-4 ${project.images.length > 1 ? 'sm:grid-cols-2' : ''}`}>
+                        <div className={project.phones ? 'phones' : 'grid gap-4'}>
                             {project.images.map((img) => (
                                 <Image
                                     key={img.src}
                                     {...img}
                                     alt={img.alt}
-                                    sizes={project.images!.length > 1 ? '(max-width: 640px) 100vw, 560px' : '(max-width: 1152px) 100vw, 1088px'}
+                                    sizes={project.phones ? '240px' : '(max-width: 1152px) 100vw, 1088px'}
                                     className="w-full h-auto rounded-lg"
                                 />
                             ))}

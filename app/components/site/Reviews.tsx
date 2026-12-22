@@ -32,11 +32,10 @@ const stats = [
 
 export default function Reviews() {
   return (
-    <Section id="reviews" labelledBy="reviews-title">
+    <Section id="reviews" labelledBy="reviews-title" muted>
       <SectionHeader
         id="reviews-title"
-        eyebrow="What clients say"
-        title="Trusted by business owners who were tired of manual work"
+        title="What clients say"
       />
 
       <dl className="grid grid-cols-3 gap-4 max-w-2xl mx-auto mb-12 text-center">

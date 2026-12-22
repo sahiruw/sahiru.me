@@ -24,6 +24,17 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme(resolved);
     document.documentElement.setAttribute('data-theme', resolved);
     setMounted(true);
+
+    // Until the visitor picks a theme here, follow the one their device uses.
+    const device = window.matchMedia('(prefers-color-scheme: dark)');
+    const follow = () => {
+      if (localStorage.getItem('theme')) return;
+      const next: Theme = device.matches ? 'dark' : 'light';
+      setTheme(next);
+      document.documentElement.setAttribute('data-theme', next);
+    };
+    device.addEventListener('change', follow);
+    return () => device.removeEventListener('change', follow);
   }, []);
 
   const toggle = () => {

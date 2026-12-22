@@ -17,7 +17,7 @@ const steps = [
   {
     title: 'Build',
     crate: 'c-white',
-    body: 'A web app that replaces one workflow, delivered in about 30 days.',
+    body: 'A web app that replaces one workflow, built next to the old one so nothing stops. The quote says how long it will take.',
     price: 'Fixed quote after the audit',
   },
   {
@@ -30,10 +30,9 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <Section id="how-it-works" labelledBy="how-it-works-title" muted>
+    <Section id="how-it-works" labelledBy="how-it-works-title">
       <SectionHeader
         id="how-it-works-title"
-        eyebrow="How it works"
         title="Start small. Decide with real numbers."
         intro="Every engagement starts with a free audit. You get a clear answer and a fixed quote before you commit to anything bigger."
       />

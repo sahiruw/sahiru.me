@@ -1,11 +1,8 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 import AuditSection from '../components/site/AuditSection';
-import CaseStudyMedia from '../components/site/CaseStudyMedia';
+import CaseStudyCards from '../components/site/CaseStudyCards';
 import JsonLd from '../components/site/JsonLd';
 import PageShell from '../components/site/PageShell';
-import { CASE_STUDIES } from '../lib/caseStudies';
 import { breadcrumbSchema } from '../lib/schema';
 
 const description =
@@ -23,8 +20,6 @@ export const metadata: Metadata = {
     images: ['/services/opengraph-image.png'],
   },
 };
-
-const crateColors = ['c-blue', 'c-yellow', 'c-red', 'c-white', 'c-ink'];
 
 export default function WorkIndex() {
   return (
@@ -49,32 +44,7 @@ export default function WorkIndex() {
           Spreadsheets and manual paperwork I replaced with web apps, phone forms and AI automation.
         </p>
 
-        <ul className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-          {CASE_STUDIES.map((s, i) => (
-            <li key={s.path}>
-              <Link href={s.path} className="group block rounded-lg">
-                <span className={`crate crate-photo ${crateColors[i % crateColors.length]}`}>
-                  {s.tile ? (
-                    <span className="relative block w-full aspect-video overflow-hidden">
-                      <Image src={s.tile} alt={s.tileAlt} fill sizes="(max-width: 768px) 100vw, 560px" className="object-cover" />
-                    </span>
-                  ) : (
-                    <CaseStudyMedia mode="poster" />
-                  )}
-                </span>
-                <h2
-                  className="mt-5 text-xl sm:text-2xl font-serif font-bold group-hover:underline underline-offset-4"
-                  style={{ color: 'var(--text)' }}
-                >
-                  {s.name}
-                </h2>
-                <p className="mt-2 text-base leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                  {s.description}
-                </p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <CaseStudyCards />
       </div>
       <AuditSection source="work-index" />
     </PageShell>

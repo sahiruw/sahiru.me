@@ -1,6 +1,6 @@
 import {
-  ASBESTOS_MEDIA, ASBESTOS_PATH, ASBESTOS_TILE, CASE_STUDY_PATH, EWA_MEDIA, EWA_PATH, EWA_TILE,
-  FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH, FIELD_SAFETY_TILE, KOI_MEDIA, KOI_PATH, KOI_TILE,
+  ASBESTOS_MEDIA, ASBESTOS_PATH, CASE_STUDY_PATH, EWA_MEDIA, EWA_PATH,
+  FIELD_SAFETY_MEDIA, FIELD_SAFETY_PATH, KOI_MEDIA, KOI_PATH,
 } from './site';
 
 // One entry per case study. Drives the "At a glance" box, related work, the
@@ -11,8 +11,10 @@ export type CaseStudy = {
   name: string;
   description: string;
   published: string;
-  tile: string | null;
-  tileAlt: string;
+  /** A framed screenshot with a clear background, shown on a crate of this colour. */
+  screen: string;
+  screenAlt: string;
+  crate: string;
   video: { src: string; poster: string; name: string } | null;
   facts: [label: string, value: string][];
 };
@@ -24,8 +26,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       'A restaurant group ordered from three copies of one Google Sheet, and some orders never reached suppliers. One app replaces all three.',
     published: '2026-12-12',
-    tile: null,
-    tileAlt: '',
+    screen: '/work/restaurant-ordering-screen.webp',
+    screenAlt: 'The manager’s order screen: counted stock, par level and the suggested order for each item, with made-up data',
+    crate: 'c-blue',
     video: null,
     facts: [
       ['Client', 'Restaurant group with three locations, San Diego area, US'],
@@ -40,9 +43,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       'A UK asbestos surveyor fills in one form on his phone, and the finished 30-page report arrives by email as a PDF and a Word file.',
     published: '2026-12-12',
-    tile: ASBESTOS_TILE,
-    tileAlt: 'The asbestos survey form on a phone, shown with made-up data',
-    video: { src: ASBESTOS_MEDIA.src!, poster: ASBESTOS_MEDIA.poster!, name: 'Asbestos survey form and report walkthrough' },
+    screen: '/work/asbestos-reports-screen.webp',
+    screenAlt: 'The email that arrives after a survey, with the finished report attached as a PDF and a Word file',
+    crate: 'c-yellow',
+    video: { src: ASBESTOS_MEDIA.src, poster: ASBESTOS_MEDIA.poster, name: 'Asbestos survey form and report walkthrough' },
     facts: [
       ['Client', 'Asbestos surveying firm, UK'],
       ['Problem', 'Every survey was written in a notebook on site, then typed into a 30-page Word report at home'],
@@ -57,9 +61,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       'Crews scan a QR code on each machine and fill in a form. Inspections, workplace exams and safety meetings file their own PDFs and email the right supervisor.',
     published: '2026-12-12',
-    tile: FIELD_SAFETY_TILE,
-    tileAlt: 'The field safety forms on a phone, shown with made-up entries',
-    video: { src: FIELD_SAFETY_MEDIA.src!, poster: FIELD_SAFETY_MEDIA.poster!, name: 'Field safety forms walkthrough' },
+    screen: '/work/field-safety-forms-screen.webp',
+    screenAlt: 'A pre-shift inspection on a phone, each check marked Good, Bad or N/A, with made-up entries',
+    crate: 'c-red',
+    video: { src: FIELD_SAFETY_MEDIA.src, poster: FIELD_SAFETY_MEDIA.poster, name: 'Field safety forms walkthrough' },
     facts: [
       ['Client', 'Robert Collins Company, a quarry and mine contractor, then Even Par Mine'],
       ['Problem', 'Workplace exam PDFs were forwarded by hand, and photos needed a Google sign-in'],
@@ -75,9 +80,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       'A koi importer’s 27-tab Google Sheet for purchasing, shipping and invoicing, rebuilt as a web app the owner’s assistant can use safely.',
     published: '2026-12-12',
-    tile: KOI_TILE,
-    tileAlt: 'The KoiTrade web app, shown with customer names changed',
-    video: { src: KOI_MEDIA.src!, poster: KOI_MEDIA.poster!, name: 'KoiTrade web app walkthrough' },
+    screen: '/work/koi-export-screen.webp',
+    screenAlt: 'A printable sheet of koi photos made by the app, with the buyers’ names blurred',
+    crate: 'c-white',
+    video: { src: KOI_MEDIA.src, poster: KOI_MEDIA.poster, name: 'KoiTrade web app walkthrough' },
     facts: [
       ['Client', 'Koi importer, Hawaii, US'],
       ['Problem', 'A 27-tab Google Sheet where one wrong edit broke the shipping list and invoices'],
@@ -93,9 +99,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     description:
       'A Make.com automation reads every electricity and water bill PDF with AI, writes one spreadsheet tab per building and adds last month’s total.',
     published: '2026-12-13',
-    tile: EWA_TILE,
-    tileAlt: 'The Make.com scenario that reads utility bills with AI',
-    video: { src: EWA_MEDIA.src!, poster: EWA_MEDIA.poster!, name: 'Make.com utility bill automation walkthrough' },
+    screen: '/work/ewa-bills-screen.webp',
+    screenAlt: 'The finished spreadsheet, with a bill that more than doubled marked in red, using sample data',
+    crate: 'c-ink',
+    video: { src: EWA_MEDIA.src, poster: EWA_MEDIA.poster, name: 'Make.com utility bill automation walkthrough' },
     facts: [
       ['Client', 'Property management company, Bahrain'],
       ['Problem', 'Around 1,000 bill PDFs a month, across ten inboxes, typed into Excel by hand'],

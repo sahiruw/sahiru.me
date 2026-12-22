@@ -5,7 +5,7 @@ import { KOI_PATH, RESUME_PATH } from '../../lib/site';
 
 export default function AboutShort() {
   return (
-    <Section id="about" labelledBy="about-title" muted>
+    <Section id="about" labelledBy="about-title">
       <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-8 sm:gap-10 items-start">
         <div className="relative h-28 w-28 sm:h-40 sm:w-40 rounded-lg overflow-hidden border mx-auto sm:mx-0" style={{ borderColor: 'var(--border)' }}>
           <Image src="/me3.png" alt="Sahiru Wijesinghe" fill sizes="160px" className="object-cover object-top" />

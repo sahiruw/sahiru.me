@@ -84,7 +84,6 @@ export default function AsbestosReportsCaseStudy() {
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
-            mode="video"
             media={ASBESTOS_MEDIA}
             label="One-minute walkthrough of the asbestos survey form and report, using made-up data"
           />

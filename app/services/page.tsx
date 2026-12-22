@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import PageShell from '../components/site/PageShell';
 import Hero from '../components/site/Hero';
-import Problems from '../components/site/Problems';
 import CaseStudyTeaser from '../components/site/CaseStudyTeaser';
 import Reviews from '../components/site/Reviews';
 import HowItWorks from '../components/site/HowItWorks';
@@ -32,12 +31,11 @@ export default function ServicesPage() {
     <PageShell services>
       <JsonLd data={servicesPageSchema()} />
       <Hero />
-      <Problems />
       <CaseStudyTeaser />
+      <Reviews />
       <HowItWorks />
       <HowIWork />
       <AboutShort />
-      <Reviews />
       <FAQ />
       <AuditSection source="services" muted={false} />
     </PageShell>

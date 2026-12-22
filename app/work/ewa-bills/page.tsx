@@ -95,7 +95,6 @@ export default function EwaCaseStudy() {
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
-            mode="video"
             media={EWA_MEDIA}
             label="One-minute walkthrough of the Make.com scenario that reads utility bills with AI, with the output shown as sample data"
           />

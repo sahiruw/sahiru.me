@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PageShell from '../components/site/PageShell';
-import { projects } from '../api/projects/projects';
+import ProjectCards from '../components/site/ProjectCards';
 
 export default function Projects() {
   return (
@@ -15,17 +15,7 @@ export default function Projects() {
           </Link>
           .
         </p>
-        <ul className="crates">
-          {projects.map((p) => (
-            <li key={p.id}>
-              <Link href={`/projects/${p.id}`} className={`crate ${p.crate}`}>
-                <p className="kind">{p.category}</p>
-                <h2>{p.title}</h2>
-                <p>{p.shortDescription}</p>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProjectCards />
       </div>
     </PageShell>
   );

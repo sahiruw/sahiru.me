@@ -1,11 +1,11 @@
-// The home page scene is one set of crates that rearranges itself. Each
+// The scenes on the home and services pages are one set of crates that rearranges itself. Each
 // formation says where crate i goes; units are crates, y = 0 is the floor.
 
 export const CRATE_COUNT = 132;
 
-export type SceneName = 'name' | 'gateway' | 'warehouse' | 'builds' | 'sheet' | 'markup';
+export type SceneName = 'name' | 'gateway' | 'warehouse' | 'builds' | 'sheet' | 'markup' | 'pile' | 'faults' | 'tidy';
 
-export type Spot = { x: number; y: number; z: number; yaw: number; size?: number };
+export type Spot = { x: number; y: number; z: number; yaw: number; size?: number; tilt?: number };
 
 type Corner = [number, number, number];
 
@@ -15,6 +15,8 @@ export type Formation = {
   color: (i: number) => string;
   /** True when crates keep moving after they arrive. */
   live?: boolean;
+  /** Crates change where they are instead of jumping to their spot. */
+  calm?: boolean;
   /** Box the camera has to fit: min and max corners. */
   bounds: [Corner, Corner];
   /** Direction from the scene towards the camera. */
@@ -305,6 +307,71 @@ function markupFormation(): Formation {
   };
 }
 
+// Services: a heap nobody can find anything in, then the same heap with the
+// mistakes showing, then every crate in its place.
+function pileFormation(faults: boolean): Formation {
+  const spots: Spot[] = [];
+  const layers = [
+    [10, 7],
+    [7, 5],
+    [5, 3],
+    [4, 2],
+    [2, 2],
+  ];
+  layers.forEach(([cols, rows], y) => {
+    for (let n = 0; n < cols * rows && spots.length < CRATE_COUNT; n++) {
+      const s = spots.length;
+      const c = (n % cols) - (cols - 1) / 2;
+      const r = Math.floor(n / cols) - (rows - 1) / 2;
+      spots.push({
+        x: c * 1.32 + (noise(s) - 0.5) * 0.9,
+        y: 0.56 + y * 0.92 + noise(s + 5) * 0.12,
+        z: r * 1.32 + (noise(s + 31) - 0.5) * 0.9,
+        yaw: noise(s + 17) * Math.PI,
+        tilt: y ? (noise(s + 23) - 0.5) * 1.1 : (noise(s + 23) - 0.5) * 0.24,
+      });
+    }
+  });
+  return {
+    calm: faults,
+    place: still(spots),
+    color: (i) => {
+      if (faults && noise(i + 90) > 0.8) return RED;
+      return [WHITE, BLUE, WHITE, YELLOW, BLUE][Math.floor(noise(i + 50) * 5)];
+    },
+    bounds: [
+      [-6.8, 0, -4.4],
+      [6.8, 5, 4.4],
+    ],
+    view: [-0.5, 0.55, 1],
+  };
+}
+
+function tidyFormation(): Formation {
+  const spots: Spot[] = [];
+  const colors: string[] = [];
+  // Three blocks of four by three, 11 layers between them: all 132 crates.
+  const block = (x: number, layers: number, color: string) => {
+    for (let y = 0; y < layers; y++)
+      for (let c = 0; c < 12; c++) {
+        spots.push({ x: x + (c % 4) - 1.5, y: y + 0.5, z: Math.floor(c / 4) - 1, yaw: 0 });
+        colors.push(color);
+      }
+  };
+  block(-5, 4, BLUE);
+  block(0, 4, WHITE);
+  block(5, 3, YELLOW);
+  return {
+    place: still(spots),
+    color: (i) => colors[i],
+    bounds: [
+      [-7, 0, -1.5],
+      [7, 4, 1.5],
+    ],
+    view: [-0.5, 0.55, 1],
+  };
+}
+
 export function buildFormations(tall: boolean): Record<SceneName, Formation> {
   return {
     name: nameFormation(tall),
@@ -313,5 +380,8 @@ export function buildFormations(tall: boolean): Record<SceneName, Formation> {
     builds: buildsFormation(),
     sheet: sheetFormation(),
     markup: markupFormation(),
+    pile: pileFormation(false),
+    faults: pileFormation(true),
+    tidy: tidyFormation(),
   };
 }

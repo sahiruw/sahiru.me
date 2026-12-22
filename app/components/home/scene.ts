@@ -109,24 +109,27 @@ const SPIN_AXES = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, 1)];
 export type CrateScene = {
   show: (name: SceneName) => void;
   resize: () => void;
+  /** How far the page has scrolled past the top of the crates, in pixels. */
+  scroll: (y: number) => void;
   setTheme: (dark: boolean) => void;
   setRunning: (on: boolean) => void;
   /** Leans the camera towards the pointer; true when it is over a crate. */
   point: (x: number, y: number) => boolean;
   /** Knocks out the crates around a point on screen. */
   hit: (x: number, y: number) => void;
-  /** Knocks everything over. */
-  knock: () => void;
   dispose: () => void;
 };
 
 export function createCrateScene(
   canvas: HTMLCanvasElement,
   {
+    first: opening,
     reducedMotion,
     onFirstFrame,
     onFrame,
   }: {
+    /** The scene the page opens with. */
+    first: SceneName;
     reducedMotion: boolean;
     onFirstFrame: () => void;
     /** Called with where the crates end, in pixels from the top of the canvas. */
@@ -168,7 +171,7 @@ export function createCrateScene(
   const isTall = () => !sideBySide.matches || short.matches || canvas.clientWidth < canvas.clientHeight * 0.9;
   let tall = isTall();
   let formations = buildFormations(tall);
-  let current: SceneName = 'name';
+  let current = opening;
   let clock = 0;
   let last = 0;
   let frame = 0;
@@ -182,20 +185,23 @@ export function createCrateScene(
   const target = new THREE.Vector3();
   const targetQ = new THREE.Quaternion();
   const tmpQ = new THREE.Quaternion();
+  const tiltQ = new THREE.Quaternion();
   const tmp = new THREE.Vector3();
   const matrix = new THREE.Matrix4();
   const scale = new THREE.Vector3();
 
   const aim = (i: number) => {
     spot.size = 1;
+    spot.tilt = 0;
     formations[current].place(i, clock, spot);
     target.set(spot.x, spot.y, spot.z);
     targetQ.setFromAxisAngle(UP, spot.yaw);
+    if (spot.tilt) targetQ.multiply(tiltQ.setFromAxisAngle(SPIN_AXES[i % 2], spot.tilt));
   };
 
   const crates: Crate[] = Array.from({ length: CRATE_COUNT }, (_, i) => {
     aim(i);
-    const color = new THREE.Color(formations.name.color(i));
+    const color = new THREE.Color(formations[opening].color(i));
     const from = target.clone();
     from.y += 24;
     return {
@@ -250,8 +256,8 @@ export function createCrateScene(
   const region = (): [number, number, number, number] => {
     const h = canvas.clientHeight;
     const top = (HEADER + 14) / h;
-    if (sideBySide.matches && short.matches) return current === 'name' ? [0.5, 0.8, top, 0.95] : [0.5, 0.97, top, 0.88];
-    if (sideBySide.matches) return current === 'name' ? [0.06, 0.94, 0.13, 0.6] : [0.5, 0.97, 0.12, 0.88];
+    if (sideBySide.matches && short.matches) return current === 'name' ? [0.5, 0.8, top, 0.95] : [0.53, 0.97, top, 0.88];
+    if (sideBySide.matches) return current === 'name' ? [0.06, 0.94, 0.13, 0.6] : [0.53, 0.97, 0.12, 0.88];
     // The name leaves room for the button, the build times for their caption.
     if (current === 'name') return [0.04, 0.6, top, 0.97];
     return [0.05, 0.95, top, 1 - (current === 'builds' ? 44 : 14) / h];
@@ -286,8 +292,16 @@ export function createCrateScene(
     dirty = true;
   };
 
+  // The name fills the screen above the first text, so there it scrolls away
+  // with the page. Every other scene holds still.
+  let scrolled = 0;
+  let slack = 0;
+  const lift = () => (current === 'name' && sideBySide.matches && !short.matches ? scrolled / canvas.clientHeight : 0);
+
   const moveCamera = (k: number) => {
+    slack *= 1 - k;
     const gap =
+      Math.abs(slack) +
       live.dir.distanceTo(shot.dir) + live.at.distanceTo(shot.at) + Math.abs(live.dist - shot.dist) + lean.distanceTo(pointer);
     live.dir.lerp(shot.dir, k);
     live.at.lerp(shot.at, k);
@@ -302,7 +316,7 @@ export function createCrateScene(
     camera.lookAt(live.at);
     const w = canvas.clientWidth;
     const h = canvas.clientHeight;
-    camera.setViewOffset(w, h, live.ox * w, live.oy * h, w, h);
+    camera.setViewOffset(w, h, live.ox * w, (live.oy + lift() + slack) * h, w, h);
     camera.updateMatrixWorld();
     return gap > 0.002;
   };
@@ -480,14 +494,25 @@ export function createCrateScene(
   return {
     show(name) {
       if (name === current) return;
+      const before = lift();
       current = name;
+      slack += before - lift();
       loose.length = 0;
       frameShot();
+      if (formations[name].calm) {
+        crates.forEach((_, i) => send(i, noise(i) * 0.5, 0.5, 0, 0));
+        return;
+      }
       crates.forEach((_, i) =>
         send(i, (i / CRATE_COUNT) * 0.55 + noise(i) * 0.12, 0.95, 2 + noise(i + 2) * 4, 1),
       );
     },
     resize,
+    scroll(y) {
+      if (y === scrolled) return;
+      scrolled = y;
+      if (current === 'name') dirty = true;
+    },
     setTheme(dark) {
       floorMaterial.color.set(dark ? '#00040F' : '#0A1C46');
       floorMaterial.opacity = dark ? 0.55 : 0.24;
@@ -510,19 +535,6 @@ export function createCrateScene(
       if (reducedMotion) return;
       const crate = cast(x, y);
       if (crate) blast(crate.p.clone(), raycaster.ray.direction.clone().setY(0).normalize());
-    },
-    knock() {
-      if (reducedMotion) return;
-      crates.forEach((c, i) =>
-        free(
-          i,
-          new THREE.Vector3(
-            (noise(i + clock) - 0.5) * 9,
-            2 + noise(i + 4 + clock) * 6,
-            3 + c.p.y * 0.9 + noise(i + 8) * 3,
-          ),
-        ),
-      );
     },
     dispose() {
       running = false;

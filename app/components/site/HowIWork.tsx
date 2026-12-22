@@ -26,7 +26,7 @@ const principles = [
 
 export default function HowIWork() {
   return (
-    <Section id="how-i-work" labelledBy="how-i-work-title">
+    <Section id="how-i-work" labelledBy="how-i-work-title" muted>
       <div className="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-16 items-start">
         <div>
           <h2

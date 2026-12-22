@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { LuFileText, LuGithub, LuLinkedin, LuMail } from 'react-icons/lu';
 import PageShell from './components/site/PageShell';
 import JsonLd from './components/site/JsonLd';
 import CrateStage from './components/home/CrateStage';
-import { projects } from './api/projects/projects';
+import ProjectCards from './components/site/ProjectCards';
+import { getCaseStudy } from './lib/caseStudies';
 import { homeSchema } from './lib/schema';
 import { ASBESTOS_PATH, CASE_STUDY_PATH, EMAIL, EWA_PATH, FIELD_SAFETY_PATH, GITHUB_URL, KOI_PATH, LINKEDIN_URL, RESUME_PATH, SERVICES_PATH } from './lib/site';
 
@@ -38,7 +40,7 @@ const experience = [
     role: 'Software Engineer (SWMS)',
     org: 'Sysco Labs',
     scene: 'warehouse',
-    body: 'Built and integrated SIGMA and BlueYonder warehouse interfaces: data mapping, staging workflows and status management. Unit and end-to-end tests, automated purge and archival, Bash utilities, DR runbooks and database performance work.',
+    body: 'Built and integrated the interfaces between Sysco’s warehouse system and SIGMA and Blue Yonder, from data mapping to status management. Developed REST endpoints, improved how interface data is reprocessed concurrently, and automated the purge and archival of staging data. Tested with JUnit and Cypress.',
     tech: ['Spring Boot', 'Kafka', 'PostgreSQL', 'PL/pgSQL', 'JUnit', 'Cypress', 'Bash'],
   },
   {
@@ -48,15 +50,15 @@ const experience = [
     scene: 'builds',
     // Shown under the crates for as long as this scene is up.
     note: 'AMI build time before and after',
-    body: 'Infrastructure automation and security for fintech platforms. Static code analysis in CI, automated DAST with OWASP ZAP, Cloud Custodian cost policies, modular Terraform and DORA metrics in Datadog. Cut AMI build times by 62.5% with Packer optimizations.',
-    tech: ['AWS', 'Terraform', 'Packer', 'Cloud Custodian', 'OWASP ZAP', 'Datadog'],
+    body: 'Cut AMI build times by 62.5% by optimizing Packer builds for a fintech platform. Automated AWS cleanup with Cloud Custodian and Python, added static analysis and OWASP ZAP security tests to CI, split Terraform into reusable modules and set up DORA metrics in Datadog.',
+    tech: ['AWS', 'Terraform', 'Packer', 'Cloud Custodian', 'GitLab CI/CD', 'OWASP ZAP', 'Datadog'],
   },
   {
     period: 'Oct 2019 – Present',
     role: 'Freelance Developer',
     org: 'Fiverr and Upwork',
     scene: 'sheet',
-    body: '700+ projects in web development, scripting and automation, mostly spreadsheets and business workflows.',
+    body: '700+ projects for clients abroad: web apps, scripts and automations that replace manual work in spreadsheets, email and documents. One reads about 1,000 utility bills a month with AI.',
     tech: ['Python', 'JavaScript', 'Google Apps Script', 'VBA', 'Next.js'],
   },
   {
@@ -64,61 +66,63 @@ const experience = [
     role: 'Project Associate',
     org: 'Innodata Lanka',
     scene: 'markup',
-    body: 'XML markup for UK standards documents, automating key steps with regex, markup tools and Python.',
+    body: 'Automated key steps of an XML markup project for UK standards documents with Python and regex.',
     tech: ['Python', 'Regex', 'XML'],
   },
 ];
 
-const caseStudies = [
-  {
-    href: CASE_STUDY_PATH,
-    label: 'Case study, freelance',
-    title: 'One ordering app for a three-location restaurant group',
-    body: 'Replaced three copies of a script-driven Google Sheet with one app: roles per location, unit conversion, scheduled Slack count links and PDF purchase orders. Next.js, NestJS, Prisma, PostgreSQL.',
-  },
-  {
-    href: ASBESTOS_PATH,
-    label: 'Case study, freelance',
-    title: 'Asbestos survey reports, written on site',
-    body: 'A phone form with in-form photos and material presets that fills a 30-page Word template and emails the PDF and DOCX in the background. Next.js, Google Sheets, Google Drive, Google Workspace automation.',
-  },
-  {
-    href: FIELD_SAFETY_PATH,
-    label: 'Case study, freelance',
-    title: 'Field safety forms for Robert Collins Company and Even Par Mine',
-    body: 'MSHA pre-shift inspections, workplace exams and safety meetings that file their own PDFs and email alerts with photos. Google Forms, Sheets and Apps Script, then Next.js phone forms on Vercel.',
-  },
-  {
-    href: KOI_PATH,
-    label: 'Case study, freelance',
-    title: 'A koi importer’s 27-tab Google Sheet, rebuilt as a web app',
-    body: 'Bulk purchase upload, per-breeder shipping, invoices and packing lists in Excel, photo PDFs from Google Drive, and admin and assistant roles. Next.js, Supabase (PostgreSQL), Google Drive API.',
-  },
-  {
-    href: EWA_PATH,
-    label: 'Case study, AI automation',
-    title: 'AI that reads about 1,000 utility bills a month',
-    body: 'Make.com scenarios that pick up bill PDFs from ten inboxes, extract 17 fields with AI, and write one spreadsheet tab per building with last month alongside. Make.com, Make AI Toolkit, Zoho Mail, WorkDrive and Sheet.',
-  },
-];
+// Written for engineers: how each client system was built. Names and pictures come from lib/caseStudies.
+const builtWith: Record<string, string> = {
+  [CASE_STUDY_PATH]:
+    'Roles per location, unit conversion, scheduled Slack count links and PDF purchase orders. Next.js, NestJS, Prisma, PostgreSQL.',
+  [KOI_PATH]:
+    'Bulk purchase upload, per-breeder shipping, invoices in Excel, photo PDFs, and admin and assistant roles. Next.js, Supabase (PostgreSQL), Google Drive API.',
+  [ASBESTOS_PATH]:
+    'A phone form that fills a 30-page Word template and emails the PDF and DOCX in the background. Next.js, Google Sheets, Google Drive.',
+  [FIELD_SAFETY_PATH]:
+    'Inspections and exams that file their own PDFs and email alerts with photos. Apps Script, then Next.js phone forms on Vercel.',
+  [EWA_PATH]:
+    'Picks up bill PDFs from ten inboxes, extracts 17 fields with AI and writes one spreadsheet tab per building. Make.com, Python, Zoho.',
+};
 
 const skills: [string, string][] = [
-  ['Languages', 'TypeScript, JavaScript, Python, Java, Bash, C++, VBA, Apps Script'],
-  ['Web', 'React, Next.js, NestJS, Express, FastAPI, Spring Boot'],
-  ['Data', 'PostgreSQL, MySQL, Prisma, Redis, DynamoDB, Firestore, Neo4j, Kafka'],
+  ['Languages', 'Java, Go, Python, TypeScript, JavaScript, Bash, C++, VBA'],
+  ['Backend and web', 'Spring Boot, FastAPI, NestJS, Express, React, Next.js, React Native'],
+  ['Data and messaging', 'PostgreSQL, PL/pgSQL, MySQL, Kafka, Redis, DynamoDB, Firestore, Neo4j'],
   ['Cloud and DevOps', 'AWS, Docker, Terraform, Packer, Ansible, GitHub Actions, GitLab CI, Jenkins'],
-  ['Security and observability', 'OWASP ZAP, Cloud Custodian, Datadog'],
+  ['Platform and security', 'Apigee, Datadog, OWASP ZAP, Cloud Custodian'],
 ];
 
 const highlights = [
-  'IEEEXtreme 16.0: 9th in Sri Lanka, global rank 220 of around 3,000 teams',
-  'Bashaway 2022 (SLIIT FOSS Community): winners of the inter-university scripting and automation competition',
+  'Bashaway 2022: winners of the inter-university scripting and automation competition',
+  'IEEEXtreme 16.0: 9th in Sri Lanka and 220th worldwide, out of around 3,000 teams',
+  'Idea Cloud 2025 (University of Ruhuna): first runners-up in the business concept competition',
   'Code Squad V3.0 (University of Sri Jayewardenepura): second runners-up',
   'AWS Cloud Technical Essentials certificate',
 ];
 
 // The colour of each stack of skills.
 const stackColors = ['c-yellow', 'c-blue', 'c-white', 'c-red', 'c-ink'];
+
+const contactLinks = [
+  { href: `mailto:${EMAIL}`, label: EMAIL, icon: LuMail },
+  { href: RESUME_PATH, label: 'Résumé (PDF)', icon: LuFileText },
+  { href: LINKEDIN_URL, label: 'LinkedIn', icon: LuLinkedin },
+  { href: GITHUB_URL, label: 'GitHub', icon: LuGithub },
+];
+
+function ContactLinks() {
+  return (
+    <div className="hero-links">
+      {contactLinks.map(({ href, label, icon: Icon }) => (
+        <a key={label} href={href} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
+          <Icon aria-hidden="true" />
+          {label}
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -128,29 +132,19 @@ export default function Home() {
       <CrateStage>
         <header className="hero home-wide" data-scene="name">
           <div className="hero-text">
-            <h1>
-              <span>Sahiru Wijesinghe, </span>
-              <span>Software Engineer</span>
-            </h1>
+            <div>
+              <h1>
+                <span>Sahiru Wijesinghe, </span>
+                <span>Software Engineer</span>
+              </h1>
+              <p className="hero-line">Backend, API platforms and DevOps</p>
+            </div>
             <div className="hero-side">
               <p>
-                Software Engineer at Sysco Labs, with a First Class degree in Computer Science and Engineering from the
-                University of Moratuwa. I work across backend services, cloud infrastructure and the automation of
-                business workflows.
+                I work on the API platform team at Sysco Labs in Sri Lanka. I have a First Class degree in Computer
+                Science and Engineering from the University of Moratuwa, and an IEEE paper on automated deployment.
               </p>
-              <div className="hero-links">
-                {[
-                  { href: RESUME_PATH, label: 'Résumé (PDF)', icon: LuFileText },
-                  { href: GITHUB_URL, label: 'GitHub', icon: LuGithub },
-                  { href: LINKEDIN_URL, label: 'LinkedIn', icon: LuLinkedin },
-                  { href: `mailto:${EMAIL}`, label: EMAIL, icon: LuMail },
-                ].map(({ href, label, icon: Icon }) => (
-                  <a key={label} href={href} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
-                    <Icon aria-hidden="true" />
-                    {label}
-                  </a>
-                ))}
-              </div>
+              <ContactLinks />
             </div>
           </div>
         </header>
@@ -182,29 +176,22 @@ export default function Home() {
       <div className="relative home-wide pt-20 sm:pt-32 pb-20 space-y-24 sm:space-y-36">
         <section aria-labelledby="work">
           <h2 id="work">Selected work</h2>
-          <ul className="crates">
-            {projects.map((p) => (
-              <li key={p.id}>
-                <Link href={`/projects/${p.id}`} className={`crate ${p.crate}`}>
-                  <p className="kind">{p.category}</p>
-                  <h3>{p.title}</h3>
-                  <p>{p.shortDescription}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ProjectCards heading="h3" />
+
+          <h3 className="mt-20 text-2xl sm:text-3xl">Systems built for clients</h3>
           <ul className="rows">
-            {caseStudies.map((c) => (
-              <li key={c.href}>
-                <Link href={c.href}>
-                  <div>
-                    <p>{c.label}</p>
-                    <h3>{c.title}</h3>
-                  </div>
-                  <p>{c.body}</p>
-                </Link>
-              </li>
-            ))}
+            {Object.entries(builtWith).map(([path, how]) => {
+              const { name, screen, crate } = getCaseStudy(path);
+              return (
+                <li key={path}>
+                  <Link href={path}>
+                    <Image src={screen} alt="" width={1600} height={900} sizes="(max-width: 900px) 40vw, 260px" className={crate} />
+                    <h4>{name}</h4>
+                    <p>{how}</p>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
 
@@ -258,6 +245,12 @@ export default function Home() {
             </ul>
           </section>
         </div>
+
+        <section id="contact" aria-labelledby="contact-title" className="crate crate-lead c-yellow scroll-mt-24">
+          <h2 id="contact-title">Get in touch</h2>
+          <p>Write to me about a role, a project or anything you saw here.</p>
+          <ContactLinks />
+        </section>
 
         {/* Quiet pointer to the freelance page. The id keeps old /#audit links landing somewhere useful. */}
         <p id="audit" className="scroll-mt-24" style={{ color: 'var(--text-muted)' }}>

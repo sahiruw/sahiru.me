@@ -16,10 +16,8 @@ const TEXT = 'a, button, p, h1, h2, h3, li li';
 export default function CrateStage({ children }: { children: React.ReactNode }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const scene = useRef<CrateScene | null>(null);
   const [ready, setReady] = useState(false);
-  const [playful, setPlayful] = useState(false);
-  const [step, setStep] = useState<{ scene?: string; note?: string }>({ scene: 'name' });
+  const [step, setStep] = useState<{ scene?: string; note?: string }>({});
 
   useEffect(() => {
     const root = wrap.current;
@@ -32,9 +30,11 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
     const start = async () => {
       const { createCrateScene, SIDE_BY_SIDE } = await import('./scene');
       if (cancelled) return;
+      const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-scene]'));
       let crates: CrateScene;
       try {
         crates = createCrateScene(surface, {
+          first: steps[0].dataset.scene as SceneName,
           reducedMotion,
           onFirstFrame: () => setReady(true),
           onFrame: (bottom) => root.style.setProperty('--crates-end', `${Math.round(bottom)}px`),
@@ -42,16 +42,16 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
       } catch {
         return; // No WebGL: the page reads fine without the crates.
       }
-      scene.current = crates;
-      setPlayful(!reducedMotion);
-
-      const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-scene]'));
       const sideBySide = window.matchMedia(SIDE_BY_SIDE);
       const pick = () => {
         // Halfway down the part of the screen where the text is read.
         const line = window.innerHeight * (sideBySide.matches ? 0.55 : 0.73);
-        const active = steps.filter((s) => s.getBoundingClientRect().top <= line).pop() ?? steps[0];
+        let active = steps.filter((s) => s.getBoundingClientRect().top <= line).pop() ?? steps[0];
+        // Beside the text, crates wait until whatever is on their side has scrolled away.
+        const side = steps[0].querySelector('.hero-side');
+        if (side && sideBySide.matches && side.getBoundingClientRect().bottom > window.innerHeight * 0.16) active = steps[0];
         const { scene: name, note } = active.dataset;
+        crates.scroll(Math.max(0, -root.getBoundingClientRect().top));
         crates.show(name as SceneName);
         setStep((was) => (was.scene === name ? was : { scene: name, note }));
       };
@@ -85,7 +85,6 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
         themes.disconnect();
         view.disconnect();
         crates.dispose();
-        scene.current = null;
       });
     };
     start();
@@ -97,13 +96,8 @@ export default function CrateStage({ children }: { children: React.ReactNode }) 
   }, []);
 
   return (
-    <div ref={wrap} className="stage">
+    <div ref={wrap} className="stage" data-showing={step.scene}>
       <div className="stage-pins">
-        {playful && step.scene === 'name' && (
-          <button type="button" className="knock" onClick={() => scene.current?.knock()}>
-            Knock it over
-          </button>
-        )}
         {step.note && (
           <p key={step.scene} className="scene-note">
             {step.note}

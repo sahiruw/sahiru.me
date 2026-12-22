@@ -100,7 +100,6 @@ export default function KoiCaseStudy() {
 
         <figure className="my-10 sm:my-12">
           <CaseStudyMedia
-            mode="video"
             media={KOI_MEDIA}
             label="One-minute walkthrough of the KoiTrade app, recorded on a local copy with customer names changed"
           />
