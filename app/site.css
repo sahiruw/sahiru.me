@@ -106,13 +106,13 @@
 .crates { display: grid; gap: 1rem; margin-top: 2.5rem; }
 @media (min-width: 640px) {
   .crates { grid-template-columns: 1fr 1fr; }
-  .crates > :first-child { grid-column: span 2; }
+  .crates > :first-child, .crates > :last-child { grid-column: span 2; }
 }
 @media (min-width: 1024px) {
   .crates { grid-template-columns: repeat(6, 1fr); }
   .crates > * { grid-column: span 2; }
   .crates > :first-child { grid-column: span 4; }
-  .crates > :nth-child(n + 6) { grid-column: span 3; }
+  .crates > :nth-child(n + 3) { grid-column: span 3; }
 }
 .c-blue { --c: var(--blue); --on: #fff; }
 .c-yellow { --c: var(--yellow); --on: #0b1c42; }
@@ -142,14 +142,14 @@ a.crate:hover, a:hover > .crate { transform: translateY(-0.75rem) rotate(-1.2deg
 /* The picture on a project card */
 .crate-art { width: 100%; height: auto; margin-bottom: 1rem; object-fit: contain; }
 @media (min-width: 640px) {
-  .crates > :first-child .crate { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 1.5rem; }
-  .crates > :first-child .crate > div { flex: 1.15; }
-  .crates > :first-child .crate-art { flex: 1; min-width: 0; width: 45%; margin: 0; }
+  .crates > :is(:first-child, :last-child) .crate { flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 1.5rem; }
+  .crates > :is(:first-child, :last-child) .crate > div { flex: 1.15; }
+  .crates > :is(:first-child, :last-child) .crate-art { flex: 1; min-width: 0; width: 45%; margin: 0; }
 }
 @media (min-width: 1024px) {
-  .crates > :nth-child(n + 6) .crate { flex-direction: row-reverse; align-items: flex-end; gap: 1.25rem; }
-  .crates > :nth-child(n + 6) .crate > div { flex: 1.1; }
-  .crates > :nth-child(n + 6) .crate-art { flex: 1; min-width: 0; width: 45%; margin: 0; align-self: center; }
+  .crates > :nth-child(n + 3) .crate { flex-direction: row-reverse; align-items: flex-end; gap: 1.25rem; }
+  .crates > :nth-child(n + 3) .crate > div { flex: 1.1; }
+  .crates > :nth-child(n + 3) .crate-art { flex: 1; min-width: 0; width: 45%; margin: 0; align-self: center; }
 }
 
 /* A crate holding a picture */

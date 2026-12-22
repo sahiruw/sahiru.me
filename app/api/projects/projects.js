@@ -84,25 +84,6 @@ export const projects = [
     challenges: "Staying within Apps Script execution quotas on busy days. Solved with batching and exponential backoff retries.",
     lessonsLearned: "Small automations pay off fastest when they target one repetitive task at a time."
   },
-  {
-    id: 6,
-    crate: 'c-ink',
-    art: "A wall of white crates with one yellow crate pulled out",
-    title: "Documentation Search Assistant (RAG)",
-    category: "AI Engineering & Vector Search",
-    shortDescription: "A retrieval-augmented assistant that lets support teams ask questions about technical documentation in plain language.",
-    tags: ["Python", "FastAPI", "LangChain", "Pinecone", "OpenAI API", "Docker"],
-    problem: "Support engineers lost time hunting for policies and technical guidelines spread across many PDF manuals.",
-    solution: "A retrieval pipeline that indexes company documents and answers questions with page citations.",
-    architecture: "LangChain retrieving from a Pinecone vector index, with answers generated behind a FastAPI backend.",
-    results: [
-      "Answers include citations back to the source page",
-      "New documents are indexed without code changes",
-      "Layout-aware parsing keeps tables intact"
-    ],
-    challenges: "Splitting mixed-format PDFs without losing table context. Solved with layout-aware PDF parsing.",
-    lessonsLearned: "In document search, how you split the documents matters more than which model you use."
-  },
   // Facts for 7 and 8 come from the CV and the project code.
   {
     id: 7,

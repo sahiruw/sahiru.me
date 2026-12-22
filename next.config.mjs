@@ -11,6 +11,8 @@ const nextConfig = {
     return [
       // The restaurant project moved from the generic projects list to its own case study.
       { source: '/projects/1', destination: '/work/restaurant-ordering', permanent: true },
+      // Removed project.
+      { source: '/projects/6', destination: '/projects', permanent: true },
       // The portfolio is now the home page.
       { source: '/portfolio', destination: '/', permanent: true },
       // Old résumé file, replaced by the current CV.
