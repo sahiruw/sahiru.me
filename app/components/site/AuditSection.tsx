@@ -1,14 +1,12 @@
 import { FaWhatsapp } from 'react-icons/fa';
-import { LuCheck } from 'react-icons/lu';
 import { Section, Eyebrow } from './ui';
 import ContactPanel from './ContactPanel';
 import { AUDIT_PRICE, SCHEDULING_URL, FIVERR_URL, WHATSAPP_URL } from '../../lib/site';
 
-const includes = [
-  'A 30-minute call about one workflow',
-  'A short written report: how it runs now and what it costs you',
-  'A clear recommendation: fix it, or replace it',
-  'A fixed quote for the work',
+const steps = [
+  'We talk for 30 minutes. You show me one workflow as it runs today. Have the spreadsheet open; there’s nothing else to prepare.',
+  'You get a short written report: how it runs now, what it costs you, and whether to fix it, replace it or leave it alone.',
+  'The report includes a fixed quote. Go ahead, or keep the report and do nothing.',
 ];
 
 export default function AuditSection({ source = 'home', muted = true }: { source?: string; muted?: boolean }) {
@@ -22,7 +20,7 @@ export default function AuditSection({ source = 'home', muted = true }: { source
             className="text-3xl sm:text-4xl font-bold font-serif mt-4 tracking-tight"
             style={{ color: 'var(--text)' }}
           >
-            Book a workflow audit
+            Book your free audit
           </h2>
           <p className="text-base sm:text-lg mt-4 leading-relaxed" style={{ color: 'var(--text-muted)' }}>
             {SCHEDULING_URL
@@ -37,14 +35,26 @@ export default function AuditSection({ source = 'home', muted = true }: { source
             </span>
           </p>
 
-          <ul className="mt-6 space-y-3">
-            {includes.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
-                <LuCheck aria-hidden="true" className="mt-1 shrink-0" style={{ color: 'var(--amber-text)' }} />
-                {item}
+          <h3 className="mt-6 text-lg">What happens next</h3>
+          <ol
+            className="mt-3 space-y-3 list-decimal pl-5 text-sm sm:text-base leading-relaxed marker:font-bold marker:text-[var(--amber-text)]"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            {steps.map((step) => (
+              <li key={step} className="pl-1">
+                {step}
               </li>
             ))}
-          </ul>
+          </ol>
+
+          <figure className="mt-8">
+            <blockquote className="font-semibold leading-snug">
+              “The automation that has been created has just reduced 80% of that tasks workload.”
+            </blockquote>
+            <figcaption className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
+              Fiverr client, United Kingdom, 2021
+            </figcaption>
+          </figure>
 
           <p className="mt-8 text-sm" style={{ color: 'var(--text-muted)' }}>
             Just need one formula, macro or script fixed?{' '}

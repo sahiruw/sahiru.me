@@ -4,6 +4,7 @@ import Hero from '../components/site/Hero';
 import CaseStudyTeaser from '../components/site/CaseStudyTeaser';
 import Reviews from '../components/site/Reviews';
 import HowItWorks from '../components/site/HowItWorks';
+import GoodFit from '../components/site/GoodFit';
 import HowIWork from '../components/site/HowIWork';
 import AboutShort from '../components/site/AboutShort';
 import FAQ from '../components/FAQ';
@@ -33,6 +34,7 @@ export default function ServicesPage() {
       <Hero />
       <CaseStudyTeaser />
       <Reviews />
+      <GoodFit />
       <HowItWorks />
       <HowIWork />
       <AboutShort />

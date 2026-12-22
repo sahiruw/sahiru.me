@@ -5,8 +5,6 @@ import { setSessionTag, trackEvent } from '../../lib/analytics';
 import { FORM_ENDPOINT, WHATSAPP_URL } from '../../lib/site';
 import { primaryButtonClass, primaryButtonStyle } from './ui';
 
-const SIZE_OPTIONS = ['1–5', '6–20', '21–100', '100+'];
-
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const fieldClass =
@@ -43,10 +41,8 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
           _replyto: data.get('email'),
           Name: data.get('name'),
           'Work email': data.get('email'),
-          'Business and website': business,
+          'Business and website': business || '(not answered)',
           'Workflow on a spreadsheet': data.get('workflow'),
-          'People or locations using it': data.get('size'),
-          'What goes wrong': data.get('problems') || '(not answered)',
           'Sent from': source,
         }),
       });
@@ -108,13 +104,12 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
 
       <div>
         <label htmlFor={`${source}-business`} className={labelClass} style={{ color: 'var(--text)' }}>
-          Business name and website
+          Business name or website <span style={{ color: 'var(--text-faint)' }}>(optional)</span>
         </label>
         <input
           id={`${source}-business`}
           name="business"
           type="text"
-          required
           autoComplete="organization"
           placeholder="e.g. Harbor Bakery, harborbakery.com"
           className={fieldClass}
@@ -123,39 +118,16 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
 
       <div>
         <label htmlFor={`${source}-workflow`} className={labelClass} style={{ color: 'var(--text)' }}>
-          Which workflow runs on a spreadsheet today?
+          Which workflow runs on a spreadsheet, and what goes wrong with it?
         </label>
         <textarea
           id={`${source}-workflow`}
           name="workflow"
           required
-          rows={3}
-          placeholder="e.g. weekly supplier orders for each location"
+          rows={4}
+          placeholder="e.g. weekly supplier orders for three locations. Some orders never reach the supplier."
           className={`${fieldClass} resize-y`}
         />
-      </div>
-
-      <div>
-        <label htmlFor={`${source}-size`} className={labelClass} style={{ color: 'var(--text)' }}>
-          How many people or locations use it?
-        </label>
-        <select id={`${source}-size`} name="size" required defaultValue="" className={fieldClass}>
-          <option value="" disabled>
-            Choose one
-          </option>
-          {SIZE_OPTIONS.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div>
-        <label htmlFor={`${source}-problems`} className={labelClass} style={{ color: 'var(--text)' }}>
-          What goes wrong with it? <span style={{ color: 'var(--text-faint)' }}>(optional)</span>
-        </label>
-        <textarea id={`${source}-problems`} name="problems" rows={3} className={`${fieldClass} resize-y`} />
       </div>
 
       {/* Honeypot, hidden from people and screen readers */}
@@ -196,7 +168,7 @@ export default function AuditForm({ source = 'home' }: { source?: string }) {
             <LuLoader2 aria-hidden="true" className="animate-spin" /> Sending…
           </>
         ) : (
-          'Request my workflow audit'
+          'Request my free audit'
         )}
       </button>
     </form>

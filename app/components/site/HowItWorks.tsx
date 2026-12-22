@@ -34,7 +34,7 @@ export default function HowItWorks() {
       <SectionHeader
         id="how-it-works-title"
         title="Start small. Decide with real numbers."
-        intro="Every engagement starts with a free audit. You get a clear answer and a fixed quote before you commit to anything bigger."
+        intro="Every engagement starts with a free audit. You get a clear answer and a fixed quote before you commit to anything."
       />
 
       <ol className="steps">

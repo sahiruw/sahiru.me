@@ -7,8 +7,16 @@ const faqs = [
     a: 'A 30-minute call where you walk me through the workflow, then a short written report: how it runs today, what it costs you, whether to fix or replace it, and a fixed quote for the work. The audit is free, and there’s no obligation to go ahead with the work.',
   },
   {
-    q: 'What if I don’t need an app?',
-    a: 'Then I’ll tell you. Often the right answer is to clean up and harden the sheet or script you already have. That’s the “Fix or stabilize” step, with a fixed quote after the audit.',
+    q: 'What will the work cost?',
+    a: 'It depends on the workflow, so you get a fixed quote after the audit. What moves it most is how many people and locations use the system, how many rules and exceptions it has to follow, and how many other tools it connects to. You see the price before any work starts.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'The quote gives you a date range for your project. For a sense of scale: one client’s second set of safety forms took under a month. A bill-reading automation went from its first property to every property in about two months. Rebuilding a 27-tab spreadsheet as a web app took about seven months.',
+  },
+  {
+    q: 'What happens to my current spreadsheet?',
+    a: 'It keeps running. I build the new system next to it, so you can compare the two before you switch. Which of your existing records move across is agreed in the quote.',
   },
   {
     q: 'Do I own the code?',

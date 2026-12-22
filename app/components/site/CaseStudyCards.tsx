@@ -2,11 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { CASE_STUDIES } from '../../lib/caseStudies';
 
-/** Every case study as a screenshot in a crate, with what it did underneath. */
-export default function CaseStudyCards({ heading: Heading = 'h2' }: { heading?: 'h2' | 'h3' }) {
+/** Every case study, or the first few, as a screenshot in a crate, with what it did underneath. */
+export default function CaseStudyCards({ heading: Heading = 'h2', limit }: { heading?: 'h2' | 'h3'; limit?: number }) {
   return (
     <ul className="cases">
-      {CASE_STUDIES.map((s) => {
+      {CASE_STUDIES.slice(0, limit).map((s) => {
         const [label, value] = s.facts.find(([l]) => l === 'Result') ?? s.facts.find(([l]) => l === 'Status')!;
         return (
           <li key={s.path}>

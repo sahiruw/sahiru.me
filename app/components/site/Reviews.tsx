@@ -27,7 +27,8 @@ const reviews = [
 const stats = [
   { value: '4.8', label: 'average rating on Fiverr' },
   { value: '600+', label: 'client reviews' },
-  { value: '49', label: 'countries' },
+  // 91 of the 352 clients in fiverr_reviews.json left reviews on more than one day.
+  { value: '1 in 4', label: 'reviewing clients came back' },
 ];
 
 export default function Reviews() {

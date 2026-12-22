@@ -8,7 +8,7 @@ import CrateStage from './components/home/CrateStage';
 import ProjectCards from './components/site/ProjectCards';
 import { getCaseStudy } from './lib/caseStudies';
 import { homeSchema } from './lib/schema';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, EMAIL, EWA_PATH, FIELD_SAFETY_PATH, GITHUB_URL, KOI_PATH, LINKEDIN_URL, RESUME_PATH, SERVICES_PATH } from './lib/site';
+import { CASE_STUDY_PATH, EMAIL, EWA_PATH, GITHUB_URL, KOI_PATH, LINKEDIN_URL, RESUME_PATH, SERVICES_PATH } from './lib/site';
 
 export const metadata: Metadata = {
   title: 'Sahiru Wijesinghe | Software Engineer',
@@ -32,7 +32,10 @@ const experience = [
     role: 'Software Engineer (APIC)',
     org: 'Sysco Labs',
     scene: 'gateway',
-    body: 'Part of the team that manages the Apigee API gateway and the components around it: a Go CLI for API lifecycle management, Spring Boot services that support the CLI and handle authorization, and Drupal developer portals. I work on the platform’s EU expansion.',
+    points: [
+      'I work on the EU expansion of the company’s API platform, built around the Apigee gateway.',
+      'My team runs the gateway, a Go CLI for managing APIs through their lifecycle, the Spring Boot services behind that CLI and authorization, and the Drupal developer portals.',
+    ],
     tech: ['Apigee', 'Go', 'Spring Boot', 'Drupal'],
   },
   {
@@ -40,7 +43,11 @@ const experience = [
     role: 'Software Engineer (SWMS)',
     org: 'Sysco Labs',
     scene: 'warehouse',
-    body: 'Built and integrated the interfaces between Sysco’s warehouse system and SIGMA and Blue Yonder, from data mapping to status management. Developed REST endpoints, improved how interface data is reprocessed concurrently, and automated the purge and archival of staging data. Tested with JUnit and Cypress.',
+    points: [
+      'Built the interfaces that connect Sysco’s warehouse system to SIGMA and Blue Yonder, with Spring Boot, Kafka and PostgreSQL.',
+      'Developed REST endpoints and improved how interface data is reprocessed concurrently.',
+      'Automated the purge and archival of staging data, and tested with JUnit and Cypress.',
+    ],
     tech: ['Spring Boot', 'Kafka', 'PostgreSQL', 'PL/pgSQL', 'JUnit', 'Cypress', 'Bash'],
   },
   {
@@ -50,7 +57,12 @@ const experience = [
     scene: 'builds',
     // Shown under the crates for as long as this scene is up.
     note: 'AMI build time before and after',
-    body: 'Cut AMI build times by 62.5% by optimizing Packer builds for a fintech platform. Automated AWS cleanup with Cloud Custodian and Python, added static analysis and OWASP ZAP security tests to CI, split Terraform into reusable modules and set up DORA metrics in Datadog.',
+    points: [
+      'Cut AMI build times by 62.5% by optimizing Packer builds for a fintech platform.',
+      'Automated AWS cleanup with Cloud Custodian and Python.',
+      'Added static analysis and OWASP ZAP security tests to CI.',
+      'Split Terraform into reusable modules and set up DORA metrics in Datadog.',
+    ],
     tech: ['AWS', 'Terraform', 'Packer', 'Cloud Custodian', 'GitLab CI/CD', 'OWASP ZAP', 'Datadog'],
   },
   {
@@ -58,7 +70,10 @@ const experience = [
     role: 'Freelance Developer',
     org: 'Fiverr and Upwork',
     scene: 'sheet',
-    body: '700+ projects for clients abroad: web apps, scripts and automations that replace manual work in spreadsheets, email and documents. One reads about 1,000 utility bills a month with AI.',
+    points: [
+      'Delivered 700+ projects for clients abroad: web apps, scripts and automations that replace manual work in spreadsheets, email and documents.',
+      'Built an automation that reads about 1,000 utility bills a month with AI, from ten inboxes.',
+    ],
     tech: ['Python', 'JavaScript', 'Google Apps Script', 'VBA', 'Next.js'],
   },
   {
@@ -66,21 +81,22 @@ const experience = [
     role: 'Project Associate',
     org: 'Innodata Lanka',
     scene: 'markup',
-    body: 'Automated key steps of an XML markup project for UK standards documents with Python and regex.',
+    points: [
+      'Automated key steps of an XML markup project for UK standards documents with Python and regex.',
+    ],
     tech: ['Python', 'Regex', 'XML'],
   },
 ];
 
+// The home page shows only the strongest work. Everything else is on /projects and /work.
+const featuredProjects = [2, 3, 4];
+
 // Written for engineers: how each client system was built. Names and pictures come from lib/caseStudies.
 const builtWith: Record<string, string> = {
-  [CASE_STUDY_PATH]:
-    'Roles per location, unit conversion, scheduled Slack count links and PDF purchase orders. Next.js, NestJS, Prisma, PostgreSQL.',
   [KOI_PATH]:
     'Bulk purchase upload, per-breeder shipping, invoices in Excel, photo PDFs, and admin and assistant roles. Next.js, Supabase (PostgreSQL), Google Drive API.',
-  [ASBESTOS_PATH]:
-    'A phone form that fills a 30-page Word template and emails the PDF and DOCX in the background. Next.js, Google Sheets, Google Drive.',
-  [FIELD_SAFETY_PATH]:
-    'Inspections and exams that file their own PDFs and email alerts with photos. Apps Script, then Next.js phone forms on Vercel.',
+  [CASE_STUDY_PATH]:
+    'Roles per location, unit conversion, scheduled Slack count links and PDF purchase orders. Next.js, NestJS, Prisma, PostgreSQL.',
   [EWA_PATH]:
     'Picks up bill PDFs from ten inboxes, extracts 17 fields with AI and writes one spreadsheet tab per building. Make.com, Python, Zoho.',
 };
@@ -141,8 +157,9 @@ export default function Home() {
             </div>
             <div className="hero-side">
               <p>
-                I work on the API platform team at Sysco Labs in Sri Lanka. I have a First Class degree in Computer
-                Science and Engineering from the University of Moratuwa, and an IEEE paper on automated deployment.
+                I work on the API platform at Sysco Labs in Sri Lanka, and spent 11 months on its warehouse integrations before that. As an
+                intern, I cut a fintech platform’s image build times by 62.5%. First Class degree in Computer Science
+                and Engineering, and an IEEE paper.
               </p>
               <ContactLinks />
             </div>
@@ -160,7 +177,11 @@ export default function Home() {
                   <p className="job-when">{e.period}</p>
                   <h3>{e.role}</h3>
                   <p className="job-org">{e.org}</p>
-                  <p className="job-body">{e.body}</p>
+                  <ul className="job-points">
+                    {e.points.map((p) => (
+                      <li key={p}>{p}</li>
+                    ))}
+                  </ul>
                   <ul className="job-tech" aria-label="Technologies">
                     {e.tech.map((t) => (
                       <li key={t}>{t}</li>
@@ -176,7 +197,10 @@ export default function Home() {
       <div className="relative home-wide pt-20 sm:pt-32 pb-20 space-y-24 sm:space-y-36">
         <section aria-labelledby="work">
           <h2 id="work">Selected work</h2>
-          <ProjectCards heading="h3" />
+          <ProjectCards heading="h3" ids={featuredProjects} />
+          <p className="more-link">
+            <Link href="/projects">See all projects</Link>
+          </p>
 
           <h3 className="mt-20 text-2xl sm:text-3xl">Systems built for clients</h3>
           <ul className="rows">
@@ -193,6 +217,9 @@ export default function Home() {
               );
             })}
           </ul>
+          <p className="more-link">
+            <Link href="/work">See all client case studies</Link>
+          </p>
         </section>
 
         <section aria-labelledby="skills">
@@ -247,9 +274,15 @@ export default function Home() {
         </div>
 
         <section id="contact" aria-labelledby="contact-title" className="crate crate-lead c-yellow scroll-mt-24">
-          <h2 id="contact-title">Get in touch</h2>
-          <p>Write to me about a role, a project or anything you saw here.</p>
-          <ContactLinks />
+          <div>
+            <h2 id="contact-title">Get in touch</h2>
+            <p>
+              Email me about a backend, platform or DevOps role, or to ask how any of this was built. The résumé has the
+              same facts on two pages.
+            </p>
+            <ContactLinks />
+          </div>
+          <Image src="/me3.png" alt="Sahiru Wijesinghe" width={320} height={320} className="contact-photo" />
         </section>
 
         {/* Quiet pointer to the freelance page. The id keeps old /#audit links landing somewhere useful. */}

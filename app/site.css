@@ -75,6 +75,8 @@
 .points h3 { font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.015em; }
 .points p { margin-top: 0.25rem; line-height: 1.55; color: var(--text-muted); max-width: 34rem; }
 .job-body { margin-top: 0.9rem; line-height: 1.6; color: var(--text-muted); max-width: 34rem; }
+.job-points { display: grid; gap: 0.6rem; margin-top: 0.9rem; padding-left: 1.1rem; list-style: disc; line-height: 1.5; color: var(--text-muted); max-width: 34rem; }
+.job-points li::marker { color: var(--amber); }
 .job-tech { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 0.9rem; font-weight: 600; font-size: 0.9375rem; }
 
 @media (min-width: 768px), (min-width: 560px) and (orientation: landscape) {
@@ -93,7 +95,7 @@
   .jobs h2 { position: absolute; top: 6.5rem; left: 0; right: 0; padding-top: 0; }
   .job { min-height: var(--view); display: flex; align-items: center; padding-block: 5rem; }
   .job-text { width: 44%; }
-  .job-body { font-size: 1.125rem; }
+  .job-body, .job-points { font-size: 1.125rem; }
   @supports (height: 1svh) { .stage { --view: 100svh; } }
 }
 /* Phones held sideways: the name stands beside the text too. */
@@ -114,6 +116,17 @@
   .crates > :first-child { grid-column: span 4; }
   .crates > :nth-child(n + 3) { grid-column: span 3; }
 }
+.more-link { margin-top: 1.5rem; font-weight: 650; }
+.more-link a { display: inline-block; padding-block: 0.5rem; text-decoration: underline; text-underline-offset: 0.25em; }
+
+.contact-photo { width: 9rem; height: auto; align-self: flex-end; }
+#contact.crate-lead { padding-bottom: 0.6rem; }
+#contact.crate-lead > div { padding-bottom: 2rem; }
+@media (min-width: 900px) {
+  #contact.crate-lead { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 2.5rem; }
+  .contact-photo { width: 17rem; }
+}
+
 .c-blue { --c: var(--blue); --on: #fff; }
 .c-yellow { --c: var(--yellow); --on: #0b1c42; }
 .c-red { --c: var(--red); --on: #fff; }
@@ -150,6 +163,21 @@ a.crate:hover, a:hover > .crate { transform: translateY(-0.75rem) rotate(-1.2deg
   .crates > :nth-child(n + 3) .crate { flex-direction: row-reverse; align-items: flex-end; gap: 1.25rem; }
   .crates > :nth-child(n + 3) .crate > div { flex: 1.1; }
   .crates > :nth-child(n + 3) .crate-art { flex: 1; min-width: 0; width: 45%; margin: 0; align-self: center; }
+}
+
+/* The home page picks three: one across the top, two below. */
+@media (min-width: 640px) {
+  .crates-lead > :last-child { grid-column: span 1; }
+  .crates-lead > :last-child .crate { flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 0; }
+  .crates-lead > :last-child .crate > div { flex: none; }
+  .crates-lead > :last-child .crate-art { flex: none; width: 100%; margin-bottom: 1rem; }
+}
+@media (min-width: 1024px) {
+  .crates-lead > :first-child { grid-column: span 6; }
+  .crates-lead > :nth-child(n + 2) { grid-column: span 3; }
+  .crates-lead > :nth-child(n + 2) .crate { flex-direction: row-reverse; align-items: flex-end; gap: 1.25rem; }
+  .crates-lead > :nth-child(n + 2) .crate > div { flex: 1.1; }
+  .crates-lead > :nth-child(n + 2) .crate-art { flex: 1; min-width: 0; width: 45%; margin: 0; align-self: center; }
 }
 
 /* A crate holding a picture */

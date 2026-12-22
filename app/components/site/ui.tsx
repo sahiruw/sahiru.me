@@ -9,7 +9,7 @@ export const primaryButtonStyle: React.CSSProperties = {
   color: 'var(--on-amber)',
 };
 
-export function AuditButton({ className = '', label = 'Book a workflow audit' }: { className?: string; label?: string }) {
+export function AuditButton({ className = '', label = 'Book a free 30-minute audit' }: { className?: string; label?: string }) {
   return (
     <a href="#audit" className={`${primaryButtonClass} ${className}`} style={primaryButtonStyle}>
       {label}

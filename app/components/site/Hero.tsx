@@ -44,10 +44,18 @@ export default function Hero() {
           <div className="mt-6">
             <AuditButton className="w-full sm:w-auto" />
             <p className="mt-3 text-[0.9375rem]" style={{ color: 'var(--text-muted)' }}>
-              {AUDIT_PRICE}. A 30-minute call and a written report, no obligation.
+              {AUDIT_PRICE}. You get a short written report and a fixed quote, with no obligation.
             </p>
           </div>
-          <div className="mt-6 flex items-center gap-3">
+          <figure className="mt-6 max-w-[34rem] border-t pt-5" style={{ borderColor: 'var(--border)' }}>
+            <blockquote className="font-semibold leading-snug">
+              “A wizard at app script. His script saves us hours every week.”
+            </blockquote>
+            <figcaption className="mt-1 text-[0.9375rem]" style={{ color: 'var(--text-muted)' }}>
+              Returning Fiverr client, United States, 2024
+            </figcaption>
+          </figure>
+          <div className="mt-5 flex items-center gap-3">
             <Image src="/me3.png" alt="" width={48} height={48} className="h-12 w-12 rounded-md object-cover object-top" priority />
             <p className="text-[0.9375rem] leading-snug" style={{ color: 'var(--text-muted)' }}>
               I’m Sahiru, a software engineer.{' '}

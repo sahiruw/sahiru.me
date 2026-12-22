@@ -19,22 +19,25 @@ export type CaseStudy = {
   facts: [label: string, value: string][];
 };
 
+// Order matters: finished work with a result comes first.
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    path: CASE_STUDY_PATH,
-    name: 'One ordering app for three restaurants',
+    path: KOI_PATH,
+    name: 'A koi importer’s spreadsheet, rebuilt as a web app',
     description:
-      'A restaurant group ordered from three copies of one Google Sheet, and some orders never reached suppliers. One app replaces all three.',
+      'A koi importer’s 27-tab Google Sheet for purchasing, shipping and invoicing, rebuilt as a web app the owner’s assistant can use safely.',
     published: '2026-12-12',
-    screen: '/work/restaurant-ordering-screen.webp',
-    screenAlt: 'The manager’s order screen: counted stock, par level and the suggested order for each item, with made-up data',
-    crate: 'c-blue',
-    video: null,
+    screen: '/work/koi-export-screen.webp',
+    screenAlt: 'A printable sheet of koi photos made by the app, with the buyers’ names blurred',
+    crate: 'c-white',
+    video: { src: KOI_MEDIA.src, poster: KOI_MEDIA.poster, name: 'KoiTrade web app walkthrough' },
     facts: [
-      ['Client', 'Restaurant group with three locations, San Diego area, US'],
-      ['Problem', 'Three linked Google Sheets marked orders as sent that some vendors never received'],
-      ['Built', 'One web app for counting stock on a phone and sending each vendor a PDF order'],
-      ['Status', 'In final testing, going live one restaurant at a time'],
+      ['Client', 'Koi importer, Hawaii, US'],
+      ['Problem', 'A 27-tab Google Sheet where one wrong edit broke the shipping list and invoices'],
+      ['Built', 'KoiTrade, a web app for purchases, shipping, invoices and photo sheets'],
+      ['Tools', 'Next.js, Supabase, PostgreSQL, Google Drive, Excel templates'],
+      ['Timeline', 'Rebuild agreed in March 2025, live in October 2025'],
+      ['Result', 'The assistant can prepare shipping paperwork without being able to change prices or koi records'],
     ],
   },
   {
@@ -53,6 +56,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       ['Built', 'A phone form that fills the firm’s own Word template and emails the report'],
       ['Tools', 'Next.js, Vercel, Google Sheets, Google Drive, Google Workspace automation'],
       ['Result', 'The PDF and Word report arrive by email about a minute after the form is submitted'],
+    ],
+  },
+  {
+    path: EWA_PATH,
+    name: 'AI that reads about 1,000 utility bills a month',
+    description:
+      'A Make.com automation reads every electricity and water bill PDF with AI, writes one spreadsheet tab per building and adds last month’s total.',
+    published: '2026-12-13',
+    screen: '/work/ewa-bills-screen.webp',
+    screenAlt: 'The finished spreadsheet, with a bill that more than doubled marked in red, using sample data',
+    crate: 'c-ink',
+    video: { src: EWA_MEDIA.src, poster: EWA_MEDIA.poster, name: 'Make.com utility bill automation walkthrough' },
+    facts: [
+      ['Client', 'Property management company, Bahrain'],
+      ['Problem', 'Around 1,000 bill PDFs a month, across ten inboxes, typed into Excel by hand'],
+      ['Built', 'A scheduled automation that reads 17 fields from each bill into a spreadsheet'],
+      ['Tools', 'Make.com, Make AI Toolkit, Python, Zoho Mail, Zoho WorkDrive, Zoho Sheet'],
+      ['Timeline', 'First property in August 2026, every property by October 2026'],
+      ['Result', 'Bills are read every month without typing, with last month’s total beside each one'],
     ],
   },
   {
@@ -75,41 +97,20 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
   },
   {
-    path: KOI_PATH,
-    name: 'A koi importer’s spreadsheet, rebuilt as a web app',
+    path: CASE_STUDY_PATH,
+    name: 'One ordering app for three restaurants',
     description:
-      'A koi importer’s 27-tab Google Sheet for purchasing, shipping and invoicing, rebuilt as a web app the owner’s assistant can use safely.',
+      'A restaurant group ordered from three copies of one Google Sheet, and some orders never reached suppliers. One app replaces all three.',
     published: '2026-12-12',
-    screen: '/work/koi-export-screen.webp',
-    screenAlt: 'A printable sheet of koi photos made by the app, with the buyers’ names blurred',
-    crate: 'c-white',
-    video: { src: KOI_MEDIA.src, poster: KOI_MEDIA.poster, name: 'KoiTrade web app walkthrough' },
+    screen: '/work/restaurant-ordering-screen.webp',
+    screenAlt: 'The manager’s order screen: counted stock, par level and the suggested order for each item, with made-up data',
+    crate: 'c-blue',
+    video: null,
     facts: [
-      ['Client', 'Koi importer, Hawaii, US'],
-      ['Problem', 'A 27-tab Google Sheet where one wrong edit broke the shipping list and invoices'],
-      ['Built', 'KoiTrade, a web app for purchases, shipping, invoices and photo sheets'],
-      ['Tools', 'Next.js, Supabase, PostgreSQL, Google Drive, Excel templates'],
-      ['Timeline', 'Rebuild agreed in March 2025, live in October 2025'],
-      ['Result', 'The assistant can prepare shipping paperwork without being able to change prices or koi records'],
-    ],
-  },
-  {
-    path: EWA_PATH,
-    name: 'AI that reads about 1,000 utility bills a month',
-    description:
-      'A Make.com automation reads every electricity and water bill PDF with AI, writes one spreadsheet tab per building and adds last month’s total.',
-    published: '2026-12-13',
-    screen: '/work/ewa-bills-screen.webp',
-    screenAlt: 'The finished spreadsheet, with a bill that more than doubled marked in red, using sample data',
-    crate: 'c-ink',
-    video: { src: EWA_MEDIA.src, poster: EWA_MEDIA.poster, name: 'Make.com utility bill automation walkthrough' },
-    facts: [
-      ['Client', 'Property management company, Bahrain'],
-      ['Problem', 'Around 1,000 bill PDFs a month, across ten inboxes, typed into Excel by hand'],
-      ['Built', 'A scheduled automation that reads 17 fields from each bill into a spreadsheet'],
-      ['Tools', 'Make.com, Make AI Toolkit, Python, Zoho Mail, Zoho WorkDrive, Zoho Sheet'],
-      ['Timeline', 'First property in August 2026, every property by October 2026'],
-      ['Result', 'Bills are read every month without typing, with last month’s total beside each one'],
+      ['Client', 'Restaurant group with three locations, San Diego area, US'],
+      ['Problem', 'Three linked Google Sheets marked orders as sent that some vendors never received'],
+      ['Built', 'One web app for counting stock on a phone and sending each vendor a PDF order'],
+      ['Status', 'In final testing, going live one restaurant at a time'],
     ],
   },
 ];

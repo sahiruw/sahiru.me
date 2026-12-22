@@ -4,6 +4,7 @@
 export const projects = [
   {
     id: 2,
+    context: "Final-year research, team of three",
     crate: 'c-blue',
     art: "A command prompt built from crates, with rows of stacked crates behind it",
     title: "Deplora: AI-Assisted Deployment Pipelines",
@@ -29,6 +30,7 @@ export const projects = [
   },
   {
     id: 3,
+    context: "Work at Sysco Labs",
     crate: 'c-yellow',
     art: "Three lines of crates feeding one large stack, with a single line leaving it",
     title: "Supply Chain Staging & Integration Services",
@@ -48,6 +50,7 @@ export const projects = [
   },
   {
     id: 4,
+    context: "Internship at GTN Technologies",
     crate: 'c-red',
     art: "A tall stack of crates beside one less than half its height",
     title: "Cloud Governance & Cost Controls",
@@ -67,6 +70,7 @@ export const projects = [
   },
   {
     id: 5,
+    context: "Freelance",
     crate: 'c-white',
     art: "A spreadsheet built from crates, with some cells raised",
     title: "Google Workspace & Office Automation",
@@ -87,6 +91,7 @@ export const projects = [
   // Facts for 7 and 8 come from the CV and the project code.
   {
     id: 7,
+    context: "Team project",
     crate: 'c-yellow',
     art: "A speech bubble built from crates, with a white cross on it",
     title: "Medicare Assistance Platform",
@@ -104,6 +109,7 @@ export const projects = [
   },
   {
     id: 8,
+    context: "Team project",
     crate: 'c-red',
     art: "A line of small crates linking five stops",
     title: "Post Office Management System",
