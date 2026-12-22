@@ -8,7 +8,7 @@ export function GET() {
 
 > ${SITE_DESCRIPTION}
 
-Every freelance project starts with a free workflow audit: a 60-minute call and a short written report with a fixed quote. Pricing depends on the project. Clients own their code and data.
+Every freelance project starts with a free workflow audit: a 30-minute call and a short written report with a fixed quote. Pricing depends on the project. Clients own their code and data.
 
 ## Case studies
 

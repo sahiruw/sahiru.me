@@ -5,7 +5,7 @@ import ContactPanel from './ContactPanel';
 import { AUDIT_PRICE, SCHEDULING_URL, FIVERR_URL, WHATSAPP_URL } from '../../lib/site';
 
 const includes = [
-  'A 60-minute call about one workflow',
+  'A 30-minute call about one workflow',
   'A short written report: how it runs now and what it costs you',
   'A clear recommendation: fix it, or replace it',
   'A fixed quote for the work',

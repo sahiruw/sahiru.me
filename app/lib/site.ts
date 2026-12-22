@@ -7,6 +7,8 @@ export const SITE_URL = 'https://www.sahiru.me';
 export const SITE_DESCRIPTION =
   'Sahiru Wijesinghe is a software engineer in Sri Lanka who works across backend services, cloud infrastructure and workflow automation, and takes on freelance work replacing spreadsheet-based systems with web apps and adding AI automation for small businesses.';
 
+// Shown on the home page.
+export const EMAIL = 'sahiruwrcg@gmail.com';
 export const GITHUB_URL = 'https://github.com/sahiruw';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/sahiruw/';
 
@@ -31,6 +33,7 @@ export const WHATSAPP_URL = `https://wa.me/94772626113?text=${encodeURIComponent
 export const CLARITY_ID: string | null = process.env.NEXT_PUBLIC_CLARITY_ID ?? null;
 
 // Calendly event link, e.g. 'https://calendly.com/your-name/workflow-audit'.
+// The site says the call is 30 minutes, so keep this event the same length.
 // Setting it adds a "Pick a time" tab next to the form. Leave null to hide it.
 export const SCHEDULING_URL: string | null = 'https://calendly.com/sahiruwrcg/30min';
 

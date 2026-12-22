@@ -45,7 +45,7 @@ export function servicesPageSchema() {
         name: 'Workflow audit',
         serviceType: 'Spreadsheet replacement and workflow automation',
         description:
-          'A free 60-minute call and a short written report: how a workflow runs now, what it costs, whether to fix or replace it, and a fixed quote.',
+          'A free 30-minute call and a short written report: how a workflow runs now, what it costs, whether to fix or replace it, and a fixed quote.',
         url: auditUrl,
         provider: { '@type': 'Person', '@id': PERSON_ID, name: 'Sahiru Wijesinghe', url: abs('/') },
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: auditUrl },

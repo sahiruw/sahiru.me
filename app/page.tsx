@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { LuFileText, LuGithub, LuLinkedin } from 'react-icons/lu';
+import { LuFileText, LuGithub, LuLinkedin, LuMail } from 'react-icons/lu';
 import PageShell from './components/site/PageShell';
 import JsonLd from './components/site/JsonLd';
 import CrateStage from './components/home/CrateStage';
 import { projects } from './api/projects/projects';
 import { homeSchema } from './lib/schema';
-import { ASBESTOS_PATH, CASE_STUDY_PATH, EWA_PATH, FIELD_SAFETY_PATH, GITHUB_URL, KOI_PATH, LINKEDIN_URL, RESUME_PATH, SERVICES_PATH } from './lib/site';
+import { ASBESTOS_PATH, CASE_STUDY_PATH, EMAIL, EWA_PATH, FIELD_SAFETY_PATH, GITHUB_URL, KOI_PATH, LINKEDIN_URL, RESUME_PATH, SERVICES_PATH } from './lib/site';
 
 export const metadata: Metadata = {
   title: 'Sahiru Wijesinghe | Software Engineer',
@@ -143,8 +143,9 @@ export default function Home() {
                   { href: RESUME_PATH, label: 'Résumé (PDF)', icon: LuFileText },
                   { href: GITHUB_URL, label: 'GitHub', icon: LuGithub },
                   { href: LINKEDIN_URL, label: 'LinkedIn', icon: LuLinkedin },
+                  { href: `mailto:${EMAIL}`, label: EMAIL, icon: LuMail },
                 ].map(({ href, label, icon: Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                  <a key={label} href={href} {...(href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}>
                     <Icon aria-hidden="true" />
                     {label}
                   </a>

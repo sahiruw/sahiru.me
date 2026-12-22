@@ -49,7 +49,7 @@ export default function Hero() {
         </div>
 
         <p className="mt-4 text-xs sm:text-sm" style={{ color: 'var(--text-faint)' }}>
-          {AUDIT_PRICE} · 60-minute call and a written report · no obligation
+          {AUDIT_PRICE} · 30-minute call and a written report · no obligation
         </p>
       </div>
 

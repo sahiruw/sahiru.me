@@ -4,7 +4,7 @@ import { AUDIT_PRICE } from '../../lib/site';
 const steps = [
   {
     title: 'Workflow audit',
-    body: 'A 60-minute call plus a short written report: how the workflow runs now, what it costs you, whether to fix or replace it, and a fixed quote. No obligation to go ahead.',
+    body: 'A 30-minute call plus a short written report: how the workflow runs now, what it costs you, whether to fix or replace it, and a fixed quote. No obligation to go ahead.',
     price: AUDIT_PRICE,
     crate: 'c-yellow',
   },

@@ -58,6 +58,10 @@
   font-weight: 650; background: var(--text); color: var(--bg);
 }
 .hero-links a:hover { background: var(--amber); }
+@media (max-width: 559px) {
+  .hero-links { gap: 0.5rem; }
+  .hero-links a { gap: 0.4rem; padding: 0.7rem 0.75rem; font-size: 0.9375rem; }
+}
 
 .jobs { position: relative; }
 .jobs h2 { padding-top: 3rem; }

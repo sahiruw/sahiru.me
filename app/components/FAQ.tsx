@@ -4,7 +4,7 @@ import { Section, SectionHeader } from './site/ui';
 const faqs = [
   {
     q: 'What does the audit include?',
-    a: 'A 60-minute call where you walk me through the workflow, then a short written report: how it runs today, what it costs you, whether to fix or replace it, and a fixed quote for the work. The audit is free, and there’s no obligation to go ahead with the work.',
+    a: 'A 30-minute call where you walk me through the workflow, then a short written report: how it runs today, what it costs you, whether to fix or replace it, and a fixed quote for the work. The audit is free, and there’s no obligation to go ahead with the work.',
   },
   {
     q: 'What if I don’t need an app?',
